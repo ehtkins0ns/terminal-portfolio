@@ -1144,11 +1144,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
           </div>
           <div class="msg" id="msg" aria-live="polite"></div>
         </div>
-        <p class="key" style="margin: 0">
-          Candidate circles are sized by evidence score (out of 16). Points are
-          town or site centroids from Wikipedia infoboxes; the Roman road is
-          drawn as straight segments between its station towns.
-        </p>
       </aside>
     </div>
   </section>
@@ -1185,13 +1180,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="wrap">
       <h2>The five candidates</h2>
       <div id="cands"></div>
-    </div>
-  </section>
-
-  <section class="band" style="padding-top: 8px">
-    <div class="wrap">
-      <h2>What doesn't line up</h2>
-      <div class="breaks" id="breaks"></div>
     </div>
   </section>
 
@@ -1557,7 +1545,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "properties": {
     "layer": "mithraeum",
     "name": "Konigsbrunn Mithraeum",
-    "note": "Found 1976-77 under the municipal cemetery; 2nd-3rd c. AD. Point is the town centre.",
+    "note": "Found 1976-77 under the municipal cemetery; 2nd-3rd c. AD.",
     "coord_source": "Königsbrunn (en.wikipedia)"
    }
   },
@@ -1573,7 +1561,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "properties": {
     "layer": "mithraeum",
     "name": "Regensburg Mithraeum",
-    "note": "Excavated 2023; dated AD 80-171; earliest of nine known in Raetia. Point is the city centre.",
+    "note": "Excavated 2023; dated AD 80-171; earliest of nine known in Raetia.",
     "coord_source": "Regensburg (en.wikipedia)"
    }
   },
@@ -1589,7 +1577,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "properties": {
     "layer": "mithraeum",
     "name": "Kunzing Mithraeum",
-    "note": "Castra Quintana; underground east-west building. Point is the town centre.",
+    "note": "Castra Quintana; underground east-west building.",
     "coord_source": "Künzing (en.wikipedia)"
    }
   },
@@ -1730,7 +1718,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    },
    "properties": {
     "layer": "road",
-    "name": "Via Raetia (schematic)",
+    "name": "Via Raetia",
     "note": "Straight segments between the station towns listed by Austria-Forum: Veldidena (Innsbruck), Scharnitz, Mittenwald, Klais, Partanum (Partenkirchen), Saulgrub, Abodiacum (Epfach), Augusta Vindelicorum. Coveliacae omitted: its site is not given. Not a surveyed alignment.",
     "length_km": 142.9
    }
@@ -1880,7 +1868,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           dashArray: "7 6",
           opacity: 0.9,
         }).bindPopup(
-          `<h4>${esc(f.properties.name)}</h4>${esc(f.properties.note)}<br>Drawn length ${f.properties.length_km} km.`,
+          `<h4>${esc(f.properties.name)}</h4>Roman road from Augusta Vindelicorum (Augsburg) over the Alps to Veldidena (Innsbruck).`,
         );
       }),
     );
@@ -1939,7 +1927,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         iconAnchor: [7, 7],
       });
     const pop = (p) =>
-      `<h4>${esc(p.name)}</h4>${esc(p.note)}<br><span style="color:#6a655d">Point: ${esc(p.coord_source)}</span>`;
+      `<h4>${esc(p.name)}</h4>${esc(p.note)}`;
     const mk = (k, fn) =>
       L.layerGroup(
         byLayer(k).map((f) => {
@@ -2004,7 +1992,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         `<svg width="18" height="18"><line x1="1" y1="9" x2="17" y2="9" stroke="${C.red}" stroke-width="2.5" stroke-dasharray="2 3"/></svg>`,
       ],
       [
-        "Via Raetia (schematic)",
+        "Via Raetia",
         road,
         `<svg width="18" height="18"><line x1="0" y1="9" x2="18" y2="9" stroke="${C.blue}" stroke-width="3" stroke-dasharray="5 3"/></svg>`,
       ],
@@ -2139,7 +2127,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     // ---- geography breaks, figures derived from the data -------------------------------------
     const B = cands.find((f) => f.properties.id === "B").properties;
     const A = cands.find((f) => f.properties.id === "A").properties;
-    $("breaks").innerHTML = [
+    if ($("breaks")) $("breaks").innerHTML = [
       [
         Math.round(B.km_to_nearest_salt) + " km",
         "Salt is in the wrong corner.",

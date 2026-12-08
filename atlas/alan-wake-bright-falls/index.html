@@ -1307,10 +1307,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
               >
             </li>
           </ul>
-          <p class="note" style="margin: 6px 0 0">
-            Solid dot: site-level coordinate. Hollow ring around a dot:
-            town-level coordinate only.
-          </p>
         </div>
         <div>
           <h3>Analysis</h3>
@@ -1362,9 +1358,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
               Outline
             </button>
           </div>
-          <p class="note" style="margin: 6px 0 0">
-            State outlines are embedded and draw even if tiles are blocked.
-          </p>
         </div>
         <div class="full">
           <h3>Extent</h3>
@@ -1430,49 +1423,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <span class="dot n"></span> absent or undocumented
     </p>
 
-    <h2>mismatches</h2>
-    <ol class="breaks">
-      <li>
-        <b>The lake is in the wrong state.</b> Cauldron Lake and its lodge are
-        modeled on Crater Lake and Crater Lake Lodge in Oregon. The lake surface
-        there is 1,883 m above sea level, 645 km south of the Diablo Dam
-        reference. The game places it beside a Washington harbor town.
-      </li>
-      <li>
-        <b>A mountain dam and a ferry harbor share one small town.</b> The dam
-        reference sits in the North Cascades. The seafood warehouse and
-        lighthouse references sit at the Columbia River mouth, 345 km away by
-        straight line.
-      </li>
-      <li>
-        <b>About 7,900 : 1 compression by area.</b> The convex hull of the nine
-        reference sites covers about 79,000 km². The play space is 10 km².
-      </li>
-      <li>
-        <b>The game's own volcanic story disagrees with itself.</b> The sheriff
-        says the lake sank in an eruption. A volcanologist in the game says the
-        region has had no volcanic activity for millennia. Crater Lake formed
-        about 7,700 years ago, which fits the volcanologist. Mount St. Helens,
-        whose 1980 eruption reshaped Spirit Lake, fits the sheriff.
-      </li>
-      <li>
-        <b>The lookout comes from the dry side of the mountains.</b> Red Top
-        Lookout stands at about 1,630 m on Teanaway Ridge, east of the Cascade
-        crest near Cle Elum. The game sets it in west-side old growth of Douglas
-        fir, red cedar and vine maple.
-      </li>
-      <li>
-        <b>Watery has no documented anchor.</b> Alan Wake 2's coastal town is
-        described only as fictional. I left it off the map.
-      </li>
-    </ol>
-
     <h2>method_sources</h2>
     <div class="method">
       <h3>Question</h3>
       <p>
         If Bright Falls had to sit at one real place, which place fits the
-        documented evidence best, and where does the game ignore real geography?
+        documented evidence best?
       </p>
       <h3>Data and sources (accessed 2026-11-09)</h3>
       <ul>
@@ -1623,14 +1579,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 {"type":"Feature","properties":{"id":"twedes","kind":"reference_site","name":"Twede's Cafe, North Bend","game_feature":"Town diner","layer":"town","coord_precision":"town","state":"WA","coord_source":"https://en.wikipedia.org/wiki/North_Bend,_Washington","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-121.77,47.49556]}},
 {"type":"Feature","properties":{"id":"northhead","kind":"reference_site","name":"North Head Light, Cape Disappointment","game_feature":"Lighthouse","layer":"waterfront","coord_precision":"site","state":"WA","coord_source":"https://en.wikipedia.org/wiki/North_Head_Light","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-124.0785,46.299]}},
 {"type":"Feature","properties":{"id":"ilwaco","kind":"reference_site","name":"Crab & seafood warehouse, Ilwaco","game_feature":"Seafood warehouse seen from the ferry","layer":"waterfront","coord_precision":"town","state":"WA","coord_source":"https://en.wikipedia.org/wiki/Ilwaco,_Washington","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-124.01861,46.29861]}},
-{"type":"Feature","properties":{"id":"astoria","kind":"reference_site","name":"Astoria","game_feature":"Named research location (town reference)","layer":"waterfront","coord_precision":"town","state":"OR","coord_source":"https://en.wikipedia.org/wiki/Astoria,_Oregon","reference_source":"https://en.wikipedia.org/wiki/Alan_Wake"},"geometry":{"type":"Point","coordinates":[-123.81,46.18833]}},
+{"type":"Feature","properties":{"id":"astoria","kind":"reference_site","name":"Astoria","game_feature":"Named research location","layer":"waterfront","coord_precision":"town","state":"OR","coord_source":"https://en.wikipedia.org/wiki/Astoria,_Oregon","reference_source":"https://en.wikipedia.org/wiki/Alan_Wake"},"geometry":{"type":"Point","coordinates":[-123.81,46.18833]}},
 {"type":"Feature","properties":{"id":"craterlake","kind":"reference_site","name":"Crater Lake","game_feature":"Cauldron Lake","layer":"lake","coord_precision":"site","state":"OR","coord_source":"https://en.wikipedia.org/wiki/Crater_Lake","reference_source":"https://www.cgw.com/Publications/CGW/2010/Volume-33-Issue-2-Feb-2010-/A-Nightmare-Wide-Awake.aspx"},"geometry":{"type":"Point","coordinates":[-122.1,42.95]}},
 {"type":"Feature","properties":{"id":"lodge","kind":"reference_site","name":"Crater Lake Lodge","game_feature":"Cauldron Lake Lodge","layer":"lake","coord_precision":"site","state":"OR","coord_source":"https://en.wikipedia.org/wiki/Crater_Lake_Lodge","reference_source":"https://www.cgw.com/Publications/CGW/2010/Volume-33-Issue-2-Feb-2010-/A-Nightmare-Wide-Awake.aspx"},"geometry":{"type":"Point","coordinates":[-122.14083,42.90972]}},
-{"type":"Feature","properties":{"id":"snoqualmie","kind":"context_site","name":"Snoqualmie Falls","note":"Context: Twin Peaks waterfall, 7.2 km from downtown North Bend","coord_source":"https://en.wikipedia.org/wiki/Snoqualmie_Falls","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-121.8373,47.5415]}},
-{"type":"Feature","properties":{"id":"spirit","kind":"context_site","name":"Spirit Lake","note":"Context: Washington lake reshaped by the 1980 Mount St. Helens eruption","coord_source":"https://en.wikipedia.org/wiki/Spirit_Lake_(Washington)","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-122.135,46.27306]}},
-{"type":"Feature","properties":{"id":"msh","kind":"context_site","name":"Mount St. Helens","note":"Context: active stratovolcano, summit 2,549 m","coord_source":"https://en.wikipedia.org/wiki/Mount_St._Helens","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-122.1944,46.1912]}},
-{"type":"Feature","properties":{"id":"footprint","kind":"game_footprint","name":"Bright Falls play area, 10 km² (CGW 2010), drawn to scale at Diablo Dam","area_km2":10},"geometry":{"type":"Polygon","coordinates":[[[-121.11031,48.72762],[-121.11032,48.69918],[-121.15328,48.69918],[-121.15329,48.72762],[-121.11031,48.72762]]]}},
-{"type":"Feature","properties":{"id":"spread","kind":"reference_hull","name":"Convex hull of all documented reference sites","area_km2":78988},"geometry":{"type":"Polygon","coordinates":[[[-122.1408,42.9097],[-124.0785,46.299],[-121.2472,48.6736],[-121.1318,48.7134],[-120.7609,47.3018],[-122.1,42.95],[-122.1408,42.9097]]]}},
+{"type":"Feature","properties":{"id":"snoqualmie","kind":"context_site","name":"Snoqualmie Falls","note":"Twin Peaks waterfall, 7.2 km from downtown North Bend","coord_source":"https://en.wikipedia.org/wiki/Snoqualmie_Falls","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-121.8373,47.5415]}},
+{"type":"Feature","properties":{"id":"spirit","kind":"context_site","name":"Spirit Lake","note":"Washington lake reshaped by the 1980 Mount St. Helens eruption","coord_source":"https://en.wikipedia.org/wiki/Spirit_Lake_(Washington)","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-122.135,46.27306]}},
+{"type":"Feature","properties":{"id":"msh","kind":"context_site","name":"Mount St. Helens","note":"active stratovolcano, summit 2,549 m","coord_source":"https://en.wikipedia.org/wiki/Mount_St._Helens","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-122.1944,46.1912]}},
+{"type":"Feature","properties":{"id":"footprint","kind":"game_footprint","name":"Bright Falls play area, 10 km², at Diablo Dam","area_km2":10},"geometry":{"type":"Polygon","coordinates":[[[-121.11031,48.72762],[-121.11032,48.69918],[-121.15328,48.69918],[-121.15329,48.72762],[-121.11031,48.72762]]]}},
+{"type":"Feature","properties":{"id":"spread","kind":"reference_hull","name":"Spread of the reference sites","area_km2":78988},"geometry":{"type":"Polygon","coordinates":[[[-122.1408,42.9097],[-124.0785,46.299],[-121.2472,48.6736],[-121.1318,48.7134],[-120.7609,47.3018],[-122.1,42.95],[-122.1408,42.9097]]]}},
 {"type":"Feature","properties":{"id":"zone_A","kind":"candidate_zone","zone":"A","name":"Upper Skagit: Diablo and Newhalem","score":5.5,"score_max":11,"evidence_scores":[1,1,0,0,0,0,0,1,0.5,1,1],"supports":"Holds both documented infrastructure references (dam and powerhouse 9.6 km apart). West-slope Cascade forest. Skagit drains to Puget Sound.","contradicts":"345 km from the lighthouse and seafood-warehouse references. No saltwater harbor or ferry. No volcanic lake.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-121.1895,48.8734],[-121.161,48.8724],[-121.1328,48.8694],[-121.1053,48.8645],[-121.0787,48.8578],[-121.0533,48.8492],[-121.0294,48.8389],[-121.0072,48.827],[-120.9871,48.8137],[-120.9693,48.799],[-120.9538,48.7832],[-120.941,48.7664],[-120.9309,48.7488],[-120.9236,48.7306],[-120.9192,48.712],[-120.9178,48.6932],[-120.9194,48.6744],[-120.924,48.6558],[-120.9314,48.6376],[-120.9417,48.6201],[-120.9547,48.6033],[-120.9702,48.5876],[-120.9881,48.573],[-121.0082,48.5597],[-121.0303,48.5479],[-121.0541,48.5377],[-121.0794,48.5291],[-121.1058,48.5224],[-121.1332,48.5176],[-121.1612,48.5146],[-121.1895,48.5137],[-121.2178,48.5146],[-121.2458,48.5176],[-121.2732,48.5224],[-121.2996,48.5291],[-121.3249,48.5377],[-121.3487,48.5479],[-121.3708,48.5597],[-121.3909,48.573],[-121.4088,48.5876],[-121.4244,48.6033],[-121.4373,48.6201],[-121.4476,48.6376],[-121.455,48.6558],[-121.4596,48.6744],[-121.4612,48.6932],[-121.4598,48.712],[-121.4554,48.7306],[-121.4482,48.7488],[-121.438,48.7664],[-121.4252,48.7832],[-121.4098,48.799],[-121.3919,48.8137],[-121.3718,48.827],[-121.3497,48.8389],[-121.3258,48.8492],[-121.3004,48.8578],[-121.2737,48.8645],[-121.2462,48.8694],[-121.218,48.8724],[-121.1895,48.8734]]]}},
 {"type":"Feature","properties":{"id":"zone_B","kind":"candidate_zone","zone":"B","name":"Columbia River mouth: Ilwaco, North Head, Astoria","score":4.0,"score_max":11,"evidence_scores":[0,0,0,0,1,0.5,0,0.5,0.5,0.5,1],"supports":"Lighthouse, seafood warehouse and a named research town sit within 20.2 km of each other. Marine setting matches the orca on the wildlife sign.","contradicts":"Low coastal relief. No dam, power plant or crater lake. Astoria, the strongest town reference here, is in Oregon.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-123.969,46.4419],[-123.9418,46.4409],[-123.9149,46.438],[-123.8886,46.4331],[-123.8632,46.4263],[-123.839,46.4177],[-123.8162,46.4074],[-123.795,46.3956],[-123.7758,46.3822],[-123.7588,46.3675],[-123.744,46.3517],[-123.7317,46.3349],[-123.7221,46.3173],[-123.7151,46.2991],[-123.711,46.2805],[-123.7096,46.2617],[-123.7111,46.2429],[-123.7155,46.2243],[-123.7226,46.2061],[-123.7324,46.1886],[-123.7447,46.1718],[-123.7596,46.156],[-123.7767,46.1414],[-123.7959,46.1281],[-123.817,46.1163],[-123.8397,46.1061],[-123.8638,46.0976],[-123.8891,46.0908],[-123.9153,46.086],[-123.942,46.083],[-123.969,46.0821],[-123.9961,46.083],[-124.0228,46.086],[-124.049,46.0908],[-124.0742,46.0976],[-124.0984,46.1061],[-124.1211,46.1163],[-124.1422,46.1281],[-124.1614,46.1414],[-124.1785,46.156],[-124.1933,46.1718],[-124.2057,46.1886],[-124.2155,46.2061],[-124.2226,46.2243],[-124.2269,46.2429],[-124.2284,46.2617],[-124.2271,46.2805],[-124.223,46.2991],[-124.216,46.3173],[-124.2063,46.3349],[-124.1941,46.3517],[-124.1793,46.3675],[-124.1622,46.3822],[-124.143,46.3956],[-124.1219,46.4074],[-124.0991,46.4177],[-124.0749,46.4263],[-124.0495,46.4331],[-124.0231,46.438],[-123.9962,46.4409],[-123.969,46.4419]]]}},
 {"type":"Feature","properties":{"id":"zone_C","kind":"candidate_zone","zone":"C","name":"Snoqualmie Valley: North Bend","score":4.5,"score_max":11,"evidence_scores":[0,0,0,0,0,1,0,1,0.5,1,1],"supports":"Documented diner reference. Same valley Twin Peaks used, which the developers cite as a direct influence.","contradicts":"Only one documented Alan Wake reference. No harbor, lighthouse, crater lake, or documented dam reference.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-121.8037,47.6984],[-121.7758,47.6974],[-121.7483,47.6945],[-121.7213,47.6896],[-121.6953,47.6828],[-121.6705,47.6742],[-121.6471,47.664],[-121.6255,47.6521],[-121.6059,47.6387],[-121.5884,47.6241],[-121.5733,47.6082],[-121.5607,47.5914],[-121.5508,47.5738],[-121.5437,47.5556],[-121.5395,47.537],[-121.5381,47.5182],[-121.5397,47.4994],[-121.5441,47.4808],[-121.5514,47.4627],[-121.5614,47.4451],[-121.5741,47.4284],[-121.5893,47.4126],[-121.6068,47.398],[-121.6264,47.3847],[-121.648,47.3729],[-121.6713,47.3627],[-121.696,47.3541],[-121.7219,47.3474],[-121.7486,47.3426],[-121.776,47.3396],[-121.8037,47.3386],[-121.8313,47.3396],[-121.8587,47.3426],[-121.8854,47.3474],[-121.9113,47.3541],[-121.936,47.3627],[-121.9593,47.3729],[-121.9809,47.3847],[-122.0005,47.398],[-122.018,47.4126],[-122.0332,47.4284],[-122.0459,47.4451],[-122.0559,47.4627],[-122.0632,47.4808],[-122.0676,47.4994],[-122.0692,47.5182],[-122.0678,47.537],[-122.0636,47.5556],[-122.0565,47.5738],[-122.0466,47.5914],[-122.034,47.6082],[-122.0189,47.6241],[-122.0014,47.6387],[-121.9818,47.6521],[-121.9602,47.664],[-121.9368,47.6742],[-121.912,47.6828],[-121.886,47.6896],[-121.859,47.6945],[-121.8315,47.6974],[-121.8037,47.6984]]]}},
@@ -1766,7 +1722,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       onEachFeature: function (f, l) {
         l.bindPopup(
-          "<b>Spread of documented references</b>Convex hull of 9 sites: about " +
+          "<b>Spread of documented references</b><br>9 sites across about " +
             f.properties.area_km2.toLocaleString() +
             " km².<br>Game play area: 10 km².",
         );
@@ -1822,11 +1778,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         l.bindPopup(
           "<b>" +
             f.properties.name +
-            "</b>" +
-            f.properties.note +
-            '<br><a href="' +
-            f.properties.coord_source +
-            '" target="_blank" rel="noopener">coordinate source</a>',
+            "</b><br>" +
+            f.properties.note,
         );
       },
     }).addTo(map);
@@ -1872,13 +1825,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 p.game_feature +
                 '<br><span class="k">State:</span> ' +
                 p.state +
-                ' &middot; <span class="k">Coordinate:</span> ' +
-                (p.coord_precision === "town" ? "town-level" : "site-level") +
                 '<br><a href="' +
                 p.reference_source +
-                '" target="_blank" rel="noopener">reference source</a> &middot; <a href="' +
-                p.coord_source +
-                '" target="_blank" rel="noopener">coordinate source</a>',
+                '" target="_blank" rel="noopener">Source</a>',
             );
           },
         },
