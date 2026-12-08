@@ -1,0 +1,1701 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--
+  title:      Red Sea Shipping Return - Suez to Bab el-Mandeb
+  date:       2026-11-03
+  theme:      GEOINT / OSINT (open-source chokepoint assessment)
+  summary:    Open transit counts show container lines returning to the Suez - Bab el-Mandeb corridor at roughly half of 2023 capacity, while the two main public counts disagree on whether total traffic is up or down year on year.
+  sources:    Lloyd's List Intelligence Red Sea Briefs (1 Oct, 29 Oct 2026); IMF PortWatch via El Estrecho Digital (week ending 25 Oct 2026); Clarksons, Linerlytica, BIMCO, Drewry, Suez Canal Authority via Sourcing Journal/WWD (14 Oct 2026); Wikipedia coordinates; Natural Earth 1:10m.
+  confidence: Container return under way: High. Overall traffic magnitude: Moderate. Durability: Low. (Detail in README.)
+  file:       2026-11-03-geoint-red-sea-return.html
+-->
+<title>Red Sea Shipping Return - Suez to Bab el-Mandeb</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+/>
+
+<!-- Leaflet 1.9.4 stylesheet, inlined (image-sprite rules removed; this page uses none of Leaflet's default icons). -->
+<style>
+  .leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+.leaflet-tile::selection {
+	background: transparent;
+}
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+.leaflet-container img.leaflet-tile {
+	mix-blend-mode: plus-lighter;
+}
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+.leaflet-pane         { z-index: 400; }
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; 
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; 
+	pointer-events: auto;
+	}
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+	margin: -10px auto 0;
+	pointer-events: auto;
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+@media print {
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+</style>
+
+<style>
+  /*
+  Layout: one 80ch reading column (ehtkinsons.net convention) that widens to a map + figures split
+  on desktop. Square corners, no shadows, rules for separation. Single light theme to match the site.
+  Every rule is scoped under .geo-piece so the block can be pasted into another page.
+*/
+  .geo-piece {
+    --paper: #ffffff;
+    --text: #000000;
+    --ink: #1d1b1b; /* prompt chip, chokepoint symbols */
+    --slate: #60728d; /* links, reference ports, Bab el-Mandeb series */
+    --rule: #abafb6; /* hairlines, land stroke */
+    --warm: #ddd8cf; /* fallback land fill, pre blocks */
+    --sea: #eef1f3; /* fallback water */
+    --alert: #a3341f; /* security events only */
+    --phosphor: #00ff00; /* hover fill on controls, nowhere else */
+    --mono:
+      "Roboto Mono", Consolas, "Andale Mono", Monaco, "Courier New", monospace;
+
+    color-scheme: light;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px 48px;
+  }
+  body {
+    background: #ffffff;
+  } /* host-safe: plain page background only */
+  .geo-piece * {
+    box-sizing: border-box;
+  }
+  .geo-piece .gp-col {
+    max-width: 80ch;
+    margin: 0 auto;
+  }
+  .geo-piece .gp-wide {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .geo-piece .gp-prompt {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    padding: 2px 8px;
+    margin: 0 0 14px;
+  }
+  .geo-piece h1 {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  .geo-piece h2 {
+    font-size: 1em;
+    font-weight: 700;
+    margin: 0 0 8px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .geo-piece h3 {
+    font-size: 1em;
+    font-weight: 500;
+    margin: 0 0 6px;
+    font-style: italic;
+  }
+  .geo-piece p {
+    margin: 0 0 10px;
+  }
+  .geo-piece .gp-deck {
+    margin: 0 0 6px;
+  }
+  .geo-piece .gp-meta {
+    color: #4d5157;
+    font-size: 13px;
+    margin: 0;
+  }
+  .geo-piece hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 22px 0;
+  }
+  .geo-piece a {
+    color: var(--slate);
+    text-decoration: none;
+    background-image: linear-gradient(var(--slate), var(--slate));
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 96%;
+  }
+  .geo-piece a:focus-visible,
+  .geo-piece button:focus-visible,
+  .geo-piece input:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .geo-piece .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Map + side panel */
+  .geo-piece .gp-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 18px;
+  }
+  @media (min-width: 960px) {
+    .geo-piece .gp-split {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-mapwrap {
+    position: relative;
+    min-width: 0;
+  }
+  .geo-piece #gp-map {
+    height: 68vh;
+    min-height: 420px;
+    max-height: 760px;
+    width: 100%;
+    border: 1px solid var(--ink);
+    background: var(--sea);
+  }
+  .geo-piece #gp-locator {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 120px;
+    height: 120px;
+    border: 1px solid var(--ink);
+    background: var(--sea);
+    z-index: 500;
+    pointer-events: none;
+  }
+  .geo-piece .gp-mapnote {
+    font-size: 12px;
+    color: #4d5157;
+    margin: 6px 0 0;
+  }
+  .geo-piece .gp-side {
+    min-width: 0;
+  }
+
+  /* Legend and layer toggles (one block: the legend is the control) */
+  .geo-piece .gp-legend {
+    border-top: 1px solid var(--ink);
+    padding-top: 10px;
+    margin-bottom: 18px;
+  }
+  .geo-piece .gp-legend label {
+    display: grid;
+    grid-template-columns: 18px 22px 1fr;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    padding: 3px 0;
+    cursor: pointer;
+  }
+  .geo-piece .gp-legend input {
+    margin: 0;
+    accent-color: var(--ink);
+  }
+  .geo-piece .sw {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+  }
+  .geo-piece .sw-choke {
+    background: var(--ink);
+  }
+  .geo-piece .sw-canal {
+    height: 4px;
+    background: var(--ink);
+  }
+  .geo-piece .sw-event {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--alert);
+    transform: rotate(45deg);
+  }
+  .geo-piece .sw-port {
+    border-radius: 50%;
+    border: 2px solid var(--slate);
+    background: #fff;
+    width: 11px;
+    height: 11px;
+  }
+  .geo-piece .sw-land {
+    background: var(--warm);
+    border: 1px solid var(--rule);
+  }
+
+  /* Figure blocks */
+  .geo-piece .gp-fig {
+    margin: 0 0 20px;
+  }
+  .geo-piece .gp-fig figcaption {
+    font-size: 12px;
+    color: #4d5157;
+    margin-top: 6px;
+  }
+  .geo-piece .gp-bars {
+    display: grid;
+    gap: 7px;
+  }
+  .geo-piece .gp-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 8px;
+    align-items: center;
+    font-size: 12.5px;
+  }
+  .geo-piece .gp-bar .lbl {
+    grid-column: 1 / -1;
+  }
+  .geo-piece .gp-bar .track {
+    position: relative;
+    height: 10px;
+    background: var(--warm);
+  }
+  .geo-piece .gp-bar .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--ink);
+  }
+  .geo-piece .gp-bar .tick {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 1px;
+    background: var(--text);
+    left: 100%;
+  }
+  .geo-piece .gp-bar .val {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  .geo-piece .gp-tablewrap {
+    overflow-x: auto;
+  }
+  .geo-piece table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .geo-piece th,
+  .geo-piece td {
+    text-align: left;
+    padding: 4px 8px 4px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .geo-piece th {
+    font-weight: 500;
+    border-bottom-color: var(--ink);
+  }
+  .geo-piece td.r,
+  .geo-piece th.r {
+    text-align: right;
+  }
+  .geo-piece .pre {
+    color: #4d5157;
+    font-style: italic;
+  }
+
+  /* Assessment */
+  .geo-piece .gp-findings {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .geo-piece .gp-findings li {
+    padding-left: 2.5ch;
+    text-indent: -2.5ch;
+  }
+  .geo-piece .gp-findings li::before {
+    content: "> ";
+    color: #4d5157;
+  }
+
+  /* Method & sources */
+  .geo-piece details {
+    border-top: 1px solid var(--ink);
+    padding-top: 8px;
+  }
+  .geo-piece summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .geo-piece details ol,
+  .geo-piece details ul {
+    padding-left: 3ch;
+    margin: 8px 0 12px;
+  }
+  .geo-piece details li {
+    margin-bottom: 4px;
+  }
+  .geo-piece code {
+    background: var(--ink);
+    color: #fff;
+    font-size: 85%;
+    padding: 1px 4px;
+  }
+
+  /* Buttons: bracket style, phosphor hover per the site */
+  .geo-piece .gp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .geo-piece button {
+    font: inherit;
+    font-size: 13px;
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .geo-piece button:hover {
+    background: var(--phosphor);
+  }
+  .geo-piece .gp-status {
+    font-size: 12px;
+    color: #4d5157;
+    min-height: 1.4em;
+  }
+  .geo-piece textarea {
+    width: 100%;
+    height: 120px;
+    font: 11px/1.4 var(--mono);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    padding: 6px;
+    background: #fafafa;
+    color: var(--text);
+  }
+
+  /* Leaflet overrides, scoped to this map only */
+  .geo-piece .leaflet-container {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--sea);
+  }
+  .geo-piece .leaflet-popup-content-wrapper,
+  .geo-piece .leaflet-popup-tip {
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid var(--ink);
+  }
+  .geo-piece .leaflet-popup-content {
+    margin: 10px 12px;
+    line-height: 1.45;
+    font-size: 12px;
+    width: 250px;
+  }
+  .geo-piece .leaflet-popup-content b {
+    font-weight: 700;
+  }
+  .geo-piece .leaflet-control-zoom a,
+  .geo-piece .leaflet-bar {
+    border-radius: 0 !important;
+  }
+  .geo-piece .leaflet-bar {
+    border: 1px solid var(--ink);
+    box-shadow: none;
+  }
+  .geo-piece .leaflet-control-scale-line {
+    border-color: var(--ink);
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .geo-piece .gp-nm {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--ink);
+    border-top: 0;
+    font-size: 11px;
+    padding: 0 5px;
+    line-height: 1.6;
+  }
+  .geo-piece .leaflet-tooltip.gp-lab {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    font-size: 11px;
+    color: var(--ink);
+    text-shadow:
+      0 0 2px #fff,
+      0 0 2px #fff,
+      0 0 3px #fff;
+  }
+  .geo-piece .leaflet-tooltip.gp-lab::before {
+    display: none;
+  }
+  .geo-piece .leaflet-tooltip.gp-water {
+    color: var(--slate);
+    font-style: italic;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .geo-piece #gp-locator {
+      width: 84px;
+      height: 84px;
+    }
+    .geo-piece #gp-map {
+      height: 60vh;
+      min-height: 360px;
+    }
+  }
+  .geo-piece .leaflet-bottom.leaflet-left { bottom: 20px; }
+  .geo-piece .leaflet-control-attribution { font-size: 10px; }
+  @media (max-width: 520px) { .geo-piece .leaflet-bottom.leaflet-left { bottom: 30px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .geo-piece .leaflet-zoom-anim .leaflet-zoom-animated {
+      transition: none !important;
+    }
+  }
+</style>
+
+<div class="geo-piece" id="geo-piece-red-sea-return">
+  <header class="gp-col">
+    <div class="gp-prompt">user@ehtkinsons:~$ geoint/red_sea_return</div>
+    <h1>Red Sea Shipping Return - Suez to Bab el-Mandeb</h1>
+    <p class="gp-deck">
+      Container lines are back on the Suez route at about half of their 2023
+      capacity. Total traffic counts from the two main open sources point in
+      opposite directions year on year, and the security picture that drove the
+      2024 diversion has not cleared.
+    </p>
+    <p class="gp-meta">
+      Open-source assessment &middot; data through week ending 25 Oct 2026
+      &middot; accessed 3 Nov 2026
+    </p>
+  </header>
+
+  <div class="gp-wide gp-split">
+    <div class="gp-mapwrap">
+      <div
+        id="gp-map"
+        role="region"
+        aria-label="Map of the Suez Canal to Bab el-Mandeb shipping corridor"
+      ></div>
+      <div id="gp-locator" aria-hidden="true"></div>
+      <p class="gp-mapnote" id="gp-basenote">
+        Basemap: Esri World Ocean Base. If tiles cannot load, the map falls back
+        to inline Natural Earth 1:10m land.
+      </p>
+    </div>
+
+    <aside class="gp-side">
+      <div class="gp-legend" aria-label="Legend and layer toggles">
+        <h2>layers</h2>
+        <label
+          ><input type="checkbox" id="tg-choke" checked /><span
+            class="sw sw-choke"
+          ></span
+          >Chokepoint (canal shown as 3-vertex schematic)</label
+        >
+        <label
+          ><input type="checkbox" id="tg-event" checked /><span
+            class="sw sw-event"
+          ></span
+          >Security event in open reporting, Jul-Oct 2026</label
+        >
+        <label
+          ><input type="checkbox" id="tg-port" checked /><span
+            class="sw sw-port"
+          ></span
+          >Reference port (location context only)</label
+        >
+        <label
+          ><input type="checkbox" id="tg-land" /><span class="sw sw-land"></span
+          >Natural Earth land (offline base)</label
+        >
+      </div>
+
+      <figure class="gp-fig">
+        <h2>how_far_back</h2>
+        <div class="gp-bars" id="gp-bars"></div>
+        <figcaption>
+          Each bar is a 2026 measure as a share of its own pre-crisis benchmark
+          (tick = 100%). Sources and periods differ; see table below and Method.
+        </figcaption>
+      </figure>
+
+      <figure class="gp-fig">
+        <h2>weekly_transits</h2>
+        <div class="gp-tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Week (2026)</th>
+                <th class="r">Suez</th>
+                <th class="r">Bab el-Mandeb</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jan average</td>
+                <td class="r">&ndash;</td>
+                <td class="r">257</td>
+              </tr>
+              <tr>
+                <td>Jun average</td>
+                <td class="r">252</td>
+                <td class="r">316</td>
+              </tr>
+              <tr>
+                <td>3-30 Aug, 4-wk avg</td>
+                <td class="r">281</td>
+                <td class="r">&ndash;</td>
+              </tr>
+              <tr>
+                <td>14-20 Sep</td>
+                <td class="r">295</td>
+                <td class="r">264</td>
+              </tr>
+              <tr>
+                <td>21-27 Sep</td>
+                <td class="r">278</td>
+                <td class="r"><span class="pre">290 p</span></td>
+              </tr>
+              <tr>
+                <td>12-18 Oct</td>
+                <td class="r">&ndash;</td>
+                <td class="r">295</td>
+              </tr>
+              <tr>
+                <td>19-25 Oct</td>
+                <td class="r">305</td>
+                <td class="r">&ndash;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>
+          Cargo vessels over 10,000 dwt, Lloyd's List Intelligence. p =
+          preliminary. Bab el-Mandeb lags a week because of dark (AIS-off)
+          transits.
+        </figcaption>
+      </figure>
+    </aside>
+  </div>
+
+  <main class="gp-col">
+    <hr />
+    <h2>assessment</h2>
+    <ul class="gp-findings">
+      <li>
+        <b>The container return is real and recent.</b> Lloyd's counts 281
+        containerships (3.0m teu) through Suez in the four weeks to 25 Oct,
+        against 474 (5.5m teu) in October 2023. Clarksons puts the first two
+        weeks of October at 753,000 teu against 1.457m in the same weeks of
+        2023. More than 100 ultra-large and megamax ships have transited since 1
+        Sep, more than in all of 2025 plus January-August 2026. BIMCO counts 16
+        services that have announced a Suez return since early July.
+      </li>
+      <li>
+        <b>It is a partial return.</b> Suez tonnage is 36% below pre-crisis
+        levels and Bab el-Mandeb tonnage 46% below. Clarksons estimates 36% of
+        the container capacity that could use either Suez or the Cape went
+        through Suez in early October, against about 80% before the attacks.
+        Linerlytica does not expect a full return before Q1 2027; Drewry
+        projects 80% of pre-diversion levels by February.
+      </li>
+      <li>
+        <b>The open counts disagree on direction.</b> Lloyd's puts Suez 35%
+        above its October 2025 weekly average. IMF PortWatch, a satellite-AIS
+        count with a different vessel scope, has Suez at 41 transits a day, 3.3%
+        below the same week of 2025, and Bab el-Mandeb at 29 a day, 21.4% below
+        and near its series low. PortWatch's own chokepoint page warns of GPS
+        jamming, AIS spoofing and vessels going dark in this area. Read the
+        year-on-year direction as unresolved.
+      </li>
+      <li>
+        <b>The security driver has eased at sea, not ended.</b> UKMTO has
+        reported no attacks on shipping since 24 Aug. Over the same period the
+        Houthis declared a blockade of Saudi crude shipments through the strait
+        (20 Jul), an attack on 13 Sep halted crude exports from Yanbu, and
+        Houthi missiles struck Riyadh's King Khalid International Airport in
+        October. EU Aspides escort requests have surged and war-risk premiums
+        for the strait have held near 3% since early September.
+      </li>
+    </ul>
+
+    <hr />
+    <h2>where_the_counts_disagree</h2>
+    <div class="gp-tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th>Lloyd's List (&gt;10k dwt)</th>
+            <th>IMF PortWatch (sat-AIS)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Suez, latest week</td>
+            <td class="num">305 / week (19-25 Oct)</td>
+            <td class="num">41 / day (week to 25 Oct)</td>
+          </tr>
+          <tr>
+            <td>Suez, vs 2025</td>
+            <td class="num">+35% vs Oct 2025 weekly avg</td>
+            <td class="num">-3.3% vs same week 2025</td>
+          </tr>
+          <tr>
+            <td>Bab el-Mandeb, latest week</td>
+            <td class="num">295 / week (12-18 Oct)</td>
+            <td class="num">29 / day (week to 25 Oct)</td>
+          </tr>
+          <tr>
+            <td>Bab el-Mandeb, trend</td>
+            <td class="num">up from 257 / week Jan avg</td>
+            <td class="num">-21.4% vs same week 2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 10px">
+      Three explanations fit both series, and the open data cannot separate
+      them: PortWatch counts smaller cargo ships that Lloyd's excludes, so a
+      fall in regional traffic can hide a rise in deep-sea ships; ships that
+      switch AIS off are missed by satellite counts and only partly recovered by
+      Lloyd's later in the week; and the two sources draw chokepoint boundaries
+      differently. The two series should not be added or differenced against
+      each other.
+    </p>
+
+    <hr />
+    <h2>data_product</h2>
+    <p>
+      The map layer is one GeoJSON FeatureCollection (WGS84, EPSG:4326, lon/lat
+      order) with every figure and source URL carried as feature properties.
+    </p>
+    <div class="gp-actions">
+      <button type="button" id="gp-dl">[ download geojson ]</button>
+      <button type="button" id="gp-copy">[ copy geojson ]</button>
+    </div>
+    <div class="gp-status" id="gp-status" aria-live="polite"></div>
+    <textarea
+      id="gp-geojson-text"
+      readonly
+      aria-label="GeoJSON text"
+      hidden
+    ></textarea>
+
+    <hr />
+    <details>
+      <summary>method_and_sources</summary>
+      <h3>Question</h3>
+      <p>
+        Is the return of shipping to the Red Sea visible in open transit data,
+        and how far has it gone by late October 2026?
+      </p>
+      <h3>Sources (accessed 3 Nov 2026)</h3>
+      <ul>
+        <li>
+          <a
+            href="https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---29-october-2026"
+            target="_blank"
+            rel="noopener"
+            >Lloyd's List Intelligence, Red Sea Brief, 29 Oct 2026</a
+          >
+          - weekly Suez and Bab el-Mandeb transits, containership and crude
+          counts, tonnage vs pre-crisis, UKMTO security note.
+        </li>
+        <li>
+          <a
+            href="https://www.lloydslistintelligence.com/resources/blog/red-sea-brief-1-october-2026"
+            target="_blank"
+            rel="noopener"
+            >Lloyd's List Intelligence, Red Sea Brief, 1 Oct 2026</a
+          >
+          - September weekly counts, January and June averages, Saudi crude
+          blockade, Yanbu attack, Aspides escorts.
+        </li>
+        <li>
+          <a
+            href="https://www.elestrechodigital.com/en/indicators/ship-traffic-through-the-bab-el-mandeb-strait"
+            target="_blank"
+            rel="noopener"
+            >El Estrecho Digital, Bab el-Mandeb indicator</a
+          >
+          - republishes IMF PortWatch daily counts for 28 chokepoints (data to
+          25 Oct 2026).
+        </li>
+        <li>
+          <a
+            href="https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+            target="_blank"
+            rel="noopener"
+            >IMF PortWatch, Bab el-Mandeb chokepoint page</a
+          >
+          - AIS jamming, spoofing and dark-vessel caveat.
+        </li>
+        <li>
+          <a
+            href="https://wwd.com/sourcing-journal/logistics/red-sea-return-suez-canal-container-shipping-comeback-risk-houthis-1239347017/"
+            target="_blank"
+            rel="noopener"
+            >Sourcing Journal / WWD, 14 Oct 2026</a
+          >
+          - Clarksons teu figures and Suez share, Linerlytica and Drewry
+          outlooks, BIMCO service count, Suez Canal Authority figures, Riyadh
+          airport strike, war-risk premium (Reuters).
+        </li>
+        <li>
+          Wikipedia infobox coordinates:
+          <a
+            href="https://en.wikipedia.org/wiki/Bab-el-Mandeb"
+            target="_blank"
+            rel="noopener"
+            >Bab-el-Mandeb</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Port_Said"
+            target="_blank"
+            rel="noopener"
+            >Port Said</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Suez"
+            target="_blank"
+            rel="noopener"
+            >Suez</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Suez_Canal"
+            target="_blank"
+            rel="noopener"
+            >Suez Canal Bridge</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Yanbu"
+            target="_blank"
+            rel="noopener"
+            >Yanbu</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Gulf_of_Aden"
+            target="_blank"
+            rel="noopener"
+            >Gulf of Aden</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Hodeidah"
+            target="_blank"
+            rel="noopener"
+            >Hodeidah</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Port_Sudan"
+            target="_blank"
+            rel="noopener"
+            >Port Sudan</a
+          >,
+          <a
+            href="https://en.wikipedia.org/wiki/Jeddah"
+            target="_blank"
+            rel="noopener"
+            >Jeddah</a
+          >.
+        </li>
+        <li>
+          <a
+            href="https://www.naturalearthdata.com/"
+            target="_blank"
+            rel="noopener"
+            >Natural Earth</a
+          >
+          1:10m admin-0 and 1:110m land, via the
+          <a
+            href="https://github.com/topojson/world-atlas"
+            target="_blank"
+            rel="noopener"
+            >world-atlas 2.0.2</a
+          >
+          package. Public domain.
+        </li>
+        <li>
+          Basemap:
+          <a
+            href="https://www.arcgis.com/home/item.html?id=1e126e7520f9466c9ca28b8f28b5e500"
+            target="_blank"
+            rel="noopener"
+            >Esri World Ocean Base</a
+          >
+          (Esri, GEBCO, NOAA, National Geographic, DeLorme, HERE, Geonames.org
+          and other contributors).
+        </li>
+      </ul>
+      <h3>Processing</h3>
+      <ol>
+        <li>
+          Read each brief and article in full; recorded each figure with its
+          period, vessel scope and source URL. No figure was estimated or
+          interpolated.
+        </li>
+        <li>
+          Took point coordinates from Wikipedia infoboxes as published (decimal
+          degrees, WGS84). The canal is drawn through three sourced points (Port
+          Said, Suez Canal Bridge, Suez) and is a schematic, not the channel
+          alignment.
+        </li>
+        <li>
+          The Gulf of Aden symbol sits at the gulf's reference coordinate
+          (12&deg;N 48&deg;E). It marks the area named in the 28 Oct report, not
+          an incident position.
+        </li>
+        <li>
+          Natural Earth 1:10m countries converted from TopoJSON, clipped to 18-64&deg;E, 0-40&deg;N, simplified at 0.02&deg; (about 2 km) and
+          rounded to 0.001&deg;. Locator uses 1:110m land simplified at
+          0.3&deg;.
+        </li>
+        <li>
+          Shares in the bar chart are simple ratios of the published figures
+          (e.g. 3.0m / 5.5m teu = 55%). Tonnage shares are 100% minus the
+          published percentage decline.
+        </li>
+      </ol>
+      <h3>Coordinate reference</h3>
+      <p>
+        All data stored and exchanged in WGS84 geographic coordinates
+        (EPSG:4326), GeoJSON RFC 7946 lon/lat order. Displayed in Web Mercator
+        (EPSG:3857) by Leaflet. At this latitude band Mercator scale varies by
+        about 13% between 12&deg;N and 31&deg;N, so the scale bars are correct
+        only at the map centre. Distances in nautical miles (1 nmi = 1,852 m)
+        and kilometres.
+      </p>
+    </details>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  /* ============================================================
+     DATA LAYER  (swap this block to reuse the page)
+     GeoJSON FeatureCollection, WGS84 / EPSG:4326, [lon, lat].
+     kind: chokepoint | event | port
+     ============================================================ */
+  var GP_DATA = {
+    "type": "FeatureCollection",
+    "name": "red_sea_return_2026",
+    "crs_note": "WGS84 (EPSG:4326), RFC 7946 lon/lat",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "chokepoint", "name": "Suez Canal",
+          "geometry_note": "Schematic through three sourced points: Port Said, Suez Canal Bridge, Suez. Not the channel alignment.",
+          "lloyds_week": "19-25 Oct 2026: 305 transits, 27.6m dwt (-2% w/w; +35% vs Oct 2025 weekly avg)",
+          "lloyds_4wk": "28 Sep-25 Oct 2026: 1,195 transits, 111m dwt",
+          "tonnage_vs_precrisis": "-36%",
+          "containerships_4wk": "281 ships, 3.0m teu (Oct 2023: 474 ships, 5.5m teu)",
+          "portwatch_daily": "41/day, week ending 25 Oct 2026 (-3.3% y/y)",
+          "clarksons_teu": "753,000 teu first two weeks Oct 2026 vs 1.457m same period 2023",
+          "suez_share_of_capacity": "36% early Oct 2026 vs ~80% pre-attack (Clarksons)",
+          "sources": "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---29-october-2026 ; https://www.elestrechodigital.com/en/indicators/ship-traffic-through-the-bab-el-mandeb-strait ; https://wwd.com/sourcing-journal/logistics/red-sea-return-suez-canal-container-shipping-comeback-risk-houthis-1239347017/"
+        },
+        "geometry": { "type": "LineString", "coordinates": [[32.30611, 31.2625], [32.317572, 30.828248], [32.550, 29.967]] }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "chokepoint", "name": "Bab el-Mandeb",
+          "lloyds_week": "12-18 Oct 2026: 295 transits, 25.5m dwt (-8% w/w volume, +3% capacity)",
+          "lloyds_baselines": "Jan 2026 avg 257/week; Jun 2026 avg 316/week",
+          "tonnage_vs_precrisis": "-46%",
+          "portwatch_daily": "29/day, week ending 25 Oct 2026 (-21.4% y/y); series high 38 (Nov 2025), low 27 (Sep 2026)",
+          "pctc_q3": "144 car-carrier voyages in Q3 2026, highest since late 2023",
+          "caveat": "PortWatch reports GPS jamming, AIS spoofing and vessels going dark in the area.",
+          "sources": "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---29-october-2026 ; https://www.lloydslistintelligence.com/resources/blog/red-sea-brief-1-october-2026 ; https://www.elestrechodigital.com/en/indicators/ship-traffic-through-the-bab-el-mandeb-strait ; https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730 ; https://en.wikipedia.org/wiki/Bab-el-Mandeb"
+        },
+        "geometry": { "type": "Point", "coordinates": [43.333, 12.583] }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "event", "name": "Yanbu",
+          "date": "2026-09-13",
+          "summary": "Attack halted crude exports from Yanbu. Follows the Houthi blockade on Saudi crude through the strait declared 20 Jul 2026. VLCC liftings have resumed; pipeline reportedly at reduced rates.",
+          "position_note": "City coordinate; not the terminal or impact point.",
+          "sources": "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief-1-october-2026 ; https://en.wikipedia.org/wiki/Yanbu"
+        },
+        "geometry": { "type": "Point", "coordinates": [38.0581944, 24.0882639] }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "kind": "event", "name": "Gulf of Aden",
+          "date": "2026-10-28",
+          "summary": "Suspicious activity reported. UKMTO has recorded no attacks on shipping since 24 Aug 2026; reports of interactions with self-described Yemeni authorities have increased.",
+          "position_note": "Gulf reference coordinate (12N 48E); area of report, not incident position.",
+          "sources": "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---29-october-2026 ; https://en.wikipedia.org/wiki/Gulf_of_Aden"
+        },
+        "geometry": { "type": "Point", "coordinates": [48.0, 12.0] }
+      },
+      { "type": "Feature", "properties": { "kind": "port", "name": "Port Said", "role": "Suez Canal north entrance", "sources": "https://en.wikipedia.org/wiki/Port_Said" }, "geometry": { "type": "Point", "coordinates": [32.30611, 31.2625] } },
+      { "type": "Feature", "properties": { "kind": "port", "name": "Suez", "role": "Suez Canal south entrance", "sources": "https://en.wikipedia.org/wiki/Suez" }, "geometry": { "type": "Point", "coordinates": [32.550, 29.967] } },
+      { "type": "Feature", "properties": { "kind": "port", "name": "Jeddah", "role": "Saudi Red Sea port", "sources": "https://en.wikipedia.org/wiki/Jeddah" }, "geometry": { "type": "Point", "coordinates": [39.17278, 21.54333] } },
+      { "type": "Feature", "properties": { "kind": "port", "name": "Port Sudan", "role": "Sudanese Red Sea port", "sources": "https://en.wikipedia.org/wiki/Port_Sudan" }, "geometry": { "type": "Point", "coordinates": [37.20750, 19.60194] } },
+      { "type": "Feature", "properties": { "kind": "port", "name": "Hodeidah", "role": "Yemeni Red Sea port", "sources": "https://en.wikipedia.org/wiki/Hodeidah" }, "geometry": { "type": "Point", "coordinates": [42.95111, 14.80222] } }
+    ]
+  };
+
+  /* Offline base layers (Natural Earth, public domain). Not part of the data product. */
+  var GP_LAND = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Dhekelia"},"geometry":{"type":"Polygon","coordinates":[[[33.702,34.973],[33.716,34.998],[33.68,35.055],[33.716,35.067],[33.709,35.03],[33.767,35.032],[33.824,35.067],[33.867,35.067],[33.875,35.12],[33.9,35.109],[33.921,35.081],[33.9,35.06],[33.799,35.039],[33.86,34.991],[33.839,34.964],[33.885,34.949],[33.702,34.973]],[[33.795,34.978],[33.788,34.985],[33.759,34.988],[33.795,34.978]],[[33.752,35.005],[33.752,35.015],[33.741,35.013],[33.752,35.005]]]}},{"type":"Feature","properties":{"name":"Cyprus"},"geometry":{"type":"MultiPolygon","coordinates":[[[[33.77,34.979],[33.759,34.988],[33.795,34.978],[33.77,34.979]]],[[[33.741,35.013],[33.752,35.015],[33.752,35.005],[33.741,35.013]]],[[[33.655,34.944],[33.605,34.822],[33.399,34.773],[33.399,34.745],[33.259,34.701],[33.086,34.694],[32.964,34.625],[32.989,34.674],[32.913,34.66],[32.831,34.701],[32.708,34.645],[32.46,34.721],[32.323,34.898],[32.273,35.072],[32.287,35.098],[32.413,35.044],[32.553,35.179],[32.622,35.152],[32.661,35.187],[32.827,35.059],[33.173,35.163],[33.302,35.113],[33.349,35.155],[33.417,35.16],[33.461,35.094],[33.461,34.978],[33.518,35.044],[33.533,35.0],[33.619,35.017],[33.702,34.973],[33.655,34.944]]],[[[34.022,35.057],[34.098,34.966],[34.011,34.988],[33.839,34.964],[33.86,34.991],[33.806,35.05],[34.022,35.057]]]]}},{"type":"Feature","properties":{"name":"Israel"},"geometry":{"type":"Polygon","coordinates":[[[34.35,31.29],[34.368,31.393],[34.53,31.52],[34.483,31.584],[34.713,31.952],[34.839,32.281],[34.947,32.815],[35.063,32.859],[35.099,33.088],[35.282,33.102],[35.347,33.056],[35.48,33.088],[35.549,33.281],[35.603,33.24],[35.822,33.407],[35.811,33.36],[35.765,33.335],[35.801,33.313],[35.768,33.272],[35.829,33.19],[35.811,33.112],[35.847,33.098],[35.887,32.945],[35.757,32.744],[35.559,32.641],[35.581,32.56],[35.552,32.526],[35.581,32.497],[35.559,32.384],[35.408,32.414],[35.394,32.494],[35.361,32.511],[35.192,32.541],[35.063,32.463],[34.998,32.323],[35.009,32.244],[34.947,32.187],[35.009,31.876],[34.944,31.837],[35.181,31.805],[35.207,31.744],[35.106,31.726],[34.955,31.612],[34.868,31.396],[34.879,31.363],[35.163,31.363],[35.39,31.487],[35.459,31.493],[35.459,31.423],[35.397,31.258],[35.437,31.104],[35.142,30.43],[35.163,30.361],[35.124,30.245],[35.145,30.123],[35.073,29.995],[34.991,29.652],[34.911,29.49],[34.854,29.546],[34.825,29.741],[34.634,30.262],[34.526,30.41],[34.537,30.483],[34.263,31.224],[34.35,31.29]]]}},{"type":"Feature","properties":{"name":"Palestine"},"geometry":{"type":"MultiPolygon","coordinates":[[[[35.163,31.363],[34.926,31.346],[34.868,31.396],[34.973,31.631],[35.106,31.726],[35.207,31.744],[35.181,31.805],[34.944,31.837],[35.009,31.876],[34.947,32.187],[35.009,32.244],[34.998,32.323],[35.063,32.463],[35.192,32.541],[35.361,32.511],[35.394,32.494],[35.408,32.414],[35.559,32.384],[35.567,32.367],[35.574,32.237],[35.523,32.058],[35.559,31.766],[35.48,31.641],[35.459,31.493],[35.39,31.487],[35.163,31.363]]],[[[34.53,31.52],[34.368,31.393],[34.35,31.29],[34.249,31.212],[34.199,31.314],[34.483,31.584],[34.53,31.52]]]]}},{"type":"Feature","properties":{"name":"Lebanon"},"geometry":{"type":"Polygon","coordinates":[[[35.207,33.225],[35.189,33.281],[35.271,33.458],[35.351,33.514],[35.477,33.804],[35.469,33.902],[35.574,33.911],[35.642,34.0],[35.628,34.201],[35.664,34.311],[35.707,34.316],[35.75,34.39],[35.808,34.415],[35.804,34.464],[35.905,34.478],[35.984,34.539],[35.97,34.65],[36.261,34.627],[36.308,34.687],[36.366,34.63],[36.441,34.63],[36.438,34.598],[36.387,34.596],[36.384,34.554],[36.319,34.513],[36.434,34.495],[36.524,34.422],[36.517,34.353],[36.578,34.307],[36.567,34.245],[36.603,34.199],[36.474,34.054],[36.391,34.044],[36.301,33.965],[36.269,33.907],[36.369,33.836],[36.233,33.853],[36.164,33.83],[36.139,33.851],[36.049,33.816],[35.923,33.64],[36.031,33.598],[36.035,33.568],[35.934,33.527],[35.919,33.463],[35.757,33.336],[35.61,33.271],[35.603,33.24],[35.549,33.281],[35.48,33.088],[35.347,33.056],[35.282,33.102],[35.106,33.09],[35.207,33.225]]]}},{"type":"Feature","properties":{"name":"Ethiopia"},"geometry":{"type":"Polygon","coordinates":[[[34.22,10.026],[34.307,10.125],[34.325,10.269],[34.271,10.531],[34.404,10.76],[34.577,10.883],[34.739,10.755],[34.764,10.681],[34.951,10.87],[34.955,10.919],[34.915,10.964],[34.983,11.186],[34.944,11.253],[35.073,11.549],[35.041,11.728],[35.073,11.819],[35.217,11.897],[35.25,11.971],[35.318,12.023],[35.354,12.146],[35.405,12.185],[35.43,12.266],[35.689,12.66],[36.031,12.717],[36.099,12.695],[36.125,12.721],[36.135,13.033],[36.233,13.362],[36.384,13.572],[36.459,13.82],[36.431,13.97],[36.528,14.264],[36.747,14.332],[36.945,14.304],[36.996,14.264],[37.061,14.277],[37.122,14.421],[37.295,14.458],[37.554,14.105],[37.892,14.88],[38.007,14.725],[38.115,14.681],[38.231,14.679],[38.313,14.519],[38.429,14.418],[38.868,14.494],[38.979,14.568],[39.008,14.651],[39.127,14.602],[39.21,14.44],[39.267,14.487],[39.447,14.505],[39.516,14.568],[39.653,14.497],[39.797,14.495],[39.912,14.423],[39.962,14.455],[40.106,14.467],[40.239,14.428],[40.481,14.244],[40.833,14.105],[41.042,13.872],[41.193,13.616],[41.712,13.247],[41.946,12.876],[42.183,12.732],[42.378,12.466],[41.935,11.827],[41.791,11.704],[41.748,11.539],[41.787,11.26],[41.766,10.99],[41.939,10.929],[42.097,10.99],[42.392,11.007],[42.608,11.089],[42.731,11.066],[42.77,10.997],[42.925,10.998],[42.893,10.919],[42.835,10.889],[42.738,10.76],[42.713,10.676],[42.648,10.632],[42.767,10.451],[42.835,10.208],[42.983,10.091],[43.069,9.923],[43.188,9.884],[43.249,9.652],[43.371,9.544],[43.418,9.413],[43.548,9.337],[43.609,9.345],[43.983,9.009],[46.979,7.996],[47.979,7.996],[46.424,6.497],[44.941,4.911],[43.969,4.953],[43.53,4.842],[43.119,4.648],[42.961,4.518],[42.9,4.36],[42.831,4.303],[42.104,4.192],[41.942,4.087],[41.913,4.008],[41.834,3.95],[41.701,3.997],[41.643,3.969],[41.165,3.943],[40.765,4.284],[40.365,4.095],[40.167,4.036],[39.847,3.867],[39.764,3.685],[39.573,3.498],[39.537,3.405],[39.505,3.403],[39.437,3.462],[39.311,3.466],[39.314,3.494],[39.221,3.469],[39.069,3.526],[38.897,3.513],[38.724,3.56],[38.663,3.623],[38.659,3.594],[38.547,3.609],[38.508,3.651],[38.447,3.602],[38.101,3.612],[37.975,3.727],[37.097,4.284],[37.017,4.371],[36.845,4.433],[36.042,4.443],[35.941,4.507],[35.919,4.619],[35.786,4.764],[35.75,4.854],[35.757,5.063],[35.808,5.144],[35.775,5.247],[35.804,5.318],[35.685,5.38],[35.599,5.369],[35.469,5.431],[35.343,5.352],[35.286,5.374],[35.25,5.434],[35.261,5.512],[35.099,5.622],[35.081,5.7],[34.983,5.841],[34.958,6.063],[34.843,6.248],[34.832,6.353],[34.703,6.686],[34.62,6.736],[34.537,6.743],[34.505,6.89],[34.299,6.969],[34.206,7.054],[34.181,7.167],[34.134,7.164],[34.029,7.255],[34.008,7.41],[33.716,7.657],[33.551,7.692],[33.461,7.749],[33.349,7.719],[33.241,7.782],[33.057,7.798],[32.989,7.917],[33.119,8.104],[33.187,8.141],[33.169,8.205],[33.209,8.254],[33.165,8.293],[33.162,8.361],[33.234,8.455],[33.36,8.435],[33.486,8.474],[33.551,8.447],[33.601,8.464],[33.695,8.373],[33.741,8.367],[33.824,8.42],[33.95,8.433],[34.091,8.557],[34.112,8.626],[34.065,9.531],[34.22,10.026]]]}},{"type":"Feature","properties":{"name":"S. Sudan"},"geometry":{"type":"Polygon","coordinates":[[[35.783,4.621],[35.779,4.678],[35.739,4.681],[35.7,4.588],[35.61,4.621],[35.523,4.781],[35.57,4.904],[35.397,4.926],[35.433,5.004],[35.412,5.031],[35.264,4.948],[35.246,4.982],[34.667,4.766],[34.382,4.621],[33.489,3.749],[33.165,3.763],[32.996,3.886],[32.755,3.769],[32.373,3.731],[32.186,3.619],[32.157,3.511],[32.075,3.533],[32.031,3.585],[31.931,3.599],[31.902,3.704],[31.779,3.817],[31.686,3.712],[31.524,3.656],[31.293,3.775],[31.142,3.785],[30.944,3.68],[30.84,3.491],[30.836,3.563],[30.779,3.602],[30.746,3.675],[30.692,3.633],[30.552,3.604],[30.527,3.867],[30.188,3.957],[30.123,4.102],[30.044,4.133],[29.99,4.219],[29.932,4.236],[29.929,4.308],[29.788,4.369],[29.796,4.556],[29.536,4.661],[29.457,4.669],[29.403,4.512],[29.302,4.387],[29.241,4.387],[29.22,4.34],[28.986,4.496],[28.791,4.489],[28.755,4.555],[28.694,4.533],[28.64,4.431],[28.557,4.374],[28.496,4.369],[28.402,4.278],[28.356,4.283],[28.302,4.352],[28.179,4.347],[28.1,4.442],[28.05,4.42],[28.01,4.48],[28.014,4.55],[27.848,4.553],[27.772,4.595],[27.744,4.788],[27.686,4.798],[27.639,4.891],[27.513,4.923],[27.441,5.007],[27.441,5.071],[27.387,5.144],[27.279,5.23],[27.218,5.426],[27.261,5.578],[27.218,5.585],[27.218,5.645],[27.124,5.769],[27.034,5.786],[26.98,5.86],[26.916,5.85],[26.894,5.89],[26.818,5.895],[26.775,5.981],[26.545,6.03],[26.48,6.105],[26.426,6.073],[26.509,6.206],[26.455,6.23],[26.451,6.28],[26.289,6.387],[26.271,6.466],[26.379,6.654],[26.091,6.831],[26.026,6.996],[25.8,7.104],[25.785,7.143],[25.454,7.278],[25.191,7.501],[25.166,7.581],[25.278,7.66],[25.231,7.852],[25.029,7.918],[24.831,8.167],[24.615,8.217],[24.514,8.207],[24.432,8.271],[24.331,8.246],[24.154,8.318],[24.122,8.373],[24.136,8.438],[24.252,8.58],[24.212,8.627],[24.237,8.682],[24.169,8.69],[24.381,8.844],[24.554,8.881],[24.558,9.001],[24.662,9.183],[24.68,9.374],[24.795,9.533],[24.795,9.82],[24.914,9.891],[24.975,9.967],[25.076,10.287],[25.839,10.421],[25.893,10.357],[25.904,10.181],[26.012,10.122],[26.102,9.988],[26.181,9.96],[26.556,9.521],[26.624,9.48],[26.696,9.477],[27.081,9.607],[27.895,9.595],[28.046,9.332],[28.845,9.325],[28.827,9.428],[28.914,9.529],[29.133,9.668],[29.482,9.762],[29.612,9.914],[29.616,10.058],[30.012,10.27],[30.483,9.972],[30.764,9.725],[31.164,9.764],[31.236,9.793],[31.664,10.215],[31.866,10.471],[31.941,10.655],[32.431,11.083],[32.348,11.307],[32.348,11.702],[32.082,12.0],[32.748,12.003],[32.733,12.216],[33.209,12.211],[33.144,11.935],[33.133,11.686],[33.083,11.599],[33.183,10.843],[33.14,10.738],[33.381,10.645],[33.918,10.174],[33.968,10.048],[33.972,9.848],[33.903,9.71],[33.882,9.499],[33.9,9.455],[34.069,9.455],[34.112,8.626],[34.091,8.557],[33.972,8.445],[33.824,8.42],[33.752,8.369],[33.695,8.373],[33.601,8.464],[33.551,8.447],[33.486,8.474],[33.36,8.435],[33.234,8.455],[33.162,8.361],[33.165,8.293],[33.209,8.254],[33.169,8.205],[33.187,8.141],[33.119,8.104],[32.989,7.917],[33.057,7.798],[33.241,7.782],[33.349,7.719],[33.461,7.749],[33.551,7.692],[33.716,7.657],[34.008,7.41],[34.029,7.255],[34.134,7.164],[34.181,7.167],[34.206,7.054],[34.299,6.969],[34.505,6.89],[34.537,6.743],[34.62,6.736],[34.703,6.686],[34.832,6.353],[34.843,6.248],[34.958,6.063],[34.983,5.841],[35.081,5.7],[35.099,5.622],[35.261,5.512],[35.25,5.434],[35.286,5.374],[35.343,5.352],[35.469,5.431],[35.599,5.369],[35.685,5.38],[35.804,5.318],[35.775,5.247],[35.808,5.144],[35.757,5.063],[35.75,4.854],[35.786,4.764],[35.919,4.619],[35.783,4.621]]]}},{"type":"Feature","properties":{"name":"Somalia"},"geometry":{"type":"Polygon","coordinates":[[[48.941,9.452],[48.941,11.25],[49.239,11.301],[49.304,11.346],[49.419,11.344],[49.578,11.459],[49.851,11.464],[49.934,11.513],[50.071,11.508],[50.269,11.589],[50.438,11.691],[50.514,11.772],[50.561,11.908],[50.64,11.954],[50.798,11.989],[51.029,11.885],[51.292,11.832],[51.248,11.652],[51.126,11.512],[51.083,11.341],[51.086,11.187],[51.191,11.138],[51.115,10.993],[51.162,10.598],[51.108,10.576],[51.094,10.482],[51.011,10.434],[51.22,10.443],[51.176,10.563],[51.292,10.48],[51.396,10.478],[51.418,10.448],[51.396,10.395],[51.367,10.368],[51.274,10.379],[51.241,10.426],[51.09,10.407],[50.928,10.328],[50.885,10.102],[50.903,10.012],[50.806,9.624],[50.831,9.419],[50.77,9.32],[50.647,9.212],[50.633,9.073],[50.42,8.857],[50.392,8.734],[50.32,8.621],[50.305,8.504],[50.165,8.334],[50.093,8.161],[49.931,8.052],[49.823,7.933],[49.805,7.827],[49.826,7.758],[49.751,7.65],[49.743,7.589],[49.247,6.811],[49.074,6.415],[49.085,6.307],[49.038,6.144],[48.645,5.48],[48.203,4.909],[47.947,4.457],[46.835,3.232],[46.352,2.788],[46.028,2.439],[45.233,1.968],[45.002,1.866],[44.549,1.559],[44.156,1.24],[44.138,1.191],[43.933,1.01],[43.782,0.921],[42.891,0.0],[40.97,0.0],[40.967,2.814],[41.341,3.2],[41.913,4.008],[41.924,4.07],[42.137,4.2],[42.299,4.202],[42.831,4.303],[42.9,4.36],[42.961,4.518],[43.119,4.648],[43.53,4.842],[43.969,4.953],[44.941,4.911],[45.935,5.997],[47.979,7.996],[48.941,9.452]]]}},{"type":"Feature","properties":{"name":"Kenya"},"geometry":{"type":"Polygon","coordinates":[[[35.941,4.507],[36.042,4.443],[36.845,4.433],[37.017,4.371],[37.097,4.284],[37.975,3.727],[38.101,3.612],[38.447,3.602],[38.508,3.651],[38.547,3.609],[38.659,3.594],[38.663,3.623],[38.724,3.56],[38.897,3.513],[39.069,3.526],[39.221,3.469],[39.314,3.494],[39.311,3.466],[39.437,3.462],[39.505,3.403],[39.537,3.405],[39.573,3.498],[39.764,3.685],[39.847,3.867],[40.167,4.036],[40.365,4.095],[40.765,4.284],[41.165,3.943],[41.643,3.969],[41.701,3.997],[41.834,3.95],[41.885,3.977],[41.341,3.2],[40.967,2.814],[40.97,0.0],[33.917,0.0],[33.893,0.11],[34.087,0.347],[34.076,0.423],[34.13,0.57],[34.278,0.681],[34.307,0.769],[34.389,0.816],[34.487,1.083],[34.562,1.093],[34.58,1.152],[34.685,1.21],[34.796,1.232],[34.778,1.389],[34.839,1.438],[34.861,1.519],[34.973,1.654],[35.005,1.917],[34.962,1.978],[34.969,2.101],[34.865,2.348],[34.868,2.412],[34.922,2.454],[34.875,2.591],[34.818,2.598],[34.739,2.844],[34.685,2.881],[34.631,2.869],[34.573,2.945],[34.533,3.118],[34.433,3.182],[34.382,3.477],[34.436,3.526],[34.44,3.668],[34.335,3.734],[34.278,3.71],[34.242,3.783],[34.152,3.776],[34.181,3.796],[34.148,3.823],[34.206,3.874],[34.083,3.878],[34.109,3.96],[34.062,4.008],[34.069,4.089],[34.029,4.188],[33.975,4.22],[34.382,4.621],[34.667,4.766],[35.246,4.982],[35.264,4.948],[35.412,5.031],[35.433,5.004],[35.397,4.926],[35.57,4.904],[35.523,4.781],[35.61,4.621],[35.7,4.588],[35.739,4.681],[35.779,4.678],[35.783,4.621],[35.923,4.602],[35.941,4.507]]]}},{"type":"Feature","properties":{"name":"Pakistan"},"geometry":{"type":"Polygon","coordinates":[[[64.0,25.339],[63.737,25.385],[63.553,25.356],[63.47,25.289],[63.517,25.223],[63.499,25.194],[63.143,25.262],[63.028,25.221],[62.772,25.262],[62.477,25.258],[62.466,25.223],[62.491,25.214],[62.416,25.206],[62.344,25.155],[62.38,25.088],[62.257,25.098],[62.315,25.13],[62.297,25.186],[62.146,25.218],[62.059,25.162],[62.099,25.106],[61.883,25.103],[61.847,25.037],[61.753,25.013],[61.721,25.037],[61.728,25.083],[61.782,25.187],[61.588,25.203],[61.62,25.285],[61.642,25.613],[61.674,25.658],[61.66,25.77],[61.76,25.837],[61.832,26.226],[62.095,26.315],[62.124,26.374],[62.264,26.361],[62.25,26.417],[62.297,26.51],[62.426,26.565],[62.704,26.604],[62.754,26.645],[63.143,26.626],[63.175,26.685],[63.182,26.83],[63.265,26.889],[63.236,26.942],[63.236,27.075],[63.262,27.116],[63.319,27.117],[63.272,27.204],[63.179,27.259],[62.891,27.214],[62.743,27.266],[62.776,27.286],[62.758,27.349],[62.815,27.496],[62.736,27.995],[62.761,28.247],[62.574,28.229],[62.362,28.419],[61.894,28.543],[61.566,28.87],[61.512,29.007],[61.469,29.036],[61.487,29.081],[61.397,29.159],[61.332,29.275],[61.336,29.375],[60.846,29.858],[62.477,29.407],[63.568,29.498],[64.0,29.418],[64.0,25.339]]]}},{"type":"Feature","properties":{"name":"Syria"},"geometry":{"type":"Polygon","coordinates":[[[35.887,32.945],[35.847,33.098],[35.811,33.112],[35.829,33.19],[35.768,33.272],[35.801,33.313],[35.765,33.335],[35.919,33.463],[35.934,33.527],[36.035,33.568],[36.031,33.598],[35.923,33.64],[35.948,33.71],[36.049,33.816],[36.139,33.851],[36.359,33.824],[36.369,33.858],[36.269,33.907],[36.301,33.965],[36.391,34.044],[36.474,34.054],[36.603,34.199],[36.567,34.245],[36.578,34.307],[36.517,34.353],[36.524,34.422],[36.434,34.495],[36.319,34.513],[36.384,34.554],[36.387,34.596],[36.438,34.598],[36.441,34.63],[36.366,34.63],[36.308,34.687],[36.261,34.627],[35.97,34.65],[35.865,34.924],[35.901,35.022],[35.887,35.109],[35.963,35.197],[35.916,35.288],[35.919,35.418],[35.819,35.51],[35.772,35.505],[35.779,35.542],[35.725,35.582],[35.779,35.613],[35.772,35.668],[35.84,35.743],[35.797,35.849],[35.873,35.852],[35.912,35.918],[35.981,35.927],[36.002,35.869],[36.157,35.822],[36.197,35.952],[36.269,35.959],[36.297,36.001],[36.359,35.994],[36.362,36.219],[36.452,36.2],[36.481,36.226],[36.672,36.237],[36.65,36.307],[36.578,36.334],[36.596,36.366],[36.531,36.479],[36.639,36.828],[36.963,36.754],[37.017,36.707],[37.014,36.643],[37.053,36.621],[37.219,36.658],[37.446,36.634],[37.655,36.732],[37.82,36.761],[38.223,36.908],[38.479,36.855],[38.724,36.693],[39.033,36.702],[39.239,36.661],[39.764,36.742],[39.98,36.806],[40.412,37.004],[40.707,37.1],[40.898,37.122],[41.201,37.065],[41.481,37.075],[42.011,37.176],[42.212,37.325],[42.223,37.288],[42.291,37.284],[42.345,37.24],[42.335,37.171],[42.378,37.061],[41.845,36.617],[41.384,36.516],[41.276,36.356],[41.237,36.06],[41.355,35.825],[41.359,35.624],[41.262,35.494],[41.201,35.243],[41.197,34.768],[40.967,34.402],[40.689,34.331],[38.774,33.372],[36.819,32.317],[36.387,32.379],[36.179,32.528],[36.071,32.516],[36.002,32.654],[35.757,32.744],[35.887,32.945]]]}},{"type":"Feature","properties":{"name":"Somaliland"},"geometry":{"type":"Polygon","coordinates":[[[48.941,9.452],[47.979,7.996],[46.979,7.996],[44.023,8.985],[43.609,9.345],[43.548,9.337],[43.418,9.413],[43.371,9.544],[43.249,9.652],[43.188,9.884],[43.069,9.923],[42.983,10.091],[42.835,10.208],[42.767,10.451],[42.648,10.612],[42.821,10.873],[42.893,10.919],[43.242,11.488],[43.289,11.461],[43.281,11.5],[43.375,11.392],[43.461,11.351],[43.49,11.382],[43.487,11.24],[43.829,10.802],[44.347,10.414],[44.585,10.384],[44.75,10.428],[44.963,10.416],[44.988,10.46],[45.319,10.662],[45.488,10.684],[45.769,10.878],[45.855,10.824],[45.884,10.841],[46.104,10.77],[46.237,10.792],[46.37,10.696],[46.482,10.701],[46.647,10.748],[46.885,10.899],[47.007,10.939],[47.166,11.073],[47.385,11.181],[47.522,11.187],[47.709,11.101],[47.767,11.13],[48.131,11.137],[48.343,11.275],[48.656,11.331],[48.941,11.25],[48.941,9.452]]]}},{"type":"Feature","properties":{"name":"Congo"},"geometry":{"type":"Polygon","coordinates":[[[18.614,3.128],[18.528,3.065],[18.394,2.714],[18.315,2.576],[18.232,2.503],[18.074,2.16],[18.074,1.573],[18.0,1.36],[18.0,3.547],[18.117,3.552],[18.182,3.477],[18.247,3.575],[18.38,3.574],[18.474,3.633],[18.571,3.489],[18.636,3.449],[18.614,3.128]]]}},{"type":"Feature","properties":{"name":"Dem. Rep. Congo"},"geometry":{"type":"Polygon","coordinates":[[[18.646,4.046],[18.621,4.17],[18.538,4.306],[18.556,4.354],[18.754,4.401],[18.852,4.593],[18.999,4.751],[19.082,4.909],[19.197,4.95],[19.237,5.011],[19.431,5.136],[19.568,5.156],[19.78,5.119],[19.838,5.088],[19.892,5.002],[20.004,4.975],[20.173,4.879],[20.238,4.806],[20.338,4.772],[20.457,4.622],[20.454,4.529],[20.58,4.414],[20.871,4.453],[21.076,4.396],[21.112,4.34],[21.21,4.291],[21.289,4.333],[21.375,4.278],[21.537,4.244],[21.634,4.295],[21.739,4.293],[21.89,4.237],[22.009,4.242],[22.304,4.129],[22.452,4.146],[22.542,4.227],[22.538,4.278],[22.614,4.374],[22.592,4.474],[22.689,4.492],[22.776,4.71],[22.855,4.712],[22.905,4.825],[22.977,4.835],[23.017,4.751],[23.1,4.712],[23.168,4.739],[23.265,4.636],[23.413,4.59],[23.449,4.659],[23.672,4.767],[23.816,4.821],[23.949,4.818],[23.949,4.867],[23.978,4.854],[24.108,4.923],[24.154,4.902],[24.208,4.957],[24.259,4.93],[24.295,5.004],[24.399,5.036],[24.36,5.063],[24.396,5.122],[24.432,5.068],[24.46,5.107],[24.514,5.087],[24.669,4.957],[24.655,4.93],[24.73,4.918],[24.957,4.992],[25.076,4.951],[25.13,5.019],[25.306,5.033],[25.35,5.142],[25.306,5.184],[25.364,5.311],[25.544,5.375],[25.742,5.25],[25.792,5.262],[25.825,5.195],[25.872,5.217],[25.911,5.169],[25.972,5.228],[26.026,5.19],[26.131,5.259],[26.199,5.239],[26.224,5.183],[26.39,5.149],[26.502,5.048],[26.739,5.095],[26.808,5.039],[26.869,5.038],[26.991,5.171],[27.117,5.2],[27.441,5.071],[27.438,5.014],[27.513,4.923],[27.657,4.879],[27.686,4.798],[27.762,4.757],[27.772,4.595],[27.848,4.553],[28.014,4.55],[28.01,4.48],[28.05,4.42],[28.1,4.442],[28.179,4.347],[28.302,4.352],[28.381,4.276],[28.496,4.369],[28.64,4.431],[28.694,4.533],[28.755,4.555],[28.816,4.479],[28.986,4.496],[29.194,4.337],[29.241,4.387],[29.302,4.387],[29.389,4.494],[29.457,4.669],[29.619,4.641],[29.796,4.556],[29.788,4.369],[29.929,4.308],[29.932,4.236],[29.99,4.219],[30.044,4.133],[30.123,4.102],[30.188,3.957],[30.527,3.867],[30.552,3.604],[30.692,3.633],[30.746,3.675],[30.779,3.602],[30.836,3.563],[30.84,3.491],[30.897,3.52],[30.912,3.393],[30.822,3.281],[30.746,3.077],[30.746,3.037],[30.843,2.934],[30.854,2.853],[30.735,2.593],[30.71,2.446],[30.797,2.441],[30.872,2.332],[30.93,2.405],[30.969,2.405],[31.056,2.29],[31.178,2.302],[31.189,2.221],[31.279,2.152],[31.243,2.05],[31.027,1.779],[30.681,1.5],[30.48,1.238],[30.239,1.135],[30.221,1.017],[30.156,0.909],[29.947,0.825],[29.918,0.619],[29.94,0.499],[29.839,0.359],[29.796,0.164],[29.76,0.173],[29.713,0.1],[29.713,0.0],[18.0,0.0],[18.0,1.36],[18.074,1.573],[18.074,2.16],[18.232,2.503],[18.315,2.576],[18.394,2.714],[18.528,3.065],[18.621,3.145],[18.643,3.324],[18.592,3.71],[18.646,4.046]]]}},{"type":"Feature","properties":{"name":"Oman"},"geometry":{"type":"MultiPolygon","coordinates":[[[[56.35,25.294],[56.346,25.267],[56.209,25.221],[56.234,25.312],[56.292,25.328],[56.35,25.294]],[[56.288,25.272],[56.267,25.282],[56.263,25.25],[56.288,25.272]]],[[[56.209,26.263],[56.213,26.207],[56.404,26.214],[56.368,26.244],[56.31,26.221],[56.317,26.29],[56.364,26.28],[56.321,26.31],[56.364,26.386],[56.461,26.332],[56.501,26.359],[56.508,26.324],[56.454,26.319],[56.4,26.268],[56.486,26.236],[56.461,26.202],[56.432,26.221],[56.479,26.146],[56.378,26.174],[56.393,26.201],[56.328,26.174],[56.335,26.111],[56.364,26.146],[56.364,26.104],[56.472,26.099],[56.378,26.038],[56.422,26.023],[56.404,25.981],[56.454,25.947],[56.382,25.925],[56.4,25.902],[56.364,25.807],[56.274,25.709],[56.278,25.628],[56.206,25.618],[56.144,25.67],[56.141,25.733],[56.173,25.765],[56.141,25.822],[56.184,26.015],[56.162,26.074],[56.076,26.062],[56.209,26.263]]],[[[56.612,24.497],[56.94,24.115],[57.152,23.953],[57.646,23.791],[57.797,23.782],[57.887,23.722],[58.132,23.713],[58.319,23.62],[58.585,23.647],[58.661,23.563],[58.762,23.543],[58.819,23.403],[58.931,23.318],[59.082,23.055],[59.233,22.943],[59.298,22.793],[59.536,22.584],[59.518,22.562],[59.626,22.58],[59.723,22.541],[59.744,22.496],[59.744,22.538],[59.824,22.509],[59.845,22.445],[59.813,22.237],[59.687,22.082],[59.644,21.925],[59.604,21.91],[59.5,21.756],[59.345,21.445],[59.053,21.277],[58.837,21.045],[58.794,20.927],[58.679,20.829],[58.668,20.772],[58.729,20.787],[58.729,20.767],[58.668,20.746],[58.603,20.664],[58.517,20.417],[58.445,20.358],[58.276,20.368],[58.204,20.405],[58.214,20.466],[58.236,20.424],[58.265,20.588],[58.207,20.613],[58.092,20.567],[58.078,20.48],[57.955,20.4],[57.966,20.331],[57.854,20.26],[57.822,20.201],[57.847,20.112],[57.815,19.976],[57.689,19.728],[57.721,19.652],[57.703,19.549],[57.775,19.409],[57.75,19.267],[57.811,19.157],[57.8,19.095],[57.84,19.029],[57.815,18.992],[57.71,18.945],[57.502,18.953],[57.206,18.909],[56.807,18.745],[56.641,18.56],[56.645,18.467],[56.548,18.19],[56.562,18.149],[56.461,18.085],[56.357,17.94],[56.033,17.943],[55.446,17.84],[55.37,17.697],[55.234,17.558],[55.23,17.489],[55.302,17.417],[55.248,17.276],[55.266,17.248],[55.028,17.011],[54.809,16.952],[54.697,16.971],[54.676,17.02],[54.593,17.038],[54.085,17.011],[54.013,16.978],[53.981,16.908],[53.754,16.868],[53.617,16.758],[53.34,16.734],[53.092,16.643],[52.793,17.281],[52.721,17.298],[51.979,18.995],[54.978,19.995],[55.637,21.979],[55.187,22.703],[55.194,23.024],[55.32,23.276],[55.374,23.47],[55.446,23.553],[55.54,23.771],[55.532,23.875],[55.457,23.963],[55.648,24.026],[55.806,24.007],[55.997,24.081],[55.932,24.222],[55.756,24.23],[55.806,24.341],[55.759,24.559],[55.817,24.644],[55.788,24.855],[55.831,24.921],[55.936,24.978],[56.004,24.956],[56.029,24.861],[55.979,24.887],[55.957,24.868],[56.076,24.73],[56.119,24.735],[56.17,24.824],[56.31,24.895],[56.328,24.973],[56.382,24.978],[56.612,24.497]]],[[[55.864,17.52],[55.892,17.504],[55.835,17.491],[55.864,17.52]]],[[[56.094,17.52],[55.972,17.498],[55.99,17.535],[56.058,17.547],[56.094,17.52]]],[[[58.949,20.508],[58.844,20.437],[58.787,20.28],[58.654,20.171],[58.643,20.356],[58.7,20.431],[58.769,20.451],[58.794,20.539],[58.906,20.697],[58.949,20.508]]]]}},{"type":"Feature","properties":{"name":"Uzbekistan"},"geometry":{"type":"Polygon","coordinates":[[[63.708,39.191],[63.478,39.404],[62.592,39.89],[62.462,40.0],[64.0,40.0],[64.0,39.029],[63.708,39.191]]]}},{"type":"Feature","properties":{"name":"United Arab Emirates"},"geometry":{"type":"MultiPolygon","coordinates":[[[[56.35,25.593],[56.371,25.525],[56.36,25.057],[56.382,24.978],[56.328,24.973],[56.31,24.895],[56.17,24.824],[56.098,24.73],[56.033,24.753],[55.964,24.853],[55.979,24.887],[56.029,24.861],[55.979,24.971],[55.896,24.968],[55.799,24.887],[55.817,24.644],[55.759,24.559],[55.774,24.426],[55.81,24.389],[55.756,24.23],[55.932,24.222],[55.997,24.081],[55.806,24.007],[55.648,24.026],[55.457,23.963],[55.532,23.875],[55.54,23.771],[55.226,23.121],[55.19,22.996],[55.187,22.703],[55.122,22.624],[52.559,22.938],[51.58,24.102],[51.572,24.365],[51.594,24.385],[51.634,24.227],[51.673,24.277],[51.702,24.222],[51.76,24.291],[51.781,24.262],[51.77,24.176],[51.81,24.0],[51.929,23.965],[51.932,23.988],[52.156,23.967],[52.343,24.007],[52.573,24.152],[52.602,24.21],[52.681,24.14],[52.948,24.137],[53.005,24.166],[53.066,24.122],[53.146,24.122],[53.164,24.171],[53.254,24.098],[53.444,24.12],[53.588,24.048],[53.88,24.064],[54.427,24.292],[54.485,24.389],[54.485,24.448],[54.539,24.433],[54.514,24.475],[54.575,24.448],[54.571,24.473],[54.416,24.536],[54.452,24.556],[54.467,24.536],[54.485,24.569],[54.539,24.498],[54.582,24.509],[54.636,24.598],[54.614,24.622],[54.672,24.666],[54.643,24.748],[54.708,24.804],[54.769,24.801],[54.758,24.831],[55.082,25.017],[55.284,25.26],[55.32,25.225],[55.302,25.284],[55.367,25.358],[55.471,25.412],[55.55,25.579],[55.547,25.53],[55.626,25.537],[55.684,25.623],[55.961,25.824],[55.936,25.777],[55.95,25.768],[55.964,25.834],[56.036,25.915],[56.008,25.907],[56.076,26.06],[56.162,26.074],[56.184,26.015],[56.141,25.822],[56.173,25.765],[56.141,25.733],[56.144,25.67],[56.206,25.618],[56.35,25.593]],[[55.302,25.194],[55.327,25.201],[55.32,25.225],[55.302,25.194]],[[56.22,25.216],[56.346,25.267],[56.35,25.294],[56.292,25.328],[56.234,25.312],[56.22,25.216]]],[[[56.288,25.272],[56.285,25.255],[56.263,25.25],[56.26,25.275],[56.288,25.272]]],[[[53.653,24.193],[53.848,24.276],[53.862,24.235],[53.966,24.173],[53.884,24.14],[53.837,24.178],[53.776,24.13],[53.639,24.161],[53.653,24.193]]],[[[54.114,24.272],[54.114,24.318],[54.19,24.277],[54.182,24.245],[54.114,24.272]]],[[[52.634,24.367],[52.652,24.325],[52.591,24.254],[52.555,24.308],[52.588,24.36],[52.634,24.367]]],[[[53.185,24.287],[53.329,24.336],[53.358,24.314],[53.416,24.412],[53.448,24.38],[53.426,24.33],[53.322,24.262],[53.185,24.287]]],[[[54.395,24.522],[54.398,24.483],[54.47,24.426],[54.334,24.453],[54.395,24.522]]],[[[54.182,24.314],[54.193,24.346],[54.233,24.358],[54.258,24.287],[54.182,24.314]]],[[[54.326,24.321],[54.308,24.314],[54.28,24.365],[54.312,24.355],[54.305,24.385],[54.334,24.363],[54.326,24.321]]],[[[52.325,24.48],[52.282,24.497],[52.3,24.534],[52.332,24.525],[52.325,24.48]]]]}},{"type":"Feature","properties":{"name":"Albania"},"geometry":{"type":"Polygon","coordinates":[[[20.299,39.988],[20.389,39.799],[20.281,39.804],[20.299,39.728],[20.245,39.664],[20.184,39.637],[20.09,39.682],[19.989,39.687],[20.018,39.844],[19.906,39.907],[19.942,39.94],[19.892,40.0],[20.378,39.995],[20.299,39.988]]]}},{"type":"Feature","properties":{"name":"Azerbaijan"},"geometry":{"type":"MultiPolygon","coordinates":[[[[49.423,39.935],[49.445,39.873],[49.394,39.782],[49.423,39.709],[49.337,39.647],[49.286,39.522],[49.297,39.476],[49.409,39.387],[49.409,39.324],[49.365,39.351],[49.409,39.289],[49.308,39.346],[49.272,39.336],[49.236,39.279],[49.203,39.034],[49.077,38.963],[49.056,39.007],[49.124,39.029],[49.149,39.083],[49.07,39.111],[49.041,39.184],[48.966,39.184],[48.933,39.125],[48.951,39.032],[48.923,38.936],[48.869,38.863],[48.833,38.872],[48.876,38.434],[48.779,38.444],[48.66,38.392],[48.577,38.421],[48.415,38.618],[48.311,38.6],[48.228,38.662],[48.224,38.721],[48.077,38.78],[47.994,38.85],[47.99,38.892],[48.059,38.948],[48.285,38.993],[48.307,39.046],[48.271,39.108],[48.141,39.181],[48.105,39.268],[48.152,39.319],[48.339,39.378],[47.972,39.704],[47.825,39.68],[47.555,39.522],[47.407,39.476],[47.292,39.38],[47.101,39.309],[47.022,39.191],[46.867,39.165],[46.586,38.907],[46.514,38.882],[46.475,38.951],[46.493,39.083],[46.395,39.164],[46.395,39.196],[46.514,39.184],[46.604,39.216],[46.359,39.41],[46.493,39.466],[46.525,39.555],[46.395,39.577],[46.345,39.618],[46.183,39.593],[45.978,39.768],[45.816,39.839],[45.744,39.94],[45.611,39.959],[45.575,39.995],[49.481,40.0],[49.423,39.935]]],[[[45.438,39.005],[45.431,39.059],[45.312,39.201],[45.153,39.213],[45.089,39.351],[44.955,39.434],[44.887,39.606],[44.808,39.637],[44.775,39.702],[45.035,39.77],[45.143,39.684],[45.15,39.576],[45.261,39.599],[45.312,39.534],[45.445,39.488],[45.585,39.545],[45.765,39.562],[45.798,39.537],[45.801,39.447],[45.765,39.355],[45.985,39.25],[45.949,39.177],[46.125,38.863],[45.438,39.005]]]]}},{"type":"Feature","properties":{"name":"Turkey"},"geometry":{"type":"MultiPolygon","coordinates":[[[[44.599,39.831],[44.693,39.794],[44.808,39.64],[44.567,39.767],[44.459,39.699],[44.387,39.415],[44.297,39.382],[44.178,39.412],[44.016,39.375],[44.07,39.287],[44.077,39.201],[44.196,39.12],[44.138,38.993],[44.192,38.89],[44.275,38.843],[44.243,38.659],[44.297,38.622],[44.289,38.382],[44.408,38.382],[44.459,38.338],[44.372,38.25],[44.361,38.147],[44.235,37.994],[44.203,37.897],[44.369,37.86],[44.433,37.806],[44.437,37.767],[44.505,37.779],[44.595,37.717],[44.541,37.632],[44.588,37.583],[44.567,37.446],[44.801,37.293],[44.754,37.215],[44.765,37.143],[44.61,37.178],[44.455,37.077],[44.343,37.043],[44.286,36.969],[44.235,36.984],[44.181,37.087],[44.189,37.129],[44.25,37.17],[44.235,37.237],[44.088,37.311],[43.991,37.313],[43.893,37.225],[43.811,37.2],[43.746,37.23],[43.479,37.244],[43.335,37.32],[43.271,37.308],[43.116,37.37],[42.936,37.32],[42.77,37.376],[42.716,37.355],[42.547,37.141],[42.356,37.11],[42.345,37.24],[42.291,37.284],[42.223,37.288],[42.212,37.325],[42.011,37.176],[41.481,37.075],[41.201,37.065],[40.898,37.122],[40.707,37.1],[40.412,37.004],[39.98,36.806],[39.764,36.742],[39.239,36.661],[39.033,36.702],[38.724,36.693],[38.479,36.855],[38.223,36.908],[37.82,36.761],[37.655,36.732],[37.446,36.634],[37.219,36.658],[37.053,36.621],[37.014,36.643],[37.017,36.707],[36.963,36.754],[36.639,36.828],[36.531,36.479],[36.596,36.366],[36.578,36.334],[36.65,36.307],[36.672,36.237],[36.481,36.226],[36.452,36.2],[36.362,36.219],[36.359,35.994],[36.297,36.001],[36.269,35.959],[36.197,35.952],[36.139,35.82],[36.002,35.869],[35.981,35.927],[35.912,35.918],[35.977,36.018],[35.786,36.305],[35.919,36.448],[36.189,36.604],[36.211,36.643],[36.189,36.801],[36.096,36.898],[36.02,36.926],[35.804,36.774],[35.649,36.754],[35.613,36.72],[35.606,36.741],[35.581,36.685],[35.649,36.734],[35.711,36.72],[35.649,36.698],[35.606,36.658],[35.696,36.707],[35.624,36.602],[35.556,36.587],[35.505,36.617],[35.48,36.599],[35.531,36.582],[35.444,36.597],[35.347,36.541],[34.983,36.72],[34.901,36.72],[34.854,36.781],[34.771,36.817],[34.692,36.813],[34.555,36.768],[34.278,36.587],[34.17,36.467],[34.076,36.415],[34.076,36.329],[34.001,36.303],[33.957,36.214],[33.932,36.29],[33.871,36.315],[33.687,36.138],[33.648,36.192],[33.551,36.128],[33.457,36.158],[33.158,36.138],[33.086,36.082],[32.942,36.104],[32.805,36.026],[32.672,36.047],[32.366,36.178],[32.021,36.546],[31.815,36.59],[31.38,36.768],[31.34,36.808],[30.775,36.85],[30.685,36.891],[30.57,36.781],[30.57,36.528],[30.476,36.401],[30.519,36.342],[30.426,36.226],[30.397,36.205],[30.383,36.275],[30.159,36.298],[30.109,36.241],[30.048,36.259],[29.99,36.217],[29.842,36.192],[29.781,36.139],[29.706,36.158],[29.673,36.123],[29.634,36.192],[29.583,36.185],[29.623,36.199],[29.421,36.231],[29.41,36.268],[29.349,36.232],[29.097,36.391],[29.13,36.411],[29.097,36.474],[29.122,36.494],[29.115,36.553],[29.014,36.548],[29.043,36.624],[29.112,36.626],[29.097,36.665],[28.939,36.751],[28.849,36.665],[28.87,36.631],[28.885,36.671],[28.903,36.658],[28.87,36.607],[28.827,36.602],[28.842,36.638],[28.748,36.698],[28.615,36.705],[28.611,36.817],[28.597,36.795],[28.546,36.823],[28.528,36.79],[28.485,36.801],[28.453,36.884],[28.377,36.854],[28.424,36.828],[28.395,36.79],[28.316,36.817],[28.276,36.796],[28.316,36.828],[28.258,36.847],[28.248,36.768],[28.294,36.72],[28.233,36.72],[28.035,36.565],[27.978,36.565],[27.96,36.602],[28.035,36.602],[28.089,36.644],[28.05,36.638],[28.039,36.69],[28.028,36.67],[27.967,36.688],[28.118,36.719],[28.082,36.747],[28.111,36.774],[28.129,36.754],[28.118,36.801],[27.916,36.741],[27.718,36.756],[27.682,36.727],[27.672,36.658],[27.553,36.685],[27.474,36.651],[27.405,36.665],[27.355,36.712],[27.416,36.709],[27.448,36.754],[27.61,36.766],[27.646,36.806],[27.762,36.781],[27.898,36.812],[28.028,36.781],[28.057,36.808],[28.006,36.828],[28.006,36.857],[28.057,36.871],[28.028,36.926],[28.122,36.938],[28.165,36.911],[28.158,36.947],[28.186,36.938],[28.212,37.001],[28.244,36.989],[28.33,37.036],[28.125,37.036],[28.111,37.014],[27.985,37.034],[27.636,36.98],[27.567,36.997],[27.564,36.974],[27.438,37.028],[27.398,37.028],[27.384,36.994],[27.376,37.028],[27.33,37.014],[27.308,36.96],[27.265,36.964],[27.229,37.061],[27.294,37.11],[27.261,37.11],[27.254,37.124],[27.322,37.124],[27.322,37.159],[27.344,37.131],[27.384,37.153],[27.459,37.09],[27.564,37.126],[27.528,37.193],[27.596,37.186],[27.618,37.274],[27.553,37.273],[27.513,37.229],[27.51,37.267],[27.463,37.252],[27.492,37.327],[27.398,37.323],[27.398,37.365],[27.438,37.391],[27.409,37.413],[27.33,37.352],[27.189,37.357],[27.225,37.406],[27.222,37.477],[27.178,37.467],[27.207,37.597],[27.013,37.666],[27.25,37.744],[27.261,37.816],[27.236,37.845],[27.276,37.929],[27.24,37.988],[27.117,37.994],[26.977,38.064],[26.872,38.036],[26.761,38.216],[26.635,38.203],[26.595,38.103],[26.566,38.146],[26.556,38.122],[26.523,38.147],[26.52,38.179],[26.419,38.22],[26.419,38.2],[26.39,38.262],[26.354,38.228],[26.232,38.281],[26.307,38.323],[26.293,38.37],[26.322,38.377],[26.318,38.333],[26.386,38.318],[26.383,38.343],[26.476,38.367],[26.451,38.426],[26.491,38.406],[26.512,38.433],[26.44,38.473],[26.386,38.455],[26.404,38.488],[26.347,38.622],[26.358,38.662],[26.404,38.677],[26.505,38.652],[26.631,38.519],[26.642,38.468],[26.588,38.461],[26.588,38.419],[26.674,38.308],[26.7,38.326],[26.674,38.402],[26.703,38.431],[26.797,38.358],[27.013,38.412],[27.088,38.402],[27.164,38.446],[27.024,38.463],[26.934,38.434],[26.898,38.495],[26.858,38.507],[26.815,38.542],[26.89,38.509],[26.836,38.549],[26.847,38.598],[26.793,38.598],[26.718,38.652],[26.754,38.666],[26.718,38.721],[26.818,38.755],[26.905,38.735],[26.934,38.779],[26.898,38.816],[26.962,38.806],[26.959,38.845],[27.063,38.887],[27.042,38.941],[26.865,38.914],[26.808,38.951],[26.815,39.022],[26.793,39.022],[26.883,39.071],[26.876,39.091],[26.75,39.184],[26.718,39.263],[26.61,39.275],[26.646,39.317],[26.635,39.297],[26.671,39.282],[26.815,39.4],[26.8,39.434],[26.93,39.488],[26.944,39.561],[26.894,39.584],[26.25,39.466],[26.113,39.459],[26.07,39.496],[26.156,39.65],[26.138,39.837],[26.187,40.0],[44.402,40.0],[44.466,39.973],[44.599,39.831]]],[[[26.073,39.785],[25.98,39.834],[26.005,39.846],[26.077,39.844],[26.073,39.785]]]]}},{"type":"Feature","properties":{"name":"Armenia"},"geometry":{"type":"Polygon","coordinates":[[[45.611,39.959],[45.744,39.94],[45.816,39.839],[45.978,39.768],[46.183,39.593],[46.345,39.618],[46.395,39.577],[46.525,39.555],[46.493,39.466],[46.359,39.41],[46.604,39.216],[46.514,39.184],[46.395,39.196],[46.395,39.164],[46.493,39.083],[46.475,38.951],[46.514,38.882],[46.367,38.924],[46.136,38.863],[45.949,39.177],[45.985,39.25],[45.765,39.355],[45.801,39.447],[45.798,39.537],[45.765,39.562],[45.585,39.545],[45.445,39.488],[45.312,39.534],[45.261,39.599],[45.168,39.566],[45.143,39.684],[45.067,39.756],[44.775,39.702],[44.693,39.794],[44.599,39.831],[44.523,39.934],[44.402,40.0],[45.575,39.995],[45.611,39.959]]]}},{"type":"Feature","properties":{"name":"Libya"},"geometry":{"type":"Polygon","coordinates":[[[18.207,30.77],[18.654,30.422],[18.967,30.278],[19.24,30.273],[19.615,30.422],[19.748,30.511],[20.036,30.819],[20.148,31.045],[20.148,31.217],[20.022,31.396],[19.921,31.717],[19.939,31.959],[20.047,32.146],[20.324,32.409],[20.562,32.558],[21.051,32.772],[21.415,32.793],[21.624,32.936],[21.717,32.95],[21.879,32.902],[22.149,32.948],[22.207,32.887],[22.34,32.882],[22.513,32.791],[23.107,32.639],[23.103,32.516],[23.15,32.479],[23.128,32.396],[23.096,32.436],[23.082,32.333],[23.197,32.291],[23.312,32.163],[23.298,32.224],[23.406,32.19],[23.668,32.183],[24.0,32.094],[23.971,32.067],[24.09,32.006],[24.547,31.991],[24.734,32.033],[25.018,31.948],[25.029,31.837],[25.155,31.663],[25.087,31.614],[25.022,31.494],[24.849,31.349],[24.882,31.038],[24.99,30.751],[24.907,30.498],[24.687,30.182],[24.813,29.89],[24.799,29.797],[24.871,29.638],[24.864,29.503],[24.982,29.181],[24.979,19.997],[23.982,19.995],[23.982,19.497],[18.0,22.449],[18.016,30.837],[18.207,30.77]]]}},{"type":"Feature","properties":{"name":"Greece"},"geometry":{"type":"MultiPolygon","coordinates":[[[[28.237,36.373],[28.165,36.237],[28.06,36.116],[28.096,36.104],[28.089,36.055],[27.992,36.062],[27.826,35.913],[27.78,35.89],[27.733,35.915],[27.711,35.952],[27.758,36.084],[27.682,36.158],[27.772,36.199],[27.808,36.275],[27.898,36.34],[28.215,36.455],[28.237,36.373]]],[[[27.877,36.541],[27.844,36.528],[27.808,36.575],[27.762,36.575],[27.787,36.617],[27.862,36.646],[27.816,36.611],[27.87,36.624],[27.877,36.541]]],[[[27.582,36.212],[27.517,36.231],[27.549,36.244],[27.618,36.242],[27.582,36.212]]],[[[27.445,36.405],[27.398,36.379],[27.351,36.432],[27.315,36.411],[27.301,36.474],[27.369,36.472],[27.387,36.421],[27.445,36.405]]],[[[27.355,36.864],[27.214,36.823],[27.132,36.761],[26.991,36.754],[26.973,36.678],[26.923,36.707],[26.926,36.766],[26.988,36.768],[27.06,36.839],[27.164,36.891],[27.355,36.864]]],[[[27.232,35.472],[27.182,35.469],[27.135,35.403],[27.092,35.452],[27.121,35.493],[27.11,35.562],[27.067,35.589],[27.153,35.717],[27.157,35.802],[27.214,35.829],[27.218,35.726],[27.157,35.613],[27.232,35.472]]],[[[27.196,36.568],[27.128,36.57],[27.139,36.6],[27.196,36.607],[27.196,36.568]]],[[[27.06,37.706],[26.869,37.644],[26.786,37.647],[26.707,37.713],[26.599,37.678],[26.581,37.717],[26.595,37.762],[26.772,37.815],[26.966,37.747],[26.944,37.789],[26.995,37.796],[27.067,37.774],[27.031,37.754],[27.06,37.706]]],[[[26.955,37.028],[26.916,37.041],[26.89,37.09],[27.045,36.996],[27.042,36.945],[26.944,36.926],[26.919,36.958],[26.955,37.028]]],[[[27.006,35.398],[26.876,35.349],[26.847,35.373],[26.901,35.425],[27.002,35.437],[27.006,35.398]]],[[[26.887,37.105],[26.836,37.105],[26.851,37.124],[26.818,37.121],[26.772,37.183],[26.851,37.188],[26.887,37.105]]],[[[24.0,39.974],[23.971,39.967],[23.992,39.954],[23.938,39.952],[23.876,40.0],[23.992,40.0],[24.0,39.974]]],[[[23.748,39.93],[23.618,39.924],[23.445,39.974],[23.359,39.961],[23.38,40.0],[23.604,39.998],[23.748,39.93]]],[[[22.711,39.957],[22.729,39.885],[22.851,39.79],[22.941,39.581],[23.103,39.498],[23.272,39.322],[23.344,39.179],[23.211,39.132],[23.229,39.118],[23.204,39.105],[23.053,39.098],[23.082,39.147],[23.114,39.159],[23.1,39.105],[23.218,39.179],[23.136,39.297],[22.938,39.361],[22.941,39.304],[22.844,39.289],[22.826,39.221],[22.855,39.159],[22.884,39.191],[22.999,39.069],[22.963,39.008],[23.074,39.037],[22.984,38.954],[22.848,38.926],[22.794,38.878],[22.689,38.878],[22.614,38.914],[22.524,38.885],[22.524,38.858],[22.574,38.865],[22.552,38.848],[22.592,38.829],[22.704,38.851],[22.768,38.785],[22.866,38.755],[22.916,38.775],[23.042,38.747],[23.103,38.639],[23.182,38.654],[23.186,38.686],[23.305,38.652],[23.337,38.617],[23.294,38.579],[23.287,38.556],[23.38,38.536],[23.334,38.503],[23.521,38.49],[23.542,38.512],[23.672,38.357],[23.967,38.279],[24.079,38.166],[23.989,38.102],[24.032,38.007],[24.01,37.926],[24.046,37.906],[24.01,37.892],[24.068,37.865],[24.054,37.823],[24.086,37.764],[24.032,37.651],[23.949,37.678],[23.902,37.782],[23.82,37.83],[23.78,37.803],[23.697,37.94],[23.629,37.933],[23.643,37.953],[23.553,37.98],[23.596,38.021],[23.575,38.048],[23.449,38.022],[23.409,37.975],[23.226,37.973],[23.092,37.911],[23.017,37.926],[23.013,37.848],[23.114,37.85],[23.182,37.809],[23.182,37.774],[23.121,37.74],[23.175,37.72],[23.168,37.614],[23.337,37.536],[23.359,37.575],[23.312,37.617],[23.398,37.637],[23.373,37.556],[23.424,37.527],[23.395,37.516],[23.524,37.46],[23.445,37.414],[23.262,37.401],[23.229,37.376],[23.28,37.35],[23.186,37.34],[23.204,37.303],[23.168,37.3],[23.074,37.355],[23.071,37.401],[23.143,37.413],[23.132,37.448],[23.046,37.46],[23.046,37.487],[23.006,37.46],[22.923,37.541],[22.855,37.516],[22.779,37.597],[22.725,37.566],[22.758,37.397],[22.912,37.183],[22.902,37.121],[22.956,37.124],[22.981,37.083],[23.013,36.987],[22.992,36.982],[23.092,36.818],[23.082,36.79],[23.114,36.781],[23.089,36.732],[23.053,36.747],[23.024,36.715],[23.06,36.693],[23.035,36.649],[23.082,36.579],[23.154,36.541],[23.136,36.508],[23.204,36.457],[23.197,36.433],[23.096,36.443],[23.053,36.523],[22.974,36.519],[22.884,36.655],[22.837,36.687],[22.819,36.665],[22.786,36.793],[22.686,36.81],[22.578,36.783],[22.578,36.741],[22.524,36.685],[22.549,36.678],[22.552,36.651],[22.524,36.671],[22.527,36.612],[22.484,36.607],[22.513,36.467],[22.491,36.391],[22.47,36.452],[22.354,36.513],[22.387,36.557],[22.387,36.707],[22.358,36.702],[22.221,36.898],[22.138,36.918],[22.153,37.021],[22.048,37.034],[21.944,36.994],[21.922,36.864],[21.969,36.795],[21.883,36.727],[21.822,36.808],[21.706,36.818],[21.688,36.891],[21.71,36.943],[21.598,37.046],[21.566,37.156],[21.591,37.22],[21.681,37.284],[21.674,37.396],[21.552,37.561],[21.4,37.656],[21.343,37.669],[21.314,37.637],[21.285,37.786],[21.112,37.843],[21.105,37.879],[21.134,37.946],[21.206,37.946],[21.325,38.022],[21.29,38.021],[21.368,38.122],[21.375,38.22],[21.408,38.186],[21.4,38.215],[21.624,38.154],[21.85,38.341],[22.02,38.313],[22.218,38.188],[22.333,38.179],[22.682,38.066],[22.866,37.94],[22.974,37.973],[22.855,38.036],[22.884,38.054],[22.941,38.083],[23.067,38.059],[23.172,38.08],[23.218,38.103],[23.175,38.146],[23.222,38.159],[23.128,38.173],[23.15,38.186],[23.121,38.208],[23.067,38.183],[22.952,38.225],[22.923,38.206],[22.97,38.193],[22.909,38.193],[22.894,38.242],[22.804,38.227],[22.765,38.249],[22.797,38.282],[22.696,38.316],[22.646,38.39],[22.646,38.362],[22.592,38.345],[22.599,38.303],[22.563,38.294],[22.47,38.421],[22.401,38.453],[22.383,38.343],[22.225,38.36],[22.189,38.323],[22.131,38.373],[21.958,38.412],[21.879,38.379],[21.832,38.397],[21.764,38.328],[21.717,38.358],[21.598,38.352],[21.519,38.296],[21.429,38.331],[21.49,38.309],[21.49,38.358],[21.422,38.363],[21.372,38.409],[21.361,38.468],[21.307,38.495],[21.354,38.433],[21.336,38.395],[21.156,38.304],[21.141,38.336],[21.084,38.343],[21.141,38.399],[21.08,38.421],[21.084,38.441],[21.105,38.426],[21.12,38.441],[21.08,38.488],[21.098,38.525],[21.03,38.512],[21.026,38.608],[20.986,38.664],[20.914,38.686],[20.86,38.804],[20.774,38.76],[20.731,38.809],[20.749,38.856],[20.806,38.868],[20.756,38.907],[20.77,38.959],[20.817,38.921],[20.86,38.961],[20.868,38.926],[20.976,38.948],[21.084,38.865],[21.102,38.91],[21.174,38.873],[21.141,38.931],[21.159,38.998],[21.084,39.062],[21.037,39.022],[21.058,39.008],[20.9,39.078],[20.868,39.052],[20.886,39.037],[20.846,39.037],[20.821,39.115],[20.742,39.029],[20.832,38.964],[20.767,38.978],[20.734,38.949],[20.688,39.073],[20.479,39.225],[20.482,39.282],[20.324,39.304],[20.238,39.4],[20.216,39.441],[20.266,39.447],[20.216,39.495],[20.263,39.508],[20.133,39.53],[20.184,39.625],[20.0,39.694],[20.184,39.637],[20.245,39.664],[20.299,39.728],[20.281,39.804],[20.389,39.799],[20.299,39.988],[20.379,40.0],[22.653,39.983],[22.711,39.957]]],[[[24.064,37.701],[24.064,37.705],[24.068,37.7],[24.064,37.701]]],[[[26.599,39.012],[26.538,39.019],[26.491,39.113],[26.437,39.103],[26.548,38.988],[26.422,38.968],[26.167,39.022],[26.088,39.083],[26.224,39.132],[26.293,39.177],[26.271,39.201],[26.174,39.196],[26.062,39.091],[25.89,39.145],[25.836,39.179],[25.843,39.228],[25.918,39.297],[26.034,39.282],[26.163,39.324],[26.163,39.378],[26.343,39.383],[26.419,39.331],[26.383,39.277],[26.541,39.165],[26.613,39.04],[26.599,39.012]]],[[[26.548,37.327],[26.566,37.274],[26.545,37.278],[26.538,37.372],[26.602,37.35],[26.548,37.327]]],[[[26.466,36.582],[26.372,36.572],[26.343,36.509],[26.3,36.513],[26.26,36.587],[26.394,36.585],[26.361,36.638],[26.466,36.582]]],[[[26.232,37.571],[25.976,37.516],[26.073,37.637],[26.196,37.632],[26.361,37.686],[26.232,37.571]]],[[[26.268,35.26],[26.3,35.185],[26.322,35.197],[26.242,35.039],[26.134,35.0],[25.983,35.039],[25.346,34.991],[25.108,34.937],[24.738,34.932],[24.759,35.042],[24.72,35.094],[24.565,35.106],[24.403,35.191],[24.05,35.191],[23.989,35.233],[23.827,35.253],[23.611,35.234],[23.517,35.307],[23.553,35.322],[23.539,35.375],[23.604,35.613],[23.622,35.525],[23.704,35.503],[23.73,35.53],[23.712,35.648],[23.751,35.687],[23.78,35.672],[23.776,35.584],[23.816,35.535],[24.025,35.521],[24.093,35.554],[24.082,35.591],[24.183,35.586],[24.205,35.542],[24.183,35.513],[24.072,35.498],[24.187,35.452],[24.252,35.479],[24.266,35.369],[24.342,35.348],[24.698,35.427],[24.842,35.403],[24.972,35.425],[25.054,35.403],[25.076,35.344],[25.375,35.342],[25.454,35.294],[25.659,35.349],[25.767,35.336],[25.724,35.294],[25.76,35.26],[25.713,35.174],[25.728,35.133],[25.796,35.115],[25.897,35.185],[26.059,35.233],[26.156,35.197],[26.293,35.288],[26.293,35.315],[26.322,35.315],[26.268,35.26]]],[[[26.124,38.488],[26.156,38.461],[26.163,38.303],[26.113,38.284],[26.113,38.223],[26.008,38.157],[25.89,38.22],[25.875,38.276],[25.965,38.303],[25.99,38.379],[25.933,38.463],[25.843,38.515],[25.85,38.581],[26.016,38.601],[26.109,38.542],[26.145,38.564],[26.124,38.488]]],[[[26.073,36.893],[26.005,36.891],[25.879,36.795],[25.756,36.769],[25.738,36.795],[25.846,36.808],[25.846,36.85],[25.972,36.898],[25.951,36.918],[25.998,36.938],[26.073,36.893]]],[[[25.767,36.401],[25.854,36.364],[25.746,36.357],[25.767,36.401]]],[[[25.782,37.124],[25.836,37.137],[25.843,37.11],[25.782,37.124]]],[[[25.648,36.911],[25.684,36.891],[25.656,36.879],[25.616,36.894],[25.648,36.911]]],[[[25.623,38.585],[25.609,38.541],[25.562,38.536],[25.522,38.598],[25.623,38.585]]],[[[25.587,37.161],[25.58,37.018],[25.548,36.965],[25.45,36.918],[25.342,37.083],[25.533,37.2],[25.587,37.161]]],[[[25.49,36.398],[25.465,36.342],[25.36,36.357],[25.436,36.391],[25.422,36.452],[25.368,36.474],[25.418,36.47],[25.49,36.398]]],[[[25.472,36.871],[25.479,36.871],[25.479,36.835],[25.429,36.844],[25.472,36.871]]],[[[25.306,37.413],[25.314,37.489],[25.35,37.509],[25.378,37.467],[25.396,37.494],[25.461,37.47],[25.306,37.413]]],[[[25.35,39.907],[25.371,39.817],[25.35,39.789],[25.238,39.858],[25.281,39.89],[25.252,39.919],[25.177,39.844],[25.213,39.804],[25.144,39.817],[25.166,39.859],[25.047,39.837],[25.069,39.92],[25.033,39.995],[25.252,40.0],[25.285,39.954],[25.356,40.0],[25.447,39.993],[25.35,39.907]]],[[[25.263,36.768],[25.306,36.795],[25.411,36.712],[25.375,36.655],[25.274,36.722],[25.263,36.768]]],[[[25.188,36.985],[25.101,37.024],[25.152,37.11],[25.238,37.153],[25.224,37.134],[25.26,37.124],[25.292,37.153],[25.27,37.046],[25.188,36.985]]],[[[24.997,37.637],[24.986,37.679],[25.245,37.624],[25.26,37.59],[25.216,37.533],[24.997,37.637]]],[[[25.13,36.66],[25.069,36.638],[25.105,36.7],[25.184,36.719],[25.13,36.66]]],[[[25.026,37.007],[25.087,37.041],[25.08,36.953],[25.026,37.007]]],[[[25.04,39.52],[24.986,39.468],[24.975,39.537],[25.004,39.564],[25.047,39.545],[25.04,39.52]]],[[[24.957,37.686],[24.777,37.862],[24.716,37.879],[24.694,37.967],[24.781,38.0],[24.849,37.914],[24.954,37.906],[24.943,37.843],[24.986,37.816],[24.957,37.774],[24.993,37.754],[24.957,37.686]]],[[[24.964,36.597],[24.842,36.665],[24.867,36.665],[24.964,36.597]]],[[[24.964,37.403],[24.882,37.364],[24.889,37.397],[24.86,37.397],[24.9,37.448],[24.896,37.511],[24.939,37.5],[24.964,37.403]]],[[[24.766,36.95],[24.709,36.904],[24.644,37.05],[24.716,37.021],[24.766,36.95]]],[[[24.72,37.593],[24.658,37.607],[24.734,37.632],[24.72,37.593]]],[[[24.658,38.769],[24.594,38.792],[24.568,38.762],[24.532,38.796],[24.576,38.809],[24.558,38.846],[24.435,38.878],[24.46,38.968],[24.493,38.981],[24.561,38.944],[24.579,38.875],[24.68,38.807],[24.658,38.769]]],[[[24.644,36.747],[24.608,36.781],[24.622,36.795],[24.655,36.783],[24.644,36.747]]],[[[24.572,36.781],[24.522,36.817],[24.561,36.845],[24.608,36.828],[24.572,36.781]]],[[[24.568,37.988],[24.489,37.96],[24.428,38.021],[24.37,37.972],[24.288,38.086],[24.205,38.09],[24.187,38.218],[24.126,38.218],[24.154,38.281],[24.108,38.257],[24.122,38.309],[24.025,38.331],[24.068,38.352],[24.043,38.402],[23.65,38.406],[23.614,38.461],[23.593,38.453],[23.636,38.5],[23.614,38.558],[23.517,38.588],[23.445,38.677],[23.204,38.829],[22.97,38.888],[22.981,38.845],[22.833,38.823],[22.837,38.855],[23.035,38.926],[23.128,39.005],[23.308,39.039],[23.427,38.954],[23.481,38.838],[23.593,38.77],[23.722,38.762],[23.773,38.708],[23.859,38.682],[24.154,38.652],[24.126,38.598],[24.23,38.522],[24.183,38.439],[24.252,38.296],[24.252,38.228],[24.345,38.159],[24.478,38.139],[24.586,38.159],[24.568,37.988]]],[[[24.547,36.754],[24.536,36.682],[24.327,36.651],[24.356,36.754],[24.46,36.7],[24.41,36.761],[24.547,36.754]]],[[[24.522,37.203],[24.532,37.131],[24.421,37.124],[24.435,37.185],[24.522,37.203]]],[[[24.442,37.487],[24.432,37.446],[24.482,37.413],[24.442,37.35],[24.367,37.31],[24.403,37.37],[24.374,37.438],[24.442,37.487]]],[[[24.313,37.538],[24.277,37.531],[24.277,37.622],[24.32,37.679],[24.374,37.686],[24.403,37.656],[24.313,37.538]]],[[[24.136,34.816],[24.046,34.854],[24.093,34.87],[24.136,34.816]]],[[[24.082,39.306],[24.064,39.297],[24.05,39.351],[24.09,39.349],[24.082,39.306]]],[[[23.834,39.147],[23.956,39.289],[23.967,39.252],[23.834,39.147]]],[[[23.884,36.832],[23.877,36.844],[23.884,36.844],[23.884,36.832]]],[[[23.586,39.208],[23.794,39.118],[23.715,39.078],[23.586,39.208]]],[[[23.506,37.35],[23.496,37.32],[23.373,37.303],[23.463,37.357],[23.571,37.359],[23.506,37.35]]],[[[23.499,37.967],[23.424,37.96],[23.456,37.973],[23.431,37.988],[23.532,37.995],[23.546,37.953],[23.575,37.953],[23.467,37.884],[23.402,37.906],[23.499,37.967]]],[[[23.524,37.693],[23.485,37.679],[23.424,37.762],[23.564,37.769],[23.524,37.693]]],[[[23.499,37.533],[23.524,37.522],[23.438,37.522],[23.481,37.556],[23.499,37.533]]],[[[23.398,39.164],[23.47,39.214],[23.514,39.179],[23.46,39.132],[23.398,39.164]]],[[[23.456,36.906],[23.449,36.93],[23.456,36.928],[23.456,36.906]]],[[[23.33,35.864],[23.334,35.829],[23.272,35.905],[23.33,35.864]]],[[[23.157,37.271],[23.161,37.244],[23.096,37.274],[23.157,37.271]]],[[[23.103,36.237],[23.06,36.217],[23.053,36.145],[22.992,36.138],[22.909,36.205],[22.898,36.329],[22.945,36.389],[23.103,36.237]]],[[[21.782,36.736],[21.778,36.7],[21.75,36.712],[21.782,36.736]]],[[[21.71,36.801],[21.728,36.795],[21.696,36.741],[21.71,36.801]]],[[[20.997,37.7],[20.893,37.734],[20.842,37.701],[20.846,37.654],[20.814,37.651],[20.619,37.823],[20.619,37.865],[20.709,37.926],[20.742,37.862],[20.85,37.837],[20.997,37.7]]],[[[20.943,38.627],[20.871,38.583],[20.904,38.642],[20.95,38.649],[20.943,38.627]]],[[[20.907,38.549],[20.893,38.549],[20.932,38.603],[20.94,38.605],[20.907,38.549]]],[[[20.76,38.627],[20.799,38.595],[20.752,38.627],[20.738,38.652],[20.806,38.666],[20.76,38.627]]],[[[20.616,38.12],[20.565,38.09],[20.511,38.11],[20.468,38.193],[20.511,38.179],[20.436,38.279],[20.425,38.176],[20.382,38.152],[20.346,38.183],[20.4,38.363],[20.479,38.309],[20.529,38.338],[20.536,38.473],[20.572,38.473],[20.626,38.352],[20.598,38.303],[20.63,38.259],[20.68,38.282],[20.799,38.132],[20.796,38.066],[20.72,38.066],[20.616,38.12]]],[[[20.763,38.323],[20.688,38.336],[20.619,38.482],[20.673,38.497],[20.662,38.461],[20.709,38.446],[20.673,38.377],[20.727,38.389],[20.763,38.323]]],[[[20.544,38.569],[20.601,38.782],[20.688,38.85],[20.731,38.782],[20.698,38.689],[20.724,38.708],[20.716,38.627],[20.695,38.639],[20.648,38.585],[20.601,38.627],[20.544,38.569]]],[[[20.191,39.203],[20.202,39.179],[20.126,39.236],[20.191,39.203]]],[[[20.104,39.365],[19.878,39.452],[19.827,39.572],[19.626,39.748],[19.669,39.794],[19.852,39.824],[19.95,39.79],[19.935,39.741],[19.842,39.704],[19.845,39.653],[19.928,39.625],[19.899,39.604],[19.935,39.473],[20.097,39.422],[20.104,39.365]]]]}},{"type":"Feature","properties":{"name":"Central African Rep."},"geometry":{"type":"Polygon","coordinates":[[[23.006,10.688],[23.29,10.439],[23.643,9.864],[23.676,9.69],[23.607,9.538],[23.647,9.425],[23.632,9.278],[23.55,9.185],[23.474,9.171],[23.434,9.019],[23.478,8.958],[23.542,8.997],[23.568,8.975],[23.553,8.882],[23.481,8.783],[23.488,8.732],[23.524,8.702],[23.596,8.734],[23.722,8.702],[23.802,8.722],[24.219,8.692],[24.212,8.627],[24.252,8.58],[24.136,8.438],[24.122,8.373],[24.154,8.318],[24.331,8.246],[24.432,8.271],[24.514,8.207],[24.615,8.217],[24.831,8.167],[25.029,7.918],[25.231,7.852],[25.278,7.66],[25.166,7.581],[25.191,7.501],[25.454,7.278],[25.785,7.143],[25.8,7.104],[26.026,6.996],[26.091,6.831],[26.379,6.654],[26.271,6.466],[26.289,6.387],[26.451,6.28],[26.455,6.23],[26.509,6.206],[26.426,6.073],[26.48,6.105],[26.545,6.03],[26.775,5.981],[26.818,5.895],[26.894,5.89],[26.916,5.85],[26.98,5.86],[27.034,5.786],[27.124,5.769],[27.218,5.645],[27.218,5.585],[27.261,5.578],[27.218,5.426],[27.236,5.323],[27.279,5.23],[27.441,5.071],[27.074,5.203],[26.962,5.151],[26.869,5.038],[26.808,5.039],[26.739,5.095],[26.502,5.048],[26.39,5.149],[26.224,5.183],[26.199,5.239],[26.131,5.259],[26.026,5.19],[25.972,5.228],[25.911,5.169],[25.872,5.217],[25.825,5.195],[25.792,5.262],[25.742,5.25],[25.544,5.375],[25.364,5.311],[25.306,5.184],[25.35,5.149],[25.306,5.033],[25.13,5.019],[25.076,4.951],[24.957,4.992],[24.73,4.918],[24.655,4.93],[24.669,4.957],[24.514,5.087],[24.46,5.107],[24.432,5.068],[24.396,5.122],[24.36,5.063],[24.399,5.036],[24.295,5.004],[24.259,4.93],[24.208,4.957],[24.154,4.902],[24.108,4.923],[23.978,4.854],[23.949,4.867],[23.949,4.818],[23.816,4.821],[23.672,4.767],[23.449,4.659],[23.413,4.59],[23.265,4.636],[23.168,4.739],[23.1,4.712],[23.017,4.751],[22.977,4.835],[22.898,4.823],[22.855,4.712],[22.776,4.71],[22.689,4.492],[22.592,4.474],[22.614,4.374],[22.538,4.278],[22.542,4.227],[22.452,4.146],[22.304,4.129],[22.009,4.242],[21.89,4.237],[21.739,4.293],[21.634,4.295],[21.537,4.244],[21.375,4.278],[21.289,4.333],[21.21,4.291],[21.112,4.34],[21.076,4.396],[20.871,4.453],[20.58,4.414],[20.454,4.529],[20.457,4.622],[20.338,4.772],[20.238,4.806],[20.173,4.879],[20.004,4.975],[19.892,5.002],[19.838,5.088],[19.78,5.119],[19.568,5.156],[19.431,5.136],[19.237,5.011],[19.197,4.95],[19.082,4.909],[18.999,4.751],[18.852,4.593],[18.754,4.401],[18.654,4.357],[18.578,4.372],[18.542,4.328],[18.646,4.046],[18.592,3.71],[18.625,3.477],[18.582,3.477],[18.474,3.633],[18.38,3.574],[18.247,3.575],[18.182,3.477],[18.117,3.552],[18.0,3.547],[18.0,8.003],[18.589,8.048],[18.639,8.178],[18.812,8.276],[19.06,8.626],[19.125,8.675],[18.87,8.849],[18.891,8.898],[19.021,8.985],[19.255,9.028],[19.37,9.001],[19.888,9.046],[20.108,9.151],[20.155,9.117],[20.212,9.144],[20.256,9.117],[20.378,9.121],[20.508,9.213],[20.497,9.271],[20.544,9.322],[20.67,9.301],[20.655,9.343],[20.824,9.418],[20.842,9.484],[20.983,9.603],[21.019,9.749],[21.105,9.774],[21.13,9.85],[21.256,9.975],[21.375,9.973],[21.512,10.201],[21.656,10.233],[21.717,10.296],[21.75,10.412],[21.703,10.552],[21.724,10.637],[21.822,10.679],[21.865,10.667],[22.005,10.743],[22.03,10.829],[22.178,10.816],[22.254,10.916],[22.459,11.002],[22.722,10.964],[22.862,10.919],[23.006,10.688]]]}},{"type":"Feature","properties":{"name":"Sudan"},"geometry":{"type":"MultiPolygon","coordinates":[[[[22.956,11.209],[22.916,11.397],[22.772,11.404],[22.743,11.466],[22.592,11.544],[22.542,11.633],[22.614,12.072],[22.459,12.03],[22.484,12.165],[22.372,12.464],[22.444,12.611],[22.203,12.743],[22.106,12.65],[21.937,12.64],[21.879,12.677],[21.811,12.8],[21.966,13.099],[22.124,13.182],[22.268,13.335],[22.196,13.58],[22.131,13.639],[22.074,13.781],[22.214,13.957],[22.545,14.139],[22.531,14.22],[22.419,14.286],[22.452,14.338],[22.426,14.47],[22.365,14.544],[22.466,14.629],[22.668,14.681],[22.65,14.841],[22.714,14.899],[22.74,14.98],[22.905,15.113],[22.959,15.201],[22.977,15.373],[22.905,15.481],[22.905,15.542],[23.096,15.704],[23.319,15.681],[23.593,15.748],[23.83,15.731],[23.946,15.693],[23.985,15.721],[23.982,19.995],[24.979,19.997],[24.982,21.996],[31.25,21.994],[31.358,22.188],[31.423,22.227],[31.491,22.173],[31.434,21.996],[36.884,21.996],[36.841,21.966],[36.873,21.937],[36.888,21.65],[37.115,21.278],[37.313,21.057],[37.305,21.022],[37.251,21.006],[37.19,21.098],[37.273,21.054],[37.23,21.128],[37.158,21.148],[37.147,21.219],[37.104,21.207],[37.118,21.086],[37.086,21.04],[37.147,20.941],[37.169,20.746],[37.23,20.566],[37.223,20.468],[37.179,20.449],[37.176,20.35],[37.226,20.12],[37.19,20.014],[37.266,19.787],[37.244,19.568],[37.435,18.862],[37.539,18.715],[37.676,18.74],[37.741,18.71],[37.759,18.629],[37.925,18.585],[38.108,18.428],[38.076,18.349],[38.151,18.249],[38.245,18.244],[38.252,18.281],[38.306,18.306],[38.277,18.242],[38.216,18.217],[38.375,18.19],[38.393,18.224],[38.432,18.143],[38.493,18.141],[38.511,18.073],[38.54,18.085],[38.526,18.129],[38.544,18.119],[38.605,18.014],[38.461,17.891],[38.371,17.699],[38.256,17.602],[38.234,17.526],[38.119,17.545],[38.076,17.479],[38.072,17.538],[38.04,17.548],[37.896,17.442],[37.799,17.477],[37.719,17.384],[37.496,17.312],[37.496,17.175],[37.403,17.03],[37.309,17.055],[37.133,17.016],[36.974,17.062],[36.999,16.837],[36.96,16.706],[36.891,16.636],[36.877,16.527],[36.935,16.419],[36.945,16.253],[36.884,16.186],[36.758,15.838],[36.672,15.723],[36.618,15.532],[36.629,15.446],[36.575,15.394],[36.506,15.22],[36.423,15.134],[36.528,14.264],[36.431,13.97],[36.459,13.82],[36.384,13.572],[36.233,13.362],[36.135,13.033],[36.125,12.721],[36.099,12.695],[36.031,12.717],[35.689,12.66],[35.43,12.266],[35.405,12.185],[35.354,12.146],[35.318,12.023],[35.25,11.971],[35.217,11.897],[35.073,11.819],[35.041,11.748],[35.073,11.549],[34.944,11.253],[34.983,11.186],[34.915,10.964],[34.955,10.919],[34.951,10.87],[34.839,10.73],[34.753,10.684],[34.739,10.755],[34.559,10.878],[34.422,10.78],[34.278,10.566],[34.317,10.181],[34.303,10.113],[34.22,10.026],[34.098,9.679],[34.069,9.455],[33.9,9.455],[33.882,9.499],[33.903,9.71],[33.972,9.848],[33.968,10.048],[33.918,10.174],[33.381,10.645],[33.14,10.738],[33.183,10.843],[33.083,11.599],[33.133,11.686],[33.144,11.935],[33.209,12.211],[32.733,12.216],[32.748,12.003],[32.082,12.0],[32.348,11.702],[32.348,11.307],[32.431,11.083],[31.941,10.655],[31.866,10.471],[31.664,10.215],[31.236,9.793],[31.164,9.764],[30.764,9.725],[30.483,9.972],[30.012,10.27],[29.616,10.058],[29.612,9.914],[29.482,9.762],[29.133,9.668],[28.914,9.529],[28.827,9.428],[28.845,9.325],[28.046,9.332],[27.895,9.595],[27.081,9.607],[26.696,9.477],[26.624,9.48],[26.556,9.521],[26.181,9.96],[26.102,9.988],[26.012,10.122],[25.904,10.181],[25.893,10.357],[25.839,10.421],[25.076,10.287],[24.975,9.967],[24.914,9.891],[24.795,9.82],[24.795,9.533],[24.68,9.374],[24.662,9.183],[24.558,9.001],[24.554,8.881],[24.381,8.844],[24.169,8.69],[24.115,8.682],[23.596,8.734],[23.524,8.702],[23.488,8.732],[23.481,8.783],[23.553,8.882],[23.568,8.975],[23.542,8.997],[23.478,8.958],[23.434,9.019],[23.474,9.171],[23.55,9.185],[23.632,9.278],[23.647,9.425],[23.607,9.538],[23.676,9.69],[23.643,9.864],[23.29,10.439],[23.006,10.688],[22.862,10.892],[22.956,11.209]]],[[[37.273,20.767],[37.255,20.75],[37.244,20.804],[37.277,20.848],[37.273,20.767]]]]}},{"type":"Feature","properties":{"name":"Djibouti"},"geometry":{"type":"Polygon","coordinates":[[[42.925,10.998],[42.875,10.978],[42.77,10.997],[42.731,11.066],[42.615,11.089],[42.392,11.007],[42.097,10.99],[41.939,10.929],[41.762,10.997],[41.787,11.26],[41.748,11.539],[41.791,11.704],[41.935,11.827],[42.378,12.466],[42.432,12.52],[42.475,12.516],[42.677,12.359],[42.792,12.428],[42.785,12.518],[42.867,12.626],[43.119,12.707],[43.281,12.496],[43.328,12.489],[43.415,12.224],[43.4,12.03],[43.35,11.988],[43.206,11.957],[43.055,11.804],[42.777,11.733],[42.669,11.569],[42.547,11.584],[42.515,11.567],[42.54,11.503],[42.605,11.468],[42.68,11.485],[42.666,11.515],[42.695,11.545],[42.857,11.596],[43.105,11.577],[43.152,11.611],[43.184,11.527],[43.242,11.488],[42.925,10.998]]]}},{"type":"Feature","properties":{"name":"Eritrea"},"geometry":{"type":"MultiPolygon","coordinates":[[[[42.867,12.626],[42.785,12.518],[42.792,12.428],[42.677,12.359],[42.475,12.516],[42.432,12.52],[42.378,12.466],[42.183,12.732],[41.946,12.876],[41.712,13.247],[41.193,13.616],[41.042,13.872],[40.833,14.105],[40.423,14.274],[40.193,14.445],[40.088,14.467],[39.912,14.423],[39.797,14.495],[39.653,14.497],[39.516,14.568],[39.447,14.505],[39.267,14.487],[39.21,14.44],[39.127,14.602],[39.008,14.651],[38.979,14.568],[38.868,14.494],[38.436,14.416],[38.313,14.519],[38.231,14.679],[38.115,14.681],[38.007,14.725],[37.892,14.88],[37.554,14.105],[37.295,14.458],[37.122,14.421],[37.061,14.277],[36.996,14.264],[36.945,14.304],[36.747,14.332],[36.528,14.264],[36.423,15.134],[36.506,15.22],[36.575,15.394],[36.629,15.446],[36.618,15.532],[36.672,15.723],[36.758,15.838],[36.884,16.186],[36.945,16.253],[36.935,16.419],[36.877,16.527],[36.891,16.636],[36.96,16.706],[36.999,16.837],[36.974,17.062],[37.133,17.016],[37.309,17.055],[37.403,17.03],[37.496,17.175],[37.496,17.312],[37.719,17.384],[37.799,17.477],[37.896,17.442],[38.04,17.548],[38.072,17.538],[38.076,17.479],[38.119,17.545],[38.234,17.526],[38.256,17.602],[38.371,17.699],[38.461,17.891],[38.601,18.004],[38.929,17.396],[38.954,17.253],[39.012,17.165],[39.163,16.657],[39.149,16.545],[39.177,16.522],[39.231,16.123],[39.293,15.929],[39.437,15.812],[39.422,15.767],[39.476,15.66],[39.444,15.635],[39.483,15.633],[39.429,15.603],[39.458,15.525],[39.573,15.539],[39.613,15.5],[39.663,15.336],[39.717,15.264],[39.714,15.095],[39.775,15.071],[39.825,15.096],[39.858,15.193],[39.818,15.28],[39.789,15.257],[39.775,15.402],[39.876,15.503],[40.081,15.341],[40.027,15.237],[40.16,14.982],[40.286,14.914],[40.391,15.004],[40.401,14.966],[40.455,15.005],[40.506,14.965],[40.513,15.017],[40.56,14.955],[40.617,14.948],[40.628,14.892],[40.689,14.901],[40.671,14.88],[40.729,14.835],[40.725,14.757],[40.765,14.695],[40.884,14.715],[40.974,14.669],[41.168,14.637],[41.309,14.489],[41.327,14.418],[41.507,14.213],[41.532,14.137],[41.622,14.063],[41.676,13.94],[41.798,13.935],[41.849,13.876],[41.971,13.845],[42.108,13.644],[42.144,13.651],[42.223,13.555],[42.198,13.599],[42.219,13.632],[42.158,13.656],[42.183,13.668],[42.288,13.575],[42.378,13.222],[42.475,13.195],[42.533,13.232],[42.655,13.072],[42.731,13.033],[42.781,12.852],[42.835,12.864],[42.929,12.79],[42.979,12.824],[43.001,12.9],[43.087,12.82],[43.119,12.707],[42.867,12.626]]],[[[40.394,15.573],[39.98,15.606],[39.937,15.703],[39.973,15.66],[40.081,15.66],[40.009,15.736],[39.93,15.74],[39.933,15.789],[39.991,15.77],[39.977,15.816],[40.038,15.838],[39.951,15.893],[40.092,15.85],[40.095,15.785],[40.135,15.806],[40.131,15.711],[40.164,15.644],[40.232,15.627],[40.261,15.664],[40.218,15.686],[40.268,15.704],[40.401,15.64],[40.394,15.573]]],[[[40.113,15.986],[39.991,16.018],[40.049,16.064],[40.052,16.108],[40.121,16.062],[40.081,16.034],[40.113,15.986]]]]}},{"type":"Feature","properties":{"name":"Iraq"},"geometry":{"type":"Polygon","coordinates":[[[44.801,37.043],[44.887,37.016],[44.883,36.888],[44.829,36.791],[44.995,36.742],[45.045,36.668],[44.991,36.533],[45.085,36.413],[45.24,36.403],[45.283,36.275],[45.258,36.263],[45.348,36.087],[45.315,36.011],[45.337,35.979],[45.452,36.011],[45.539,35.994],[45.647,35.933],[45.747,35.81],[46.079,35.857],[46.165,35.797],[46.28,35.829],[46.327,35.803],[46.237,35.716],[46.003,35.673],[45.999,35.572],[45.96,35.579],[45.985,35.532],[45.963,35.494],[46.122,35.319],[46.1,35.234],[46.169,35.216],[46.129,35.131],[46.151,35.111],[46.01,35.06],[45.913,35.088],[45.855,35.022],[45.852,34.907],[45.755,34.91],[45.744,34.841],[45.675,34.819],[45.629,34.721],[45.686,34.654],[45.701,34.551],[45.499,34.591],[45.499,34.486],[45.416,34.444],[45.459,34.341],[45.557,34.312],[45.528,34.189],[45.546,34.14],[45.38,33.973],[45.485,33.939],[45.657,33.681],[45.722,33.64],[45.733,33.583],[45.884,33.63],[45.927,33.551],[45.852,33.495],[45.971,33.493],[46.035,33.369],[46.154,33.26],[46.169,33.168],[46.028,33.093],[46.122,33.061],[46.075,32.994],[46.097,32.955],[46.273,32.96],[46.478,32.892],[46.716,32.756],[47.09,32.475],[47.151,32.455],[47.267,32.485],[47.418,32.387],[47.403,32.323],[47.504,32.227],[47.49,32.149],[47.58,32.104],[47.835,31.805],[47.681,31.408],[47.673,30.994],[48.012,30.989],[48.012,30.464],[48.141,30.442],[48.199,30.324],[48.307,30.312],[48.404,30.213],[48.383,30.138],[48.458,29.995],[48.559,29.946],[48.411,29.939],[48.12,30.045],[47.969,30.005],[47.951,30.088],[47.936,30.108],[47.947,29.995],[47.673,30.098],[47.357,30.093],[47.198,30.034],[47.112,29.961],[46.853,29.444],[46.532,29.096],[46.356,29.063],[44.693,29.201],[42.075,31.081],[40.423,31.92],[39.145,32.119],[39.293,32.244],[39.235,32.354],[39.048,32.308],[39.03,32.328],[38.979,32.475],[39.059,32.497],[38.774,33.372],[40.689,34.331],[40.967,34.402],[41.197,34.768],[41.201,35.243],[41.262,35.494],[41.359,35.624],[41.355,35.825],[41.237,36.06],[41.276,36.356],[41.384,36.516],[41.845,36.617],[42.378,37.061],[42.356,37.11],[42.561,37.146],[42.716,37.355],[42.792,37.374],[42.936,37.32],[43.116,37.37],[43.271,37.308],[43.335,37.32],[43.479,37.244],[43.746,37.23],[43.811,37.2],[43.893,37.225],[43.991,37.313],[44.088,37.311],[44.235,37.237],[44.25,37.17],[44.189,37.129],[44.181,37.087],[44.235,36.984],[44.286,36.969],[44.343,37.043],[44.455,37.077],[44.61,37.178],[44.754,37.159],[44.801,37.043]]]}},{"type":"Feature","properties":{"name":"Italy"},"geometry":{"type":"Polygon","coordinates":[[[18.369,39.797],[18.16,39.861],[18.07,39.912],[18.0,40.0],[18.423,40.0],[18.369,39.797]]]}},{"type":"Feature","properties":{"name":"Iran"},"geometry":{"type":"MultiPolygon","coordinates":[[[[44.873,39.625],[44.955,39.434],[45.089,39.351],[45.153,39.213],[45.312,39.201],[45.431,39.059],[45.438,39.005],[46.136,38.863],[46.367,38.924],[46.554,38.89],[46.867,39.165],[47.022,39.191],[47.101,39.309],[47.292,39.38],[47.407,39.476],[47.555,39.522],[47.825,39.68],[47.972,39.704],[48.339,39.378],[48.152,39.319],[48.105,39.268],[48.141,39.181],[48.271,39.108],[48.307,39.046],[48.285,38.993],[48.059,38.948],[47.99,38.892],[47.994,38.85],[48.077,38.78],[48.224,38.721],[48.228,38.662],[48.311,38.6],[48.415,38.618],[48.609,38.395],[48.779,38.444],[48.876,38.434],[48.865,38.316],[48.944,37.904],[49.016,37.739],[49.131,37.624],[49.441,37.495],[49.826,37.453],[49.934,37.475],[49.97,37.46],[49.934,37.453],[50.197,37.389],[50.291,37.193],[50.356,37.127],[50.478,37.034],[51.004,36.768],[51.911,36.582],[53.448,36.882],[53.887,36.906],[54.006,36.953],[54.006,36.915],[53.948,36.899],[53.61,36.877],[53.7,36.817],[53.891,36.793],[54.013,36.822],[54.035,36.948],[53.995,36.979],[54.02,37.028],[53.912,37.343],[54.208,37.325],[54.532,37.441],[54.654,37.44],[54.784,37.517],[54.809,37.58],[54.787,37.652],[54.827,37.735],[55.129,37.953],[55.446,38.083],[55.709,38.119],[55.964,38.066],[56.299,38.08],[56.328,38.124],[56.303,38.179],[56.436,38.255],[56.584,38.235],[56.731,38.27],[57.037,38.188],[57.163,38.277],[57.217,38.265],[57.311,38.135],[57.35,38.063],[57.329,37.994],[57.354,37.968],[57.498,37.923],[57.692,37.921],[57.8,37.867],[58.157,37.788],[58.207,37.679],[58.373,37.631],[58.481,37.644],[58.531,37.7],[58.682,37.642],[58.78,37.659],[58.801,37.695],[59.046,37.62],[59.212,37.516],[59.312,37.531],[59.352,37.494],[59.37,37.32],[59.471,37.24],[59.46,37.208],[59.557,37.198],[59.604,37.124],[59.654,37.149],[60.018,37.026],[60.342,36.638],[61.166,36.636],[61.188,36.565],[61.152,36.315],[61.181,36.295],[61.224,36.118],[61.13,35.971],[61.242,35.895],[61.256,35.77],[61.228,35.699],[61.285,35.527],[61.195,35.39],[61.188,35.3],[61.102,35.256],[61.098,35.194],[61.148,35.103],[61.076,34.934],[61.066,34.814],[60.961,34.723],[60.947,34.638],[60.698,34.517],[60.889,34.319],[60.644,34.307],[60.652,34.285],[60.551,34.22],[60.493,34.139],[60.529,33.841],[60.486,33.711],[60.511,33.639],[60.655,33.559],[60.846,33.556],[60.922,33.514],[60.832,33.485],[60.828,33.416],[60.569,33.151],[60.562,33.058],[60.832,32.249],[60.81,32.072],[60.774,32.028],[60.821,31.494],[61.688,31.373],[61.75,31.302],[61.742,31.239],[61.825,31.015],[61.804,30.847],[60.846,29.858],[61.336,29.375],[61.332,29.275],[61.397,29.159],[61.487,29.081],[61.469,29.036],[61.512,29.007],[61.566,28.87],[61.894,28.543],[62.362,28.419],[62.574,28.229],[62.761,28.247],[62.736,27.995],[62.815,27.496],[62.758,27.349],[62.776,27.286],[62.743,27.266],[62.891,27.214],[63.179,27.259],[63.272,27.204],[63.319,27.117],[63.262,27.116],[63.233,27.065],[63.265,26.889],[63.182,26.83],[63.164,26.645],[62.754,26.645],[62.704,26.604],[62.426,26.565],[62.297,26.51],[62.25,26.417],[62.264,26.361],[62.124,26.374],[62.095,26.315],[61.832,26.226],[61.76,25.837],[61.66,25.77],[61.678,25.692],[61.642,25.613],[61.62,25.285],[61.588,25.203],[61.555,25.255],[61.537,25.221],[61.559,25.201],[61.483,25.194],[61.519,25.164],[61.411,25.059],[61.184,25.123],[61.17,25.164],[61.03,25.209],[60.634,25.275],[60.601,25.405],[60.551,25.447],[60.446,25.429],[60.396,25.378],[60.468,25.29],[60.32,25.329],[60.27,25.38],[60.191,25.361],[60.209,25.319],[60.083,25.366],[59.903,25.329],[59.773,25.39],[59.539,25.4],[59.453,25.461],[59.042,25.4],[58.826,25.561],[58.43,25.588],[58.42,25.611],[58.171,25.544],[58.074,25.564],[57.962,25.694],[57.883,25.692],[57.772,25.635],[57.782,25.707],[57.757,25.743],[57.52,25.743],[57.311,25.783],[57.253,25.959],[57.196,26.0],[57.163,26.094],[57.214,26.167],[57.134,26.263],[57.12,26.364],[57.08,26.415],[57.091,26.619],[57.026,26.851],[56.926,26.955],[56.972,26.969],[56.972,27.003],[56.864,27.011],[56.843,27.04],[56.886,27.079],[56.832,27.095],[56.81,27.139],[56.756,27.126],[56.353,27.202],[56.123,27.161],[55.939,27.026],[55.666,26.996],[55.554,26.9],[55.583,26.913],[55.579,26.859],[55.522,26.785],[55.442,26.759],[55.27,26.793],[55.205,26.726],[55.104,26.702],[54.791,26.496],[54.622,26.508],[54.56,26.584],[54.427,26.589],[54.308,26.716],[54.172,26.705],[54.017,26.749],[53.844,26.702],[53.714,26.709],[53.491,26.854],[53.444,26.976],[53.03,27.104],[52.732,27.301],[52.602,27.352],[52.588,27.406],[52.667,27.415],[52.67,27.448],[52.458,27.632],[52.206,27.698],[52.012,27.833],[51.684,27.83],[51.497,27.892],[51.428,27.962],[51.4,27.931],[51.27,28.141],[51.284,28.24],[51.14,28.401],[51.079,28.534],[51.072,28.693],[51.036,28.772],[50.978,28.816],[50.878,28.831],[50.813,28.914],[50.802,28.985],[50.842,28.99],[50.888,28.941],[50.932,29.054],[50.842,29.14],[50.644,29.144],[50.636,29.208],[50.69,29.291],[50.662,29.319],[50.644,29.47],[50.608,29.5],[50.608,29.47],[50.489,29.605],[50.399,29.655],[50.244,29.866],[50.143,29.937],[50.129,30.121],[50.075,30.196],[49.916,30.204],[49.599,30.03],[49.531,30.023],[49.481,30.157],[49.247,30.157],[49.221,30.265],[49.16,30.224],[48.923,30.381],[49.063,30.408],[49.203,30.346],[49.265,30.449],[49.229,30.454],[49.211,30.506],[49.167,30.478],[49.167,30.508],[48.98,30.515],[48.944,30.479],[49.038,30.432],[48.933,30.419],[48.861,30.346],[48.937,30.211],[48.915,30.042],[48.793,30.025],[48.642,30.056],[48.66,29.983],[48.609,29.958],[48.458,29.995],[48.383,30.138],[48.397,30.221],[48.296,30.319],[48.199,30.324],[48.141,30.442],[48.012,30.464],[48.012,30.989],[47.673,30.994],[47.681,31.408],[47.835,31.805],[47.58,32.104],[47.49,32.149],[47.504,32.227],[47.403,32.323],[47.418,32.387],[47.267,32.485],[47.151,32.455],[47.09,32.475],[46.716,32.756],[46.478,32.892],[46.273,32.96],[46.097,32.955],[46.075,32.994],[46.122,33.061],[46.028,33.093],[46.169,33.168],[46.154,33.26],[46.035,33.369],[45.971,33.493],[45.852,33.495],[45.927,33.551],[45.884,33.63],[45.733,33.583],[45.722,33.64],[45.657,33.681],[45.485,33.939],[45.38,33.973],[45.546,34.14],[45.528,34.189],[45.557,34.312],[45.459,34.341],[45.416,34.444],[45.499,34.486],[45.499,34.591],[45.701,34.551],[45.686,34.654],[45.629,34.721],[45.675,34.819],[45.744,34.841],[45.755,34.91],[45.852,34.907],[45.855,35.022],[45.913,35.088],[46.01,35.06],[46.151,35.111],[46.129,35.131],[46.169,35.216],[46.1,35.234],[46.122,35.319],[45.963,35.494],[45.985,35.532],[45.96,35.579],[45.999,35.572],[46.003,35.673],[46.237,35.716],[46.327,35.803],[46.28,35.829],[46.165,35.797],[46.079,35.857],[45.747,35.81],[45.647,35.933],[45.539,35.994],[45.319,35.994],[45.348,36.087],[45.258,36.263],[45.283,36.275],[45.24,36.403],[45.071,36.423],[44.991,36.533],[45.045,36.649],[45.035,36.69],[44.995,36.742],[44.829,36.791],[44.883,36.888],[44.887,37.016],[44.801,37.043],[44.754,37.104],[44.754,37.215],[44.801,37.293],[44.567,37.446],[44.588,37.583],[44.541,37.632],[44.595,37.717],[44.505,37.779],[44.437,37.767],[44.433,37.806],[44.369,37.86],[44.203,37.897],[44.235,37.994],[44.361,38.147],[44.372,38.25],[44.459,38.338],[44.408,38.382],[44.289,38.382],[44.297,38.622],[44.243,38.659],[44.275,38.843],[44.192,38.89],[44.138,38.993],[44.196,39.12],[44.077,39.201],[44.07,39.287],[44.016,39.375],[44.178,39.412],[44.297,39.382],[44.387,39.415],[44.459,39.699],[44.567,39.767],[44.873,39.625]]],[[[54.528,26.251],[54.499,26.26],[54.492,26.31],[54.532,26.307],[54.528,26.251]]],[[[53.923,26.506],[53.912,26.55],[54.035,26.55],[54.049,26.494],[53.923,26.506]]],[[[53.221,26.8],[53.149,26.847],[53.383,26.803],[53.221,26.8]]],[[[56.404,26.893],[56.411,26.862],[56.342,26.827],[56.328,26.861],[56.404,26.893]]],[[[56.288,26.955],[56.195,26.925],[56.09,26.793],[55.946,26.697],[55.878,26.743],[55.774,26.689],[55.666,26.682],[55.504,26.596],[55.284,26.56],[55.284,26.66],[55.352,26.648],[55.774,26.797],[55.781,26.889],[55.734,26.94],[55.759,26.954],[55.896,26.906],[56.04,26.976],[56.231,26.999],[56.288,26.955]]],[[[56.504,27.062],[56.436,27.055],[56.454,27.102],[56.504,27.062]]],[[[50.334,29.225],[50.316,29.208],[50.284,29.269],[50.323,29.264],[50.334,29.225]]],[[[54.542,25.893],[54.51,25.913],[54.546,25.927],[54.542,25.893]]],[[[55.889,26.624],[55.853,26.621],[55.867,26.667],[55.903,26.668],[55.889,26.624]]],[[[53.646,26.656],[53.603,26.68],[53.628,26.692],[53.646,26.656]]],[[[55.032,25.854],[55.01,25.881],[55.043,25.893],[55.032,25.854]]]]}},{"type":"Feature","properties":{"name":"Qatar"},"geometry":{"type":"Polygon","coordinates":[[[50.86,24.796],[50.852,24.89],[50.798,24.988],[50.809,25.069],[50.777,25.091],[50.759,25.186],[50.752,25.495],[50.798,25.53],[50.82,25.471],[50.849,25.468],[50.834,25.579],[50.784,25.604],[50.852,25.653],[50.899,25.532],[50.91,25.598],[50.95,25.598],[50.978,25.647],[50.924,25.631],[50.888,25.68],[50.903,25.79],[50.975,25.797],[50.95,25.859],[50.986,25.981],[51.004,25.967],[51.047,26.054],[51.252,26.16],[51.346,26.104],[51.346,26.038],[51.403,25.954],[51.511,25.946],[51.576,25.881],[51.594,25.758],[51.544,25.738],[51.59,25.713],[51.558,25.682],[51.554,25.707],[51.504,25.687],[51.551,25.631],[51.493,25.618],[51.472,25.522],[51.518,25.441],[51.518,25.297],[51.608,25.255],[51.612,25.022],[51.504,24.865],[51.443,24.679],[51.342,24.569],[51.346,24.635],[51.277,24.662],[51.148,24.576],[50.978,24.568],[50.881,24.637],[50.827,24.748],[50.86,24.796]]]}},{"type":"Feature","properties":{"name":"Saudi Arabia"},"geometry":{"type":"MultiPolygon","coordinates":[[[[39.415,20.797],[39.458,20.794],[39.447,20.827],[39.361,20.863],[39.354,20.92],[39.296,20.924],[39.08,21.315],[39.17,21.405],[39.159,21.508],[39.141,21.542],[39.12,21.516],[39.091,21.577],[39.077,21.692],[39.109,21.748],[39.062,21.731],[38.951,21.922],[38.933,22.025],[39.005,22.003],[39.048,22.151],[39.026,22.118],[39.041,22.236],[39.141,22.403],[39.116,22.418],[39.069,22.366],[39.08,22.546],[38.987,22.724],[39.015,22.759],[38.947,22.832],[38.972,22.747],[38.85,22.93],[38.951,22.852],[38.965,22.871],[38.893,22.965],[38.799,22.999],[38.778,23.041],[38.799,23.149],[38.778,23.139],[38.691,23.273],[38.601,23.568],[38.558,23.563],[38.594,23.521],[38.54,23.543],[38.454,23.784],[38.079,24.071],[37.935,24.139],[37.982,24.166],[37.939,24.161],[37.939,24.211],[37.917,24.149],[37.867,24.151],[37.676,24.291],[37.626,24.281],[37.629,24.249],[37.521,24.267],[37.428,24.367],[37.417,24.4],[37.457,24.407],[37.457,24.441],[37.23,24.738],[37.226,24.799],[37.179,24.799],[37.147,24.851],[37.244,24.855],[37.28,24.964],[37.23,25.194],[37.104,25.322],[37.079,25.431],[36.945,25.635],[36.816,25.758],[36.791,25.721],[36.701,25.78],[36.661,25.88],[36.704,25.944],[36.697,26.022],[36.513,26.111],[36.308,26.498],[36.099,26.754],[36.031,26.906],[35.912,26.999],[35.801,27.15],[35.808,27.204],[35.559,27.455],[35.502,27.619],[35.333,27.862],[35.163,28.009],[35.228,28.033],[35.217,28.055],[35.052,28.119],[34.847,28.071],[34.865,28.112],[34.836,28.117],[34.803,28.071],[34.818,28.112],[34.771,28.093],[34.71,28.141],[34.652,28.104],[34.667,28.071],[34.613,28.031],[34.605,28.097],[34.573,28.093],[34.627,28.176],[34.659,28.171],[34.674,28.277],[34.803,28.527],[34.778,28.664],[34.951,29.351],[36.071,29.199],[36.477,29.495],[36.729,29.853],[37.471,29.995],[37.647,30.331],[37.982,30.498],[36.96,31.491],[38.965,31.994],[39.156,32.121],[40.423,31.92],[42.075,31.081],[44.693,29.201],[46.356,29.063],[46.532,29.096],[47.436,28.995],[47.551,28.771],[47.58,28.632],[47.67,28.534],[48.433,28.541],[48.498,28.494],[48.509,28.416],[48.469,28.387],[48.534,28.407],[48.523,28.318],[48.624,28.205],[48.606,28.127],[48.653,28.046],[48.793,28.007],[48.743,27.962],[48.879,27.837],[48.876,27.769],[48.84,27.729],[48.854,27.818],[48.804,27.756],[48.811,27.828],[48.779,27.72],[48.811,27.742],[48.815,27.688],[48.84,27.708],[48.858,27.663],[48.879,27.688],[48.872,27.612],[48.833,27.612],[48.872,27.605],[48.901,27.632],[48.89,27.589],[48.915,27.572],[48.915,27.609],[48.969,27.621],[49.059,27.538],[49.239,27.545],[49.301,27.491],[49.311,27.448],[49.286,27.475],[49.121,27.442],[49.207,27.394],[49.265,27.415],[49.225,27.332],[49.311,27.345],[49.322,27.205],[49.344,27.183],[49.369,27.219],[49.409,27.215],[49.376,27.15],[49.409,27.133],[49.434,27.166],[49.43,27.143],[49.524,27.133],[49.488,27.175],[49.571,27.193],[49.571,27.104],[49.707,26.952],[49.974,26.842],[50.158,26.665],[50.161,26.64],[50.024,26.7],[50.006,26.748],[49.988,26.724],[50.032,26.494],[50.19,26.403],[50.215,26.324],[50.212,26.192],[50.154,26.167],[50.143,26.037],[50.032,26.201],[49.977,26.14],[50.01,26.086],[49.988,26.001],[50.021,26.005],[50.024,26.037],[50.1,25.989],[50.129,25.94],[50.118,25.868],[50.248,25.679],[50.258,25.631],[50.226,25.687],[50.143,25.733],[50.15,25.699],[50.197,25.687],[50.374,25.461],[50.381,25.513],[50.471,25.437],[50.521,25.314],[50.561,25.056],[50.608,25.042],[50.726,24.882],[50.762,24.737],[50.809,24.747],[50.881,24.637],[50.978,24.568],[51.097,24.561],[51.27,24.625],[51.306,24.612],[51.302,24.517],[51.396,24.632],[51.497,24.583],[51.335,24.448],[51.277,24.308],[51.414,24.323],[51.569,24.257],[51.594,24.078],[52.537,22.955],[55.104,22.621],[55.187,22.703],[55.637,22.003],[54.978,19.995],[51.979,18.995],[49.034,18.58],[48.163,18.149],[47.591,17.464],[47.429,17.092],[47.162,16.947],[46.982,16.949],[46.709,17.275],[46.323,17.224],[45.431,17.312],[45.222,17.418],[44.999,17.43],[44.149,17.405],[44.106,17.352],[44.005,17.368],[43.915,17.302],[43.886,17.354],[43.731,17.352],[43.62,17.459],[43.505,17.513],[43.389,17.513],[43.166,17.33],[43.253,17.271],[43.155,17.211],[43.119,17.086],[43.137,17.01],[43.112,16.91],[43.145,16.834],[43.213,16.797],[43.17,16.738],[43.181,16.665],[43.083,16.672],[43.037,16.537],[42.907,16.479],[42.9,16.419],[42.788,16.371],[42.795,16.452],[42.727,16.547],[42.738,16.672],[42.713,16.731],[42.637,16.815],[42.576,16.832],[42.543,16.878],[42.543,17.005],[42.446,17.048],[42.41,17.157],[42.356,17.182],[42.385,17.121],[42.363,17.025],[42.309,17.444],[41.87,17.82],[41.787,17.834],[41.676,17.96],[41.561,18.19],[41.492,18.224],[41.507,18.273],[41.471,18.279],[41.435,18.474],[41.355,18.57],[41.276,18.592],[41.215,18.686],[41.247,18.835],[41.172,18.872],[41.136,18.936],[41.175,19.068],[41.067,19.125],[41.035,19.264],[40.956,19.343],[40.945,19.505],[40.761,19.608],[40.794,19.602],[40.797,19.693],[40.743,19.777],[40.675,19.796],[40.643,19.77],[40.527,19.911],[40.524,19.973],[40.315,20.091],[40.085,20.279],[39.991,20.267],[39.905,20.309],[39.941,20.258],[39.761,20.351],[39.566,20.567],[39.595,20.589],[39.537,20.63],[39.494,20.706],[39.505,20.746],[39.458,20.745],[39.415,20.797]]],[[[49.689,27.318],[49.567,27.298],[49.52,27.345],[49.455,27.29],[49.502,27.361],[49.689,27.318]]],[[[42.18,16.584],[42.072,16.636],[42.119,16.66],[42.086,16.694],[41.957,16.67],[41.777,16.812],[41.759,16.896],[41.827,16.859],[41.899,16.751],[42.036,16.716],[42.065,16.728],[42.021,16.756],[42.061,16.814],[42.187,16.692],[42.18,16.584]]],[[[41.834,16.891],[41.928,16.956],[41.845,16.998],[41.859,17.013],[41.939,16.972],[41.942,16.883],[41.985,16.854],[41.931,16.839],[42.003,16.761],[41.903,16.804],[41.834,16.891]]],[[[36.945,25.442],[36.96,25.478],[37.017,25.458],[37.039,25.412],[36.945,25.442]]],[[[36.899,25.361],[36.776,25.496],[36.823,25.459],[36.917,25.427],[36.906,25.393],[36.96,25.419],[36.899,25.361]]],[[[36.924,25.603],[36.924,25.52],[36.906,25.539],[36.924,25.603]]],[[[36.719,25.555],[36.683,25.544],[36.69,25.567],[36.776,25.535],[36.881,25.444],[36.719,25.555]]],[[[36.83,25.561],[36.855,25.569],[36.866,25.545],[36.83,25.561]]],[[[36.668,25.55],[36.528,25.594],[36.499,25.662],[36.542,25.702],[36.531,25.645],[36.683,25.566],[36.668,25.55]]],[[[36.542,25.802],[36.56,25.836],[36.593,25.861],[36.557,25.797],[36.607,25.701],[36.542,25.74],[36.542,25.802]]]]}},{"type":"Feature","properties":{"name":"Chad"},"geometry":{"type":"Polygon","coordinates":[[[23.982,19.497],[23.985,15.721],[23.946,15.693],[23.83,15.731],[23.593,15.748],[23.319,15.681],[23.096,15.704],[22.905,15.542],[22.905,15.481],[22.977,15.373],[22.959,15.201],[22.905,15.113],[22.74,14.98],[22.714,14.899],[22.65,14.841],[22.668,14.681],[22.466,14.629],[22.365,14.544],[22.426,14.47],[22.452,14.338],[22.419,14.286],[22.531,14.22],[22.545,14.139],[22.214,13.957],[22.074,13.781],[22.131,13.639],[22.196,13.58],[22.268,13.335],[22.124,13.182],[21.966,13.099],[21.811,12.8],[21.879,12.677],[21.937,12.64],[22.106,12.65],[22.203,12.743],[22.444,12.611],[22.372,12.464],[22.484,12.165],[22.459,12.03],[22.614,12.072],[22.542,11.633],[22.592,11.544],[22.743,11.466],[22.772,11.404],[22.916,11.397],[22.956,11.238],[22.862,10.919],[22.459,11.002],[22.254,10.916],[22.178,10.816],[22.03,10.829],[22.005,10.743],[21.865,10.667],[21.822,10.679],[21.724,10.637],[21.703,10.552],[21.75,10.412],[21.717,10.296],[21.656,10.233],[21.512,10.201],[21.375,9.973],[21.256,9.975],[21.13,9.85],[21.105,9.774],[21.019,9.749],[20.983,9.603],[20.842,9.484],[20.824,9.418],[20.655,9.343],[20.67,9.301],[20.544,9.322],[20.497,9.271],[20.508,9.213],[20.378,9.121],[20.256,9.117],[20.212,9.144],[20.155,9.117],[20.108,9.151],[19.888,9.046],[19.37,9.001],[19.255,9.028],[19.021,8.985],[18.891,8.898],[18.87,8.849],[19.125,8.675],[19.06,8.626],[18.812,8.276],[18.639,8.178],[18.589,8.048],[18.0,8.003],[18.0,22.449],[23.982,19.497]]]}},{"type":"Feature","properties":{"name":"Kuwait"},"geometry":{"type":"MultiPolygon","coordinates":[[[[47.994,29.828],[48.051,29.743],[48.08,29.743],[48.177,29.542],[47.965,29.576],[47.706,29.363],[47.839,29.387],[47.817,29.338],[47.857,29.323],[47.987,29.394],[48.026,29.355],[48.102,29.35],[48.095,29.259],[48.159,29.017],[48.224,28.917],[48.278,28.894],[48.329,28.76],[48.393,28.744],[48.386,28.674],[48.365,28.689],[48.379,28.668],[48.35,28.641],[48.386,28.654],[48.433,28.541],[47.67,28.534],[47.58,28.632],[47.551,28.771],[47.436,28.995],[46.532,29.096],[46.853,29.444],[47.144,30.003],[47.357,30.093],[47.673,30.098],[47.954,29.978],[47.994,29.828]]],[[[48.397,29.387],[48.267,29.429],[48.282,29.471],[48.354,29.458],[48.397,29.387]]],[[[48.228,29.6],[48.163,29.63],[48.044,29.801],[48.113,29.839],[48.095,29.895],[48.159,29.88],[48.199,29.926],[48.149,29.936],[48.12,29.981],[48.188,29.983],[48.343,29.79],[48.361,29.755],[48.332,29.679],[48.228,29.6]]],[[[48.023,29.969],[48.008,29.986],[48.109,30.029],[48.023,29.969]]]]}},{"type":"Feature","properties":{"name":"Afghanistan"},"geometry":{"type":"Polygon","coordinates":[[[63.568,29.498],[62.477,29.407],[60.846,29.858],[61.804,30.847],[61.825,31.015],[61.742,31.239],[61.75,31.302],[61.688,31.373],[60.821,31.494],[60.774,32.028],[60.81,32.072],[60.832,32.249],[60.562,33.058],[60.569,33.151],[60.828,33.416],[60.832,33.485],[60.922,33.514],[60.846,33.556],[60.655,33.559],[60.511,33.639],[60.486,33.711],[60.529,33.841],[60.493,34.139],[60.551,34.22],[60.652,34.285],[60.644,34.307],[60.889,34.319],[60.698,34.517],[60.947,34.638],[60.961,34.723],[61.066,34.814],[61.076,34.934],[61.148,35.103],[61.098,35.194],[61.102,35.256],[61.188,35.3],[61.195,35.39],[61.285,35.527],[61.282,35.623],[61.35,35.628],[61.393,35.554],[61.606,35.43],[62.009,35.439],[62.232,35.294],[62.286,35.14],[62.434,35.28],[62.534,35.228],[62.621,35.223],[62.92,35.388],[63.082,35.437],[63.078,35.624],[63.215,35.692],[63.11,35.77],[63.085,35.825],[63.103,35.856],[63.344,35.856],[63.51,35.901],[63.582,35.959],[63.766,35.977],[63.888,36.03],[64.0,36.013],[64.0,29.418],[63.568,29.498]]]}},{"type":"Feature","properties":{"name":"Uganda"},"geometry":{"type":"Polygon","coordinates":[[[29.713,0.1],[29.76,0.173],[29.796,0.164],[29.839,0.359],[29.94,0.499],[29.918,0.619],[29.947,0.825],[30.156,0.909],[30.221,1.017],[30.239,1.135],[30.48,1.238],[30.681,1.5],[31.027,1.779],[31.272,2.103],[31.279,2.155],[31.189,2.221],[31.178,2.302],[31.056,2.29],[30.969,2.405],[30.93,2.405],[30.872,2.332],[30.797,2.441],[30.707,2.463],[30.8,2.77],[30.854,2.853],[30.843,2.934],[30.746,3.037],[30.746,3.077],[30.822,3.281],[30.912,3.393],[30.897,3.52],[30.84,3.491],[30.944,3.68],[31.142,3.785],[31.214,3.793],[31.524,3.656],[31.686,3.712],[31.779,3.817],[31.902,3.704],[31.931,3.599],[32.031,3.585],[32.075,3.533],[32.168,3.513],[32.186,3.619],[32.373,3.731],[32.755,3.769],[32.996,3.886],[33.165,3.763],[33.489,3.749],[33.975,4.22],[34.029,4.188],[34.073,4.077],[34.062,4.008],[34.109,3.96],[34.083,3.878],[34.206,3.874],[34.148,3.823],[34.181,3.796],[34.152,3.776],[34.242,3.783],[34.278,3.71],[34.335,3.734],[34.44,3.668],[34.436,3.526],[34.382,3.477],[34.433,3.182],[34.533,3.118],[34.573,2.945],[34.631,2.869],[34.685,2.881],[34.739,2.844],[34.818,2.598],[34.875,2.591],[34.922,2.454],[34.868,2.412],[34.865,2.348],[34.969,2.101],[34.962,1.978],[35.005,1.917],[34.973,1.654],[34.861,1.519],[34.839,1.438],[34.778,1.389],[34.796,1.232],[34.685,1.21],[34.58,1.152],[34.562,1.093],[34.487,1.083],[34.389,0.816],[34.307,0.769],[34.278,0.681],[34.13,0.57],[34.076,0.423],[34.087,0.347],[33.893,0.11],[33.917,0.0],[29.713,0.012],[29.713,0.1]]]}},{"type":"Feature","properties":{"name":"Turkmenistan"},"geometry":{"type":"MultiPolygon","coordinates":[[[[61.242,35.895],[61.13,35.971],[61.224,36.118],[61.181,36.295],[61.152,36.315],[61.188,36.565],[61.166,36.636],[60.342,36.638],[60.018,37.026],[59.654,37.149],[59.604,37.124],[59.557,37.198],[59.46,37.208],[59.471,37.24],[59.37,37.32],[59.352,37.494],[59.312,37.531],[59.212,37.516],[59.046,37.62],[58.801,37.695],[58.78,37.659],[58.682,37.642],[58.531,37.7],[58.481,37.644],[58.373,37.631],[58.207,37.679],[58.157,37.788],[57.8,37.867],[57.692,37.921],[57.498,37.923],[57.354,37.968],[57.329,37.994],[57.343,38.081],[57.185,38.277],[57.037,38.188],[56.731,38.27],[56.584,38.235],[56.436,38.255],[56.303,38.179],[56.317,38.09],[56.213,38.07],[55.964,38.066],[55.738,38.119],[55.446,38.083],[55.129,37.953],[54.856,37.761],[54.787,37.652],[54.809,37.58],[54.784,37.517],[54.654,37.44],[54.532,37.441],[54.208,37.325],[53.912,37.343],[53.826,37.745],[53.808,38.032],[53.869,38.308],[53.826,38.525],[53.848,38.647],[53.984,38.916],[53.891,38.981],[53.873,39.029],[53.768,39.03],[53.722,39.111],[53.732,39.057],[53.7,39.079],[53.725,39.241],[53.66,39.201],[53.686,39.083],[53.603,39.194],[53.61,39.236],[53.567,39.194],[53.588,39.304],[53.56,39.282],[53.563,39.353],[53.405,39.311],[53.405,39.338],[53.293,39.331],[53.239,39.365],[53.149,39.344],[53.2,39.324],[53.171,39.177],[53.138,39.321],[53.084,39.4],[53.275,39.665],[53.315,39.658],[53.243,39.599],[53.218,39.525],[53.426,39.535],[53.477,39.488],[53.567,39.468],[53.574,39.527],[53.617,39.495],[53.736,39.518],[53.628,39.571],[53.657,39.593],[53.632,39.618],[53.57,39.616],[53.534,39.68],[53.538,39.631],[53.444,39.701],[53.452,39.631],[53.416,39.65],[53.43,39.763],[53.383,39.77],[53.498,39.866],[53.484,39.885],[53.538,39.897],[53.574,39.967],[53.443,40.0],[62.462,40.0],[62.592,39.89],[63.478,39.404],[63.708,39.191],[64.0,39.029],[64.0,36.013],[63.888,36.03],[63.766,35.977],[63.582,35.959],[63.51,35.901],[63.344,35.856],[63.103,35.856],[63.085,35.825],[63.11,35.77],[63.215,35.692],[63.078,35.624],[63.082,35.437],[62.92,35.388],[62.621,35.223],[62.534,35.228],[62.434,35.28],[62.286,35.14],[62.232,35.294],[62.009,35.439],[61.606,35.43],[61.393,35.554],[61.35,35.628],[61.271,35.618],[61.246,35.65],[61.242,35.895]]],[[[53.282,39.94],[53.171,39.998],[53.052,39.967],[53.081,39.995],[52.976,39.974],[52.933,40.0],[53.38,40.0],[53.282,39.94]]],[[[52.93,39.897],[53.052,39.77],[53.005,39.783],[53.041,39.741],[52.904,39.875],[52.883,39.946],[52.796,40.0],[52.897,39.998],[52.93,39.897]]],[[[53.088,39.091],[53.056,39.027],[53.102,38.755],[53.038,38.917],[53.041,39.081],[53.088,39.091]]],[[[53.513,39.591],[53.538,39.54],[53.506,39.508],[53.462,39.574],[53.513,39.591]]]]}},{"type":"Feature","properties":{"name":"Jordan"},"geometry":{"type":"Polygon","coordinates":[[[35.48,31.641],[35.559,31.766],[35.523,32.058],[35.574,32.237],[35.545,32.409],[35.581,32.492],[35.552,32.519],[35.581,32.56],[35.559,32.641],[35.595,32.671],[35.768,32.749],[35.894,32.713],[36.002,32.654],[36.071,32.516],[36.179,32.528],[36.387,32.379],[36.805,32.313],[38.774,33.372],[39.059,32.497],[38.979,32.475],[39.03,32.328],[39.048,32.308],[39.235,32.354],[39.293,32.244],[38.965,31.994],[36.96,31.491],[37.982,30.498],[37.647,30.331],[37.471,29.995],[36.729,29.853],[36.477,29.495],[36.045,29.191],[34.951,29.351],[34.998,29.519],[34.958,29.586],[35.073,29.995],[35.145,30.123],[35.124,30.245],[35.163,30.361],[35.142,30.43],[35.444,31.133],[35.397,31.258],[35.48,31.641]]]}},{"type":"Feature","properties":{"name":"Egypt"},"geometry":{"type":"MultiPolygon","coordinates":[[[[34.479,30.652],[34.537,30.483],[34.526,30.41],[34.598,30.344],[34.735,30.013],[34.886,29.49],[34.735,29.311],[34.724,29.186],[34.674,29.107],[34.688,29.0],[34.645,28.968],[34.649,28.863],[34.62,28.847],[34.627,28.747],[34.407,28.308],[34.454,28.18],[34.425,28.082],[34.436,27.975],[34.332,27.914],[34.26,27.801],[34.213,27.791],[34.256,27.769],[34.256,27.729],[34.191,27.786],[34.055,27.815],[33.763,28.024],[33.565,28.298],[33.435,28.367],[33.255,28.544],[33.263,28.576],[33.237,28.566],[33.255,28.551],[33.23,28.57],[33.194,28.674],[33.227,28.764],[33.18,28.818],[33.173,29.004],[32.885,29.243],[32.816,29.36],[32.816,29.414],[32.733,29.483],[32.715,29.456],[32.723,29.539],[32.679,29.6],[32.694,29.723],[32.604,29.824],[32.625,29.875],[32.571,29.929],[32.579,30.012],[32.571,29.942],[32.514,29.961],[32.467,29.915],[32.51,29.866],[32.391,29.735],[32.337,29.593],[32.593,29.35],[32.661,29.09],[32.625,29.047],[32.625,28.973],[32.748,28.804],[32.805,28.779],[32.87,28.58],[33.003,28.49],[33.248,28.142],[33.338,28.085],[33.335,28.056],[33.443,28.016],[33.554,27.896],[33.594,27.791],[33.489,27.845],[33.475,27.816],[33.522,27.752],[33.558,27.759],[33.536,27.708],[33.594,27.646],[33.558,27.681],[33.497,27.646],[33.565,27.572],[33.558,27.536],[33.633,27.496],[33.691,27.342],[33.839,27.242],[33.839,27.121],[33.997,26.896],[33.997,26.837],[33.947,26.83],[33.943,26.653],[34.015,26.611],[34.339,26.001],[34.548,25.724],[34.681,25.429],[34.991,24.905],[35.001,24.816],[35.063,24.764],[35.16,24.574],[35.145,24.5],[35.372,24.306],[35.495,24.108],[35.505,24.14],[35.588,24.076],[35.606,24.019],[35.739,23.983],[35.793,23.902],[35.75,23.933],[35.685,23.911],[35.599,23.929],[35.513,23.977],[35.484,23.918],[35.477,23.798],[35.509,23.757],[35.491,23.497],[35.549,23.394],[35.574,23.212],[35.653,23.073],[35.675,22.967],[35.736,22.884],[35.765,22.871],[35.725,22.931],[35.757,22.923],[35.786,22.833],[35.887,22.736],[36.225,22.636],[36.29,22.568],[36.312,22.492],[36.427,22.427],[36.441,22.356],[36.733,22.16],[36.783,22.165],[36.895,22.067],[36.884,21.996],[31.434,21.996],[31.491,22.173],[31.423,22.227],[31.358,22.188],[31.25,21.994],[24.982,21.996],[24.982,29.181],[24.864,29.503],[24.871,29.638],[24.799,29.797],[24.813,29.89],[24.687,30.182],[24.907,30.498],[24.99,30.751],[24.882,31.038],[24.849,31.349],[25.022,31.494],[25.087,31.614],[25.152,31.656],[25.191,31.531],[25.404,31.503],[25.825,31.614],[25.965,31.616],[26.865,31.437],[26.966,31.45],[27.225,31.368],[27.319,31.381],[27.394,31.254],[27.445,31.224],[27.661,31.18],[27.852,31.241],[27.927,31.099],[28.32,31.06],[28.424,31.084],[28.813,30.957],[28.834,30.91],[29.029,30.827],[29.22,30.837],[29.504,30.957],[29.781,31.148],[29.839,31.155],[29.886,31.19],[29.868,31.207],[30.069,31.334],[30.095,31.285],[30.174,31.271],[30.141,31.238],[30.167,31.217],[30.267,31.265],[30.289,31.238],[30.289,31.278],[30.181,31.278],[30.314,31.351],[30.35,31.422],[30.343,31.498],[30.365,31.46],[30.397,31.444],[30.361,31.509],[30.458,31.462],[30.537,31.464],[30.973,31.587],[30.541,31.403],[30.627,31.388],[30.674,31.422],[30.735,31.388],[30.8,31.447],[30.894,31.42],[30.941,31.457],[30.98,31.437],[31.034,31.52],[31.121,31.493],[31.131,31.516],[31.07,31.565],[30.977,31.584],[31.099,31.607],[31.556,31.444],[31.873,31.536],[31.913,31.535],[31.945,31.521],[32.024,31.4],[32.201,31.295],[31.995,31.395],[31.967,31.437],[31.992,31.438],[31.891,31.531],[31.844,31.498],[31.88,31.428],[31.837,31.466],[31.823,31.444],[31.88,31.417],[31.83,31.408],[31.826,31.368],[31.859,31.354],[31.797,31.359],[31.769,31.285],[31.887,31.224],[31.905,31.251],[31.891,31.217],[31.927,31.187],[31.988,31.231],[32.039,31.217],[32.017,31.128],[32.049,31.141],[32.071,31.108],[32.046,31.087],[32.107,31.053],[32.132,31.065],[32.1,31.094],[32.147,31.079],[32.183,31.124],[32.233,31.104],[32.283,31.136],[32.262,31.17],[32.291,31.17],[32.283,31.265],[32.208,31.295],[32.33,31.271],[32.6,31.06],[32.762,31.081],[32.928,31.155],[32.841,31.101],[32.665,31.052],[32.701,31.038],[32.892,31.101],[32.917,31.082],[32.928,31.113],[32.96,31.065],[33.011,31.057],[33.065,31.135],[33.018,31.097],[32.953,31.108],[33.108,31.197],[33.158,31.118],[33.119,31.108],[33.133,31.045],[33.223,31.06],[33.194,31.074],[33.263,31.101],[33.306,31.079],[33.317,31.101],[33.277,31.108],[33.385,31.114],[33.407,31.155],[33.5,31.128],[33.648,31.118],[34.047,31.229],[34.199,31.314],[34.479,30.652]]],[[[33.997,26.751],[34.004,26.709],[33.954,26.79],[33.997,26.751]]],[[[34.051,27.448],[33.914,27.524],[33.965,27.534],[34.029,27.502],[34.051,27.448]]],[[[34.62,27.921],[34.519,27.93],[34.49,27.995],[34.519,28.016],[34.544,27.995],[34.512,27.967],[34.577,27.972],[34.62,27.921]]],[[[32.982,31.091],[32.989,31.074],[32.978,31.082],[32.982,31.091]]],[[[33.475,31.141],[33.27,31.217],[33.302,31.216],[33.475,31.141]]],[[[33.263,31.224],[33.104,31.227],[32.935,31.148],[33.104,31.241],[33.263,31.224]]],[[[34.706,27.908],[34.663,27.93],[34.681,27.958],[34.731,27.957],[34.706,27.908]]]]}},{"type":"Feature","properties":{"name":"Yemen"},"geometry":{"type":"MultiPolygon","coordinates":[[[[54.539,12.55],[54.456,12.52],[54.445,12.484],[54.247,12.434],[54.139,12.351],[53.732,12.3],[53.574,12.334],[53.506,12.417],[53.308,12.543],[53.39,12.56],[53.398,12.656],[53.52,12.714],[53.653,12.705],[53.761,12.619],[53.848,12.599],[53.876,12.648],[54.01,12.646],[54.121,12.7],[54.539,12.55]]],[[[53.286,12.128],[53.311,12.111],[53.25,12.121],[53.286,12.128]]],[[[42.788,16.371],[42.9,16.419],[42.907,16.479],[43.037,16.537],[43.083,16.672],[43.181,16.665],[43.17,16.738],[43.213,16.797],[43.145,16.834],[43.112,16.91],[43.137,17.01],[43.119,17.086],[43.155,17.211],[43.253,17.271],[43.166,17.33],[43.389,17.513],[43.505,17.513],[43.62,17.459],[43.731,17.352],[43.886,17.354],[43.915,17.302],[44.005,17.368],[44.106,17.352],[44.149,17.405],[44.999,17.43],[45.222,17.418],[45.431,17.312],[46.323,17.224],[46.709,17.275],[46.982,16.949],[47.162,16.947],[47.429,17.092],[47.591,17.464],[48.163,18.149],[49.034,18.58],[51.979,18.995],[52.721,17.298],[52.793,17.281],[53.092,16.643],[52.984,16.628],[52.534,16.447],[52.318,16.292],[52.22,16.16],[52.156,15.985],[52.177,15.878],[52.224,15.846],[52.235,15.622],[51.914,15.515],[51.864,15.449],[51.76,15.446],[51.666,15.392],[51.677,15.34],[51.529,15.318],[51.475,15.27],[51.27,15.201],[50.554,15.049],[50.179,14.843],[50.042,14.818],[50.032,14.85],[49.941,14.838],[49.351,14.641],[49.189,14.549],[49.182,14.517],[49.092,14.519],[49.009,14.401],[49.002,14.325],[48.887,14.25],[48.854,14.168],[48.696,14.043],[48.566,14.046],[48.469,13.989],[48.339,14.016],[48.188,13.968],[48.141,14.031],[48.015,14.058],[47.933,14.031],[47.821,13.938],[47.645,13.874],[47.4,13.654],[46.91,13.533],[46.701,13.43],[46.313,13.413],[46.233,13.437],[45.665,13.342],[45.402,13.07],[45.193,13.013],[45.117,12.962],[45.06,12.763],[44.981,12.783],[45.035,12.803],[45.017,12.859],[44.873,12.803],[44.873,12.77],[44.919,12.771],[44.88,12.729],[44.786,12.773],[44.729,12.743],[44.693,12.803],[44.61,12.82],[44.541,12.797],[44.415,12.67],[44.171,12.618],[44.138,12.64],[44.199,12.653],[44.153,12.656],[43.947,12.597],[43.893,12.653],[43.602,12.756],[43.512,12.683],[43.461,12.694],[43.472,12.847],[43.227,13.285],[43.253,13.526],[43.296,13.585],[43.281,13.722],[43.235,13.876],[43.094,14.083],[42.961,14.514],[42.983,14.521],[43.022,14.441],[43.001,14.662],[42.961,14.708],[42.882,14.904],[42.947,14.811],[42.932,14.961],[42.885,15.009],[42.864,15.137],[42.734,15.21],[42.659,15.183],[42.619,15.208],[42.612,15.243],[42.684,15.247],[42.677,15.308],[42.713,15.367],[42.698,15.311],[42.774,15.26],[42.781,15.215],[42.81,15.267],[42.781,15.468],[42.72,15.569],[42.691,15.703],[42.831,15.892],[42.842,16.052],[42.788,16.371]]],[[[53.074,12.13],[52.984,12.163],[53.027,12.18],[53.07,12.175],[53.074,12.13]]],[[[52.39,12.197],[52.39,12.148],[52.242,12.157],[52.066,12.236],[52.39,12.197]]],[[[43.436,12.633],[43.389,12.667],[43.407,12.673],[43.443,12.667],[43.436,12.633]]],[[[42.803,14.023],[42.781,13.919],[42.691,14.012],[42.767,14.071],[42.803,14.023]]],[[[42.795,13.769],[42.756,13.698],[42.687,13.665],[42.763,13.773],[42.795,13.769]]],[[[42.583,15.392],[42.63,15.399],[42.615,15.308],[42.569,15.269],[42.558,15.394],[42.63,15.454],[42.583,15.392]]]]}},{"type":"Feature","properties":{"name":"N. Cyprus"},"geometry":{"type":"MultiPolygon","coordinates":[[[[33.889,35.12],[33.867,35.067],[33.767,35.032],[33.709,35.03],[33.716,35.067],[33.669,35.03],[33.579,35.035],[33.54,35.072],[33.493,35.057],[33.479,35.003],[33.479,35.094],[33.414,35.199],[33.317,35.162],[33.158,35.185],[32.856,35.079],[32.73,35.143],[32.712,35.182],[32.827,35.148],[32.892,35.175],[32.935,35.27],[32.921,35.398],[33.428,35.329],[33.659,35.359],[34.037,35.471],[34.181,35.554],[34.591,35.692],[34.573,35.643],[34.137,35.415],[34.058,35.324],[33.95,35.312],[33.911,35.26],[33.9,35.165],[34.011,35.064],[33.907,35.071],[33.889,35.12]]],[[[32.615,35.163],[32.6,35.179],[32.618,35.185],[32.64,35.184],[32.615,35.163]]]]}},{"type":"Feature","properties":{"name":"Cyprus U.N. Buffer Zone"},"geometry":{"type":"MultiPolygon","coordinates":[[[[33.965,35.069],[34.022,35.057],[33.9,35.06],[33.965,35.069]]],[[[33.713,34.986],[33.579,35.02],[33.547,34.995],[33.518,35.044],[33.461,34.978],[33.461,35.094],[33.417,35.16],[33.349,35.155],[33.302,35.113],[33.173,35.163],[32.827,35.059],[32.712,35.133],[32.69,35.184],[32.856,35.079],[33.158,35.185],[33.317,35.162],[33.414,35.199],[33.479,35.094],[33.468,35.005],[33.493,35.057],[33.54,35.072],[33.579,35.035],[33.684,35.03],[33.713,34.986]]],[[[32.633,35.153],[32.586,35.172],[32.625,35.165],[32.651,35.189],[32.633,35.153]]]]}},{"type":"Feature","properties":{"name":"Akrotiri"},"geometry":{"type":"Polygon","coordinates":[[[33.029,34.569],[32.942,34.569],[32.913,34.657],[32.759,34.669],[32.859,34.701],[32.913,34.66],[32.989,34.674],[32.957,34.628],[33.011,34.625],[33.029,34.569]]]}},{"type":"Feature","properties":{"name":"Bahrain"},"geometry":{"type":"Polygon","coordinates":[[[50.618,26.185],[50.647,26.146],[50.615,26.111],[50.604,25.854],[50.564,25.79],[50.46,25.986],[50.492,26.049],[50.449,26.162],[50.46,26.226],[50.593,26.239],[50.604,26.197],[50.55,26.194],[50.593,26.16],[50.618,26.185]]]}}]};
+  var GP_LOCATOR = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[12.5,-13.5],[13.6,-12.0],[13.7,-10.7],[12.9,-9.2],[13.2,-8.6],[11.9,-5.0],[8.8,-1.1],[9.8,3.1],[8.5,4.8],[5.9,4.3],[4.3,6.3],[2.7,6.3],[-2.0,4.7],[-4.6,5.2],[-8.0,4.4],[-12.4,7.3],[-14.8,10.9],[-16.6,12.2],[-16.7,13.6],[-17.6,14.7],[-16.5,16.1],[-16.1,18.1],[-17.0,21.9],[-15.1,24.5],[-14.4,26.3],[-12.6,28.0],[-11.7,28.1],[-9.6,29.9],[-9.8,31.2],[-8.7,33.2],[-6.9,34.1],[-5.9,35.8],[-2.2,35.2],[1.5,36.6],[8.4,36.9],[9.5,37.4],[10.2,37.2],[10.2,36.7],[11.1,36.9],[10.6,36.4],[10.9,35.7],[10.8,34.8],[10.2,34.3],[10.3,33.8],[15.2,32.3],[15.7,31.4],[19.1,30.3],[20.1,31.0],[20.1,32.2],[21.5,32.8],[28.9,30.9],[31.0,31.6],[32.0,30.9],[32.2,31.3],[33.8,31.0],[34.6,31.5],[36.0,34.6],[36.1,35.8],[35.8,36.3],[36.2,36.7],[34.7,36.8],[34.0,36.2],[32.5,36.1],[31.7,36.6],[29.7,36.1],[27.6,36.7],[26.3,38.2],[26.8,39.0],[26.2,39.5],[27.3,40.4],[28.8,40.5],[29.2,41.2],[31.1,41.1],[33.5,42.0],[35.2,42.0],[38.3,40.9],[40.4,41.0],[41.6,41.5],[41.5,42.6],[36.7,45.2],[38.0,46.0],[48.8,46.0],[47.7,45.6],[46.7,44.6],[47.6,43.7],[47.5,43.0],[49.6,40.6],[50.4,40.3],[49.6,40.2],[48.9,38.3],[49.2,37.6],[52.3,36.7],[53.9,37.2],[53.9,39.0],[53.1,39.3],[53.4,40.0],[52.7,40.0],[52.9,40.9],[54.7,41.0],[53.7,42.1],[52.9,41.9],[52.8,41.1],[52.5,42.8],[51.3,43.1],[50.3,44.3],[50.3,44.6],[51.3,44.5],[51.3,45.2],[53.0,45.3],[53.2,46.0],[75.0,46.0],[75.0,12.5],[74.4,14.6],[73.5,16.0],[72.6,21.4],[70.5,20.9],[69.2,22.1],[69.6,22.5],[69.3,22.8],[67.4,23.9],[66.4,25.4],[61.5,25.1],[57.4,25.7],[57.0,27.0],[56.5,27.1],[54.7,26.5],[53.5,26.8],[51.5,27.9],[50.1,30.1],[48.9,30.3],[48.0,30.0],[48.4,28.6],[48.8,27.7],[50.2,26.7],[50.8,24.8],[51.0,26.0],[51.6,25.8],[51.4,24.6],[51.8,24.0],[54.0,24.1],[56.4,26.4],[56.8,24.2],[58.7,23.6],[59.8,22.3],[58.5,20.4],[57.8,20.2],[57.7,18.9],[55.3,17.6],[55.3,17.2],[52.4,16.4],[52.2,15.6],[48.7,14.0],[45.6,13.3],[45.0,12.7],[43.5,12.6],[42.6,15.2],[42.7,16.8],[40.9,19.5],[39.1,21.3],[38.5,23.7],[37.5,24.3],[35.1,28.1],[34.6,28.1],[34.9,29.5],[33.9,27.6],[32.3,29.8],[35.7,23.9],[35.5,23.1],[36.9,22.0],[37.5,18.6],[38.4,18.0],[39.3,15.9],[43.3,12.4],[42.7,11.7],[44.6,10.4],[51.1,12.0],[50.6,9.2],[48.6,5.3],[46.6,2.9],[40.3,-2.6],[39.2,-4.7],[38.8,-6.5],[39.4,-6.8],[39.2,-8.5],[40.5,-10.8],[40.8,-14.7],[39.9,-16.3],[44.4,-16.3],[46.3,-15.8],[47.7,-14.6],[47.9,-13.7],[48.3,-13.8],[49.2,-12.0],[50.5,-15.2],[50.2,-16.0],[49.9,-15.4],[49.7,-15.7],[49.8,-16.3],[75.0,-16.3],[75.0,-16.7],[49.8,-16.7],[47.1,-24.9],[45.4,-25.6],[44.0,-25.0],[43.3,-22.1],[44.4,-20.1],[44.0,-17.4],[44.3,-16.7],[39.5,-16.7],[37.4,-17.6],[34.8,-19.8],[34.7,-20.5],[35.6,-22.1],[35.5,-24.1],[32.6,-25.7],[32.9,-26.2],[32.5,-28.3],[30.1,-31.1],[28.2,-32.8],[25.8,-33.9],[22.6,-33.9],[19.6,-34.8],[18.4,-34.1],[17.9,-32.6],[18.2,-31.7],[15.2,-27.1],[14.3,-22.1],[11.8,-18.1],[11.6,-16.7],[-20.0,-16.7],[-20.0,-16.2],[11.7,-16.2],[12.5,-13.5]]],[[[36.5,45.5],[33.9,44.4],[33.3,44.6],[33.5,45.0],[32.5,45.3],[33.4,46.0],[35.0,46.0],[35.0,45.7],[36.5,45.5]]],[[[28.8,44.9],[27.7,42.6],[28.8,41.1],[27.6,41.0],[26.4,40.2],[26.1,40.8],[24.9,40.9],[23.7,40.7],[24.4,40.1],[23.9,40.0],[22.6,40.3],[23.4,39.2],[23.0,39.0],[24.0,38.2],[24.0,37.7],[23.1,37.9],[23.4,37.4],[22.8,37.3],[23.2,36.4],[21.7,36.8],[21.1,38.3],[19.4,40.3],[19.4,41.9],[16.0,43.5],[14.9,45.1],[14.3,45.2],[14.0,44.8],[13.9,45.6],[13.1,45.7],[12.3,45.4],[12.6,44.1],[15.1,42.0],[15.9,42.0],[15.9,41.5],[18.5,40.2],[18.3,39.8],[16.9,40.4],[16.5,39.8],[17.2,39.4],[17.1,38.9],[16.1,38.0],[15.7,37.9],[16.1,39.0],[15.4,40.0],[12.1,41.7],[10.5,42.9],[10.2,43.9],[8.9,44.4],[6.5,43.1],[4.6,43.4],[3.1,43.1],[3.0,41.9],[0.8,41.0],[-0.3,39.3],[0.1,38.7],[-2.1,36.7],[-4.4,36.7],[-5.4,35.9],[-6.5,36.9],[-8.9,36.9],[-8.8,38.3],[-9.5,38.7],[-8.8,40.8],[-9.4,43.0],[-8.0,43.7],[-1.9,43.4],[-1.4,44.0],[-1.2,46.0],[30.3,46.0],[28.8,44.9]]],[[[33.0,34.6],[32.3,35.1],[34.6,35.7],[33.0,34.6]]],[[[25.7,35.2],[24.7,34.9],[23.5,35.3],[23.7,35.7],[25.7,35.2]]],[[[15.1,36.6],[12.4,37.6],[12.6,38.1],[15.5,38.2],[15.1,36.6]]],[[[9.7,39.2],[8.4,39.2],[8.2,41.0],[9.2,41.2],[9.8,40.5],[9.7,39.2]]],[[[8.5,42.3],[9.4,43.0],[9.6,42.2],[9.2,41.4],[8.5,42.3]]]]}}]};
+
+  /* "How far back" bars: value = 2026 figure as a share of its stated benchmark. */
+  var GP_BARS = [
+    { label: "Suez containership teu, 4 wks to 25 Oct vs Oct 2023", value: 3.0 / 5.5 },
+    { label: "Suez containership count, same comparison", value: 281 / 474 },
+    { label: "Suez container teu, 1-14 Oct vs 2023 (Clarksons)", value: 753 / 1457 },
+    { label: "Suez share of Suez+Cape capacity, 36% vs 80%", value: 36 / 80 },
+    { label: "Suez tonnage vs pre-crisis", value: 0.64 },
+    { label: "Bab el-Mandeb tonnage vs pre-crisis", value: 0.54 }
+  ];
+
+  (function () {
+    "use strict";
+    var root = document.getElementById("geo-piece-red-sea-return");
+    var css = getComputedStyle(root);
+    function tok(n) { return css.getPropertyValue(n).trim(); }
+    var C = { ink: tok("--ink"), slate: tok("--slate"), alert: tok("--alert"), rule: tok("--rule"), warm: tok("--warm"), sea: tok("--sea") };
+
+    /* ---- Bars ---- */
+    var barsEl = document.getElementById("gp-bars");
+    GP_BARS.forEach(function (b) {
+      var pct = Math.round(b.value * 100);
+      var row = document.createElement("div");
+      row.className = "gp-bar";
+      row.innerHTML = '<span class="lbl"></span><div class="track"><div class="fill"></div><div class="tick"></div></div><span class="val"></span>';
+      row.querySelector(".lbl").textContent = b.label;
+      row.querySelector(".fill").style.width = Math.min(pct, 100) + "%";
+      row.querySelector(".val").textContent = pct + "%";
+      barsEl.appendChild(row);
+    });
+
+    if (typeof L === "undefined") {
+      document.getElementById("gp-map").textContent = "Map library failed to load (unpkg.com/leaflet@1.9.4). Figures and data below are unaffected.";
+      return;
+    }
+
+    /* ---- Map ---- */
+    var map = L.map("gp-map", { zoomSnap: 0.25, attributionControl: true, scrollWheelZoom: false });
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    map.fitBounds([[10.6, 31.0], [32.0, 50.0]]);
+    map.on("click", function () { map.scrollWheelZoom.enable(); });
+
+    // Basemap: Esri World Ocean Base (bathymetric shading suits a maritime subject; quiet land).
+    var esri = L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 13,
+      attribution: 'Esri, Garmin, GEBCO, NOAA NGDC &middot; Natural Earth'
+    }).addTo(map);
+
+    // Offline land: shown automatically if the basemap cannot load (e.g. sandboxed embeds).
+    var land = L.geoJSON(GP_LAND, {
+      interactive: false,
+      style: { color: C.rule, weight: 0.8, fillColor: C.warm, fillOpacity: 1 }
+    });
+    var tgLand = document.getElementById("tg-land");
+    var tilesOk = false, fellBack = false;
+    esri.on("tileload", function () { tilesOk = true; });
+    function fallBack() {
+      if (fellBack || tilesOk) return;
+      fellBack = true;
+      land.addTo(map); land.bringToBack(); tgLand.checked = true;
+      document.getElementById("gp-basenote").textContent = "Basemap tiles unavailable here; showing inline Natural Earth 1:10m land (simplified ~2 km).";
+    }
+    esri.on("tileerror", fallBack);
+    setTimeout(fallBack, 5000);
+
+    // Water labels (placed at sourced reference coordinates where available).
+    function waterLabel(latlng, text) {
+      L.tooltip({ permanent: true, direction: "center", className: "gp-lab gp-water", interactive: false })
+        .setLatLng(latlng).setContent(text).addTo(map);
+    }
+    waterLabel([20.2, 38.9], "Red Sea");
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function srcLinks(s) {
+      return s.split(";").map(function (u) { u = u.trim(); var host = u.replace(/^https?:\/\//, "").split("/")[0]; return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host) + "</a>"; }).join(", ");
+    }
+    function popup(p) {
+      var skip = { kind: 1, name: 1, sources: 1 };
+      var labels = {
+        lloyds_week: "Lloyd's, latest week", lloyds_4wk: "Lloyd's, 4 weeks", lloyds_baselines: "Lloyd's baselines",
+        tonnage_vs_precrisis: "Tonnage vs pre-crisis", containerships_4wk: "Containerships, 4 wks",
+        portwatch_daily: "PortWatch", clarksons_teu: "Clarksons", suez_share_of_capacity: "Suez share",
+        pctc_q3: "Car carriers", caveat: "Caveat", geometry_note: "Geometry", date: "Date",
+        summary: "Report", position_note: "Position", role: "Role"
+      };
+      var h = "<b>" + esc(p.name) + "</b>";
+      Object.keys(p).forEach(function (k) {
+        if (skip[k]) return;
+        h += "<br><i>" + esc(labels[k] || k) + ":</i> " + esc(p[k]);
+      });
+      if (p.sources) h += "<br><i>Sources:</i> " + srcLinks(p.sources);
+      return h;
+    }
+
+    function byKind(kind) { return { type: "FeatureCollection", features: GP_DATA.features.filter(function (f) { return f.properties.kind === kind; }) }; }
+
+    // Chokepoints: ink. Canal as a heavy line, strait as a square marker.
+    var choke = L.geoJSON(byKind("chokepoint"), {
+      style: { color: C.ink, weight: 5, opacity: 1, lineCap: "butt" },
+      pointToLayer: function (f, ll) {
+        return L.marker(ll, { icon: L.divIcon({ className: "", html: '<div style="width:16px;height:16px;background:' + C.ink + ';border:2px solid #fff"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }) });
+      },
+      onEachFeature: function (f, l) {
+        l.bindPopup(popup(f.properties), { maxWidth: 280 });
+        l.bindTooltip(f.properties.name, { permanent: true, direction: "right", offset: [10, 0], className: "gp-lab" });
+      }
+    });
+
+    // Security events: open diamond in oxide red (the only warm hue on the map).
+    var events = L.geoJSON(byKind("event"), {
+      pointToLayer: function (f, ll) {
+        return L.marker(ll, { icon: L.divIcon({ className: "", html: '<div style="width:13px;height:13px;border:2px solid ' + C.alert + ';background:#fff;transform:rotate(45deg)"></div>', iconSize: [13, 13], iconAnchor: [6.5, 6.5] }) });
+      },
+      onEachFeature: function (f, l) {
+        l.bindPopup(popup(f.properties), { maxWidth: 280 });
+        l.bindTooltip(f.properties.name + " &middot; " + f.properties.date, { permanent: true, direction: f.properties.name === "Gulf of Aden" ? "bottom" : "left", offset: f.properties.name === "Gulf of Aden" ? [0, 8] : [-10, 0], className: "gp-lab" });
+      }
+    });
+
+    // Reference ports: small hollow slate circles, labels only on hover to keep the corridor readable.
+    var ports = L.geoJSON(byKind("port"), {
+      pointToLayer: function (f, ll) { return L.circleMarker(ll, { radius: 4.5, color: C.slate, weight: 2, fillColor: "#fff", fillOpacity: 1 }); },
+      onEachFeature: function (f, l) {
+        l.bindPopup(popup(f.properties), { maxWidth: 260 });
+        l.bindTooltip(f.properties.name, { direction: "top", offset: [0, -6], className: "gp-lab" });
+      }
+    });
+
+    ports.addTo(map); choke.addTo(map); events.addTo(map);
+
+    // Legend checkboxes are the layer control.
+    function wire(id, layer) {
+      document.getElementById(id).addEventListener("change", function (e) {
+        if (e.target.checked) { layer.addTo(map); if (layer === land) land.bringToBack(); } else { map.removeLayer(layer); }
+      });
+    }
+    wire("tg-choke", choke); wire("tg-event", events); wire("tg-port", ports); wire("tg-land", land);
+
+    // Scale: metric bar plus a nautical-mile bar (the unit mariners and UKMTO use).
+    L.control.scale({ imperial: false, position: "bottomleft", maxWidth: 140 }).addTo(map);
+    var NM = L.Control.extend({
+      options: { position: "bottomleft" },
+      onAdd: function () { this._d = L.DomUtil.create("div", "gp-nm"); return this._d; },
+      update: function () {
+        var y = map.getSize().y / 2, p1 = map.containerPointToLatLng([0, y]), p2 = map.containerPointToLatLng([100, y]);
+        var mPerPx = map.distance(p1, p2) / 100, steps = [5, 10, 25, 50, 100, 200, 250, 500, 1000], nm = steps[0];
+        for (var i = 0; i < steps.length; i++) { if (steps[i] * 1852 / mPerPx <= 140) nm = steps[i]; }
+        var w = Math.round(nm * 1852 / mPerPx);
+        this._d.style.width = w + "px";
+        this._d.textContent = nm + " nmi";
+      }
+    });
+    var nmCtl = new NM().addTo(map);
+    map.on("zoomend moveend", function () { nmCtl.update(); }); nmCtl.update();
+
+    /* ---- Locator ---- */
+    var loc = L.map("gp-locator", { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false });
+    loc.fitBounds([[-36, -18], [44, 72]]);
+    L.geoJSON(GP_LOCATOR, { interactive: false, style: { color: C.rule, weight: 0.6, fillColor: C.warm, fillOpacity: 1 } }).addTo(loc);
+    var box = L.rectangle(map.getBounds(), { color: C.alert, weight: 1.5, fill: false, interactive: false }).addTo(loc);
+    map.on("moveend", function () { box.setBounds(map.getBounds()); });
+    setTimeout(function () { loc.invalidateSize(); loc.fitBounds([[-36, -18], [44, 72]]); }, 200);
+
+    /* ---- GeoJSON export ---- */
+    var text = JSON.stringify(GP_DATA, null, 2);
+    var status = document.getElementById("gp-status");
+    var ta = document.getElementById("gp-geojson-text");
+    document.getElementById("gp-dl").addEventListener("click", function () {
+      try {
+        var blob = new Blob([text], { type: "application/geo+json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "red_sea_return_2026.geojson";
+        document.body.appendChild(a); a.click(); a.remove();
+        status.textContent = "Saved red_sea_return_2026.geojson. If nothing downloaded, this embed blocks downloads: use copy instead.";
+      } catch (e) { status.textContent = "Download blocked here. Use copy instead."; }
+    });
+    document.getElementById("gp-copy").addEventListener("click", function () {
+      function showText() { ta.value = text; ta.hidden = false; ta.focus(); ta.select(); status.textContent = "Clipboard unavailable; the GeoJSON is selected below."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { status.textContent = "GeoJSON copied (" + GP_DATA.features.length + " features)."; }, showText);
+      } else { showText(); }
+    });
+  })();
+</script>
+
+<style>body{background:#ffffff}</style>
+
+</body></html>

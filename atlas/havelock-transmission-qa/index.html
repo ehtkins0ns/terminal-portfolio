@@ -1,0 +1,2936 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--
+  PIECE METADATA (for site index)
+  title:       Transmission Network QA - Havelock to New Bern NC
+  date:        2026-10-29
+  theme:       Utility / infrastructure network (Thursday)
+  summary:     QA/QC review of 58 HIFLD transmission segments and 51 substation points between Havelock, Morehead Wildwood and New Bern: topology passes, 23 segments (102 km) carry a placeholder voltage.
+  sources:     HIFLD Electric Power Transmission Lines (ORNL/LANL/INL/NGA HSIP, hosted layer edited 2021-12-01); HIFLD Electric Substations (hosted layer, edition date not stated); CARTO / OpenStreetMap / Esri basemaps; Leaflet 1.9.4
+  confidence:  High on connectivity and on the voltage gap; Moderate on a 115 kV fill for 14 segments; Low on why voltage is missing
+  portable:    plain static file; Leaflet 1.9.4 from cdnjs; Google Fonts; no host APIs
+-->
+<title>Transmission Network QA - Havelock to New Bern NC</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,400&display=swap"
+/>
+<style>
+  /* ---- Leaflet 1.9.4 core CSS (inlined; image references removed, no sprite images are used) ---- */
+  /* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image:none;
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image:none;
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image:none;
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+</style>
+<style>
+  /* ---- Piece styles. Everything is scoped under .geo-piece so it can be pasted into another page. ---- */
+  /* Layout concept: survey-sheet page. Map and QA summary side by side, then the rule table with a button per rule that lights the offenders on the map, then findings, conflicts, segment register and method. */
+  .geo-piece {
+    --paper: #e8ebeb;
+    --panel: #f4f6f5;
+    --ink: #11181b;
+    --muted: #4d5b5f;
+    --rule: #c2cbcd;
+    --water: #dfe6e7;
+    --v230: #10304a;
+    --v115: #2f8696;
+    --miss: #b4491f;
+    --hl: #e8b100;
+    --hi: #1f6b4f;
+    --mod: #7d6212;
+    --lo: #a0521e;
+    --spec: #6b4a86;
+    --f-display: "Spectral", Georgia, "Times New Roman", serif;
+    --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --f-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 100vh;
+    color-scheme: light;
+  }
+  .geo-piece *,
+  .geo-piece *::before,
+  .geo-piece *::after {
+    box-sizing: border-box;
+  }
+  .geo-piece a {
+    color: var(--v115);
+    text-underline-offset: 2px;
+  }
+  .geo-piece .gp-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-block: 28px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .geo-piece .gp-eyebrow {
+    font-family: var(--f-data);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .geo-piece h1 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.08;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .geo-piece .gp-deck {
+    font-family: var(--f-display);
+    font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.4;
+    max-width: 46em;
+    margin: 0 0 6px;
+  }
+  .geo-piece .gp-question {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 60em;
+    margin: 0 0 22px;
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+  .geo-piece .gp-question b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .geo-piece h2 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  .geo-piece h3 {
+    font-family: var(--f-body);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .geo-piece p {
+    margin: 0 0 10px;
+  }
+
+  .geo-piece .gp-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .geo-piece .gp-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-mapcol,
+  .geo-piece .gp-side {
+    min-width: 0;
+  }
+  .geo-piece .gp-mapbox {
+    position: relative;
+    border: 1px solid var(--ink);
+  }
+  .geo-piece #gp-map {
+    height: 660px;
+    background: var(--water);
+    font-family: var(--f-body);
+  }
+  @media (max-width: 920px) {
+    .geo-piece #gp-map {
+      height: 500px;
+    }
+  }
+  .geo-piece .gp-maptag {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 500;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    padding: 3px 8px;
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    max-width: calc(100% - 70px);
+  }
+  .geo-piece .gp-notile {
+    position: absolute;
+    left: 10px;
+    bottom: 34px;
+    z-index: 500;
+    background: var(--panel);
+    border: 1px solid var(--miss);
+    color: var(--ink);
+    padding: 4px 8px;
+    font-size: 12px;
+    max-width: 260px;
+  }
+
+  .geo-piece .gp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    padding: 12px 14px;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    border-top: 0;
+    font-size: 13px;
+  }
+  .geo-piece .gp-legend dl {
+    margin: 0;
+  }
+  .geo-piece .gp-legend dt {
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .geo-piece .gp-legend dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: center;
+  }
+  .geo-piece .gp-sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .geo-piece .gp-sw i {
+    display: inline-block;
+    flex: none;
+  }
+  .geo-piece .gp-sw i.l230 {
+    width: 24px;
+    height: 0;
+    border-top: 4px solid var(--v230);
+  }
+  .geo-piece .gp-sw i.l115 {
+    width: 24px;
+    height: 0;
+    border-top: 2.5px solid var(--v115);
+  }
+  .geo-piece .gp-sw i.lmiss {
+    width: 24px;
+    height: 0;
+    border-top: 2.5px dashed var(--miss);
+  }
+  .geo-piece .gp-sw i.stap {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+  }
+  .geo-piece .gp-sw i.sunk {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .geo-piece .gp-sw i.snam {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .geo-piece .gp-sw i.sorph {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px dashed var(--miss);
+    background: transparent;
+  }
+  .geo-piece .gp-sw i.sopen {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--miss);
+    background: var(--panel);
+    transform: rotate(45deg);
+  }
+  .geo-piece .gp-sw i.shl {
+    width: 22px;
+    height: 9px;
+    border-radius: 5px;
+    background: var(--hl);
+    opacity: 0.7;
+  }
+  .geo-piece .gp-sw i.bar {
+    width: 12px;
+    height: 12px;
+  }
+
+  .geo-piece .gp-panel {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .geo-piece .gp-toggles label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 14px;
+    padding: 3px 0;
+    cursor: pointer;
+  }
+  .geo-piece .gp-toggles fieldset {
+    border: 0;
+    margin: 0 0 10px;
+    padding: 0;
+  }
+  .geo-piece .gp-toggles legend {
+    padding: 0;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .geo-piece input[type="checkbox"],
+  .geo-piece input[type="radio"] {
+    accent-color: var(--v115);
+    margin: 0;
+  }
+  .geo-piece :focus-visible {
+    outline: 2px solid var(--miss);
+    outline-offset: 2px;
+  }
+
+  .geo-piece .gp-verdict {
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .geo-piece .gp-verdict .gp-vhead {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .geo-piece .gp-verdict .gp-vword {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  .geo-piece .gp-verdict .gp-vsub {
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .geo-piece .gp-verdict p {
+    font-size: 14px;
+    margin: 0 0 8px;
+  }
+  .geo-piece .gp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+  }
+  .geo-piece .gp-stats div {
+    padding: 8px 8px 4px 0;
+    min-width: 0;
+  }
+  .geo-piece .gp-stats b {
+    display: block;
+    font-family: var(--f-data);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .geo-piece .gp-stats span {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.3;
+    display: block;
+  }
+
+  .geo-piece .gp-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .geo-piece .gp-chart text {
+    font-family: var(--f-data);
+    font-size: 11px;
+    fill: var(--ink);
+  }
+  .geo-piece .gp-chart text.ax {
+    fill: var(--muted);
+    font-size: 10px;
+  }
+  .geo-piece .gp-chart text.in {
+    fill: #fff;
+    font-weight: 500;
+  }
+  .geo-piece .gp-chart .grid {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+  .geo-piece .gp-chart .note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+  .geo-piece .gp-chart .lg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .geo-piece .gp-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .geo-piece button.gp-btn {
+    font: 500 13px var(--f-body);
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .geo-piece button.gp-btn.alt {
+    background: transparent;
+    color: var(--ink);
+  }
+  .geo-piece button.gp-btn.sm {
+    padding: 3px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .geo-piece button.gp-btn.alt[aria-pressed="true"] {
+    background: var(--hl);
+    border-color: var(--ink);
+  }
+  .geo-piece .gp-status {
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 1.4em;
+    margin-top: 6px;
+  }
+
+  .geo-piece section.gp-sec {
+    margin-top: 42px;
+  }
+  .geo-piece .gp-sec > p.lede {
+    max-width: 62em;
+    font-size: 14.5px;
+  }
+  .geo-piece .gp-tablewrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--panel);
+  }
+  .geo-piece .gp-tablewrap.tall {
+    max-height: 520px;
+    overflow: auto;
+  }
+  .geo-piece table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+  }
+  .geo-piece table.rules {
+    min-width: 860px;
+  }
+  .geo-piece table.reg {
+    min-width: 760px;
+  }
+  .geo-piece th,
+  .geo-piece td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .geo-piece th {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    background: var(--panel);
+    position: sticky;
+    top: 0;
+  }
+  .geo-piece td.n,
+  .geo-piece th.n {
+    text-align: right;
+    font-family: var(--f-data);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .geo-piece td.code {
+    font-family: var(--f-data);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .geo-piece td.mono {
+    font-family: var(--f-data);
+    font-size: 12px;
+  }
+  .geo-piece tr.row-click {
+    cursor: pointer;
+  }
+  .geo-piece tr.row-click:hover td {
+    background: #e9efee;
+  }
+  .geo-piece .sev {
+    display: inline-block;
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .geo-piece .sev.blocks {
+    background: var(--miss);
+    border-color: var(--miss);
+    color: #fff;
+  }
+  .geo-piece .sev.review {
+    color: var(--mod);
+  }
+  .geo-piece .sev.cosmetic {
+    color: var(--muted);
+  }
+  .geo-piece .sev.info {
+    color: var(--v115);
+  }
+  .geo-piece .sev.pass {
+    color: var(--hi);
+  }
+  .geo-piece .fix {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .geo-piece .gp-pass {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+  @media (max-width: 760px) {
+    .geo-piece .gp-pass {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-pass li {
+    padding: 10px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    min-width: 0;
+  }
+  .geo-piece .gp-pass b {
+    font-family: var(--f-data);
+    font-weight: 500;
+  }
+
+  .geo-piece .gp-find {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+  @media (max-width: 760px) {
+    .geo-piece .gp-find {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-find li {
+    padding: 14px 0;
+    border-top: 1px solid var(--ink);
+    min-width: 0;
+  }
+  .geo-piece .gp-find h4 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+  }
+  .geo-piece .gp-find p {
+    font-size: 14px;
+    margin: 0 0 6px;
+  }
+  .geo-piece .gp-conf {
+    display: inline-block;
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    padding: 1px 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .geo-piece .gp-conf.hi {
+    color: var(--hi);
+  }
+  .geo-piece .gp-conf.mod {
+    color: var(--mod);
+  }
+  .geo-piece .gp-conf.lo {
+    color: var(--lo);
+  }
+  .geo-piece .gp-conf.spec {
+    color: var(--spec);
+  }
+  .geo-piece .gp-pct {
+    font-family: var(--f-data);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .geo-piece .gp-conflict {
+    border-left: 3px solid var(--miss);
+    padding: 2px 0 2px 14px;
+    max-width: 62em;
+  }
+  .geo-piece .gp-conflict ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  .geo-piece .gp-conflict li {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .geo-piece .gp-method {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+  }
+  @media (max-width: 760px) {
+    .geo-piece .gp-method {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-method > div {
+    min-width: 0;
+  }
+  .geo-piece .gp-method ul,
+  .geo-piece .gp-method ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+  }
+  .geo-piece .gp-method li {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+  }
+  .geo-piece code,
+  .geo-piece pre {
+    font-family: var(--f-data);
+    font-size: 12px;
+  }
+  .geo-piece pre {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 10px;
+    max-height: 240px;
+    overflow: auto;
+    margin: 8px 0 0;
+  }
+  .geo-piece details summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .geo-piece .gp-foot {
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+    font-size: 12.5px;
+    color: var(--muted);
+    max-width: 62em;
+  }
+
+  /* Leaflet overrides, scoped */
+  .geo-piece .leaflet-container {
+    background: var(--water);
+    font-family: var(--f-body);
+  }
+  .geo-piece .leaflet-control-attribution {
+    font-size: 10px;
+    background: rgba(244, 246, 245, 0.88);
+  }
+  .geo-piece .leaflet-control-scale-line {
+    font-family: var(--f-data);
+    font-size: 10px;
+    color: var(--ink);
+    background: rgba(244, 246, 245, 0.88);
+    border-color: var(--ink);
+  }
+  .geo-piece .leaflet-bar a {
+    color: var(--ink);
+    background: var(--panel);
+    border-bottom-color: var(--ink);
+  }
+  .geo-piece .leaflet-bar {
+    border: 1px solid var(--ink);
+    box-shadow: none;
+  }
+  .geo-piece .gp-tip.leaflet-tooltip {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0 2px;
+    font: 600 11px var(--f-body);
+    color: var(--ink);
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 2px #fff;
+  }
+  .geo-piece .gp-tip.leaflet-tooltip::before {
+    display: none;
+  }
+  .geo-piece #gp-map[data-base="imagery"] .gp-tip.leaflet-tooltip {
+    color: #fff;
+    text-shadow:
+      0 0 3px #000,
+      0 0 3px #000,
+      0 0 2px #000;
+  }
+  .geo-piece .gp-grat.leaflet-tooltip {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    font: 400 10px var(--f-data);
+    color: var(--muted);
+    text-shadow: 0 0 2px var(--water);
+  }
+  .geo-piece .gp-grat.leaflet-tooltip::before {
+    display: none;
+  }
+  .geo-piece .leaflet-popup-content-wrapper {
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  }
+  .geo-piece .leaflet-popup-tip {
+    background: var(--panel);
+  }
+  .geo-piece .leaflet-popup-content {
+    margin: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    font-family: var(--f-body);
+  }
+  .geo-piece .gp-pop h5 {
+    font-family: var(--f-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 2px;
+    line-height: 1.2;
+  }
+  .geo-piece .gp-pop .big {
+    font-family: var(--f-data);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .geo-piece .gp-pop dl {
+    margin: 6px 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+  }
+  .geo-piece .gp-pop dt {
+    color: var(--muted);
+  }
+  .geo-piece .gp-pop dd {
+    margin: 0;
+    font-family: var(--f-data);
+    font-size: 12px;
+  }
+  .geo-piece .gp-pop .nt {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 4px 0;
+  }
+  .geo-piece .gp-pop .qa {
+    margin: 6px 0 0;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+  }
+  .geo-piece .gp-open-ico {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--miss);
+    background: var(--panel);
+    transform: rotate(45deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .geo-piece * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<style>/* host-page only: drop this block when embedding the piece in another page */body{margin:0;background:#e8ebeb}</style>
+<div class="geo-piece" id="geo-transmission-qa">
+  <div class="gp-wrap">
+    <header>
+      <p class="gp-eyebrow">
+        Utility network &middot; QA/QC review &middot; 29 Oct 2026
+      </p>
+      <h1>Transmission Network QA - Havelock to New Bern NC</h1>
+      <p class="gp-deck">
+        55 of the 58 HIFLD transmission segments around Havelock join into one
+        network, and the line counts match on all 48 connected substation
+        points. Twenty-three segments, 102 km, have no voltage.
+      </p>
+      <p class="gp-question">
+        <b>Question.</b> Could this extract of the HIFLD transmission layer
+        (envelope 34.50 to 35.10 N, 77.20 to 76.40 W) be loaded as a connected,
+        voltage-attributed network, and which rules does it fail?
+      </p>
+    </header>
+
+    <div class="gp-main">
+      <div class="gp-mapcol">
+        <div class="gp-mapbox">
+          <div
+            id="gp-map"
+            role="application"
+            aria-label="Map of HIFLD transmission lines and substations near Havelock, North Carolina, coloured by recorded voltage"
+          ></div>
+          <div class="gp-maptag" id="gp-maptag">All segments</div>
+          <div class="gp-notile" id="gp-notile" hidden>
+            Basemap tiles did not load here. The network layers are drawn from
+            the data in this page.
+          </div>
+        </div>
+        <div class="gp-legend" aria-label="Legend">
+          <dl>
+            <dt>Transmission line</dt>
+            <dd>
+              <span class="gp-sw"><i class="l230"></i>230 kV recorded</span>
+              <span class="gp-sw"><i class="l115"></i>115 kV recorded</span>
+              <span class="gp-sw"
+                ><i class="lmiss"></i>Voltage not recorded</span
+              >
+            </dd>
+          </dl>
+          <dl>
+            <dt>Substation point</dt>
+            <dd>
+              <span class="gp-sw"><i class="stap"></i>Tap (TAP###)</span>
+              <span class="gp-sw"
+                ><i class="sunk"></i>Unnamed (UNKNOWN###)</span
+              >
+              <span class="gp-sw"><i class="snam"></i>Named</span>
+            </dd>
+          </dl>
+          <dl>
+            <dt>Flags</dt>
+            <dd>
+              <span class="gp-sw"
+                ><i class="sorph"></i>Substation, no line attached</span
+              >
+              <span class="gp-sw"
+                ><i class="sopen"></i>Line end, no substation</span
+              >
+              <span class="gp-sw"><i class="shl"></i>Rule selected below</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <aside class="gp-side">
+        <div class="gp-verdict">
+          <div class="gp-vhead">
+            <span class="gp-vword">No-go as delivered</span
+            ><span class="gp-vsub">Recommendation</span>
+          </div>
+          <p>
+            The geometry and the node structure load cleanly. The attribute
+            table does not: voltage is a required field and 40% of segments hold
+            the placeholder -999999.
+          </p>
+          <p>
+            Go after the 23 voltages are filled and the three edge isolates are
+            checked against a wider extract.
+          </p>
+          <div class="gp-stats">
+            <div>
+              <b id="st-seg">58</b
+              ><span
+                >segments,
+                <span id="st-km" style="display: inline">344</span> km</span
+              >
+            </div>
+            <div>
+              <b id="st-miss">23</b
+              ><span
+                >without voltage,
+                <span id="st-misskm" style="display: inline">102</span> km</span
+              >
+            </div>
+            <div>
+              <b id="st-sub">48 / 51</b
+              ><span>substation points tied to a line end</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gp-panel gp-toggles">
+          <h3>Layers</h3>
+          <fieldset>
+            <legend>Basemap</legend>
+            <label
+              ><input type="radio" name="gp-base" value="positron" checked />
+              CARTO Positron</label
+            >
+            <label
+              ><input type="radio" name="gp-base" value="topo" /> Esri World
+              Topographic</label
+            >
+            <label
+              ><input type="radio" name="gp-base" value="imagery" /> Esri World
+              Imagery</label
+            >
+            <label
+              ><input type="radio" name="gp-base" value="none" /> None</label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>Data</legend>
+            <label
+              ><input type="checkbox" id="gp-t-lines" checked /> Transmission
+              lines</label
+            >
+            <label
+              ><input type="checkbox" id="gp-t-subs" checked /> Substation
+              points</label
+            >
+            <label
+              ><input type="checkbox" id="gp-t-flags" checked /> Flag
+              markers</label
+            >
+            <label
+              ><input type="checkbox" id="gp-t-grat" checked /> 0.1 degree
+              graticule and query envelope</label
+            >
+          </fieldset>
+        </div>
+
+        <div class="gp-panel gp-chart">
+          <h3>Segments with a recorded voltage</h3>
+          <div id="gp-chart"></div>
+          <p class="note">
+            Bar length is segment count on a common scale (0 to 58). Source is
+            the SOURCE field.
+          </p>
+        </div>
+
+        <div class="gp-panel">
+          <h3>Data product</h3>
+          <div class="gp-btns">
+            <button type="button" class="gp-btn" id="gp-dl">
+              Download GeoJSON
+            </button>
+            <button type="button" class="gp-btn alt" id="gp-copy">
+              Copy GeoJSON
+            </button>
+          </div>
+          <div class="gp-status" id="gp-status" role="status"></div>
+          <details>
+            <summary>View the GeoJSON in the page</summary>
+            <pre id="gp-pre"></pre>
+          </details>
+        </div>
+      </aside>
+    </div>
+
+    <section class="gp-sec">
+      <h2>Findings by rule</h2>
+      <p class="lede">
+        Each row is one rule from a utility-network delivery check. Counts come
+        from the GeoJSON in this page. The button lights the offending features
+        on the map. Proposed fixes are listed, not applied.
+      </p>
+      <div class="gp-tablewrap">
+        <table class="rules" id="gp-rules">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Check</th>
+              <th>Severity</th>
+              <th class="n">Count</th>
+              <th class="n">km</th>
+              <th>Proposed fix (not applied)</th>
+              <th>Map</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="gp-sec">
+      <h2>What passed</h2>
+      <ul class="gp-pass">
+        <li>
+          <b>Labels agree with geometry.</b> The SUB_1 and SUB_2 names resolve
+          to one location each for 49 of 55 labels, with 0 conflicts. The other
+          6 sit on the three isolated segments and cannot be cross-checked.
+        </li>
+        <li>
+          <b>Substation line counts match.</b> The LINES attribute equals the
+          number of line ends found within 25 m for all 48 substation points
+          that have one.
+        </li>
+        <li>
+          <b>Voltage matches class.</b> All 35 recorded voltages fit their
+          VOLT_CLASS: 28 at 115 kV in 100-161, 7 at 230 kV in 220-287.
+        </li>
+        <li>
+          <b>No class change at a tap.</b> 0 of 21 TAP points join lines of
+          different recorded voltage class. The three mixed points (Havelock,
+          Morehead Wildwood, UNKNOWN111638) are substations.
+        </li>
+        <li>
+          <b>No duplicate or degenerate lines.</b> No two segments share the
+          same pair of end points, and none has both ends at one point.
+        </li>
+        <li><b>Status is populated.</b> 57 of 58 segments read IN SERVICE.</li>
+      </ul>
+    </section>
+
+    <section class="gp-sec">
+      <h2>Findings and confidence</h2>
+      <ul class="gp-find">
+        <li>
+          <h4>55 of 58 segments form one connected network.</h4>
+          <p>
+            <span class="gp-conf hi">High</span
+            ><span class="gp-pct">about 90%</span>
+          </p>
+          <p>
+            Ends within 15 m were merged into 56 nodes. The result does not
+            change between 2 m and 15 m. Node degree matches the substation
+            layer's own LINES count at all 48 matched points, which makes an
+            end-point transcription slip unlikely.
+          </p>
+        </li>
+        <li>
+          <h4>23 segments (40%, 102 km) carry the voltage placeholder.</h4>
+          <p>
+            <span class="gp-conf hi">High</span
+            ><span class="gp-pct">about 95%</span>
+          </p>
+          <p>
+            VOLTAGE reads -999999 on 23 segments. 14 have VOLT_CLASS 100-161, 8
+            have NOT AVAILABLE and 1 has UNDER 100. TYPE reads plain OVERHEAD on
+            exactly these 23 and AC; OVERHEAD on the other 35, so TYPE appears
+            to be derived from voltage.
+          </p>
+        </li>
+        <li>
+          <h4>Missing voltage clusters in imagery-only segments: 11 of 14.</h4>
+          <p>
+            <span class="gp-conf hi">High</span
+            ><span class="gp-pct">about 90% on the counts</span>
+          </p>
+          <p>
+            Segments sourced from IMAGERY alone lack voltage in 79% of cases.
+            Segments that also cite EIA 861 or OpenStreetMap lack it in 27% (12
+            of 44).
+          </p>
+        </li>
+        <li>
+          <h4>The cause of the gap is not established.</h4>
+          <p>
+            <span class="gp-conf lo">Low</span
+            ><span class="gp-pct">about 40%</span>
+          </p>
+          <p>
+            A voltage that cannot be read from imagery and has no utility record
+            behind it fits the pattern. This extract does not test it, and
+            HIFLD's data dictionary was not retrieved.
+          </p>
+        </li>
+        <li>
+          <h4>115 kV is the likely fill for 14 segments with class 100-161.</h4>
+          <p>
+            <span class="gp-conf mod">Moderate</span
+            ><span class="gp-pct">about 70%</span>
+          </p>
+          <p>
+            All 28 recorded segments in class 100-161 are 115 kV. The class
+            spans 100 to 161 kV and INFERRED reads Y on 50 of 58 segments, so
+            the recorded values are themselves modelled. The fill needs owner
+            confirmation.
+          </p>
+        </li>
+        <li>
+          <h4>The 8 segments with INFERRED = N have class NOT AVAILABLE.</h4>
+          <p>
+            <span class="gp-conf hi">High</span
+            ><span class="gp-pct">about 90%</span>
+          </p>
+          <p>
+            The two sets are identical. 7 of the 8 are imagery-only and carry
+            the Duke Energy Progress owner string. No voltage can be proposed
+            for them from this data.
+          </p>
+        </li>
+        <li>
+          <h4>The three isolated segments are probably cut by the envelope.</h4>
+          <p>
+            <span class="gp-conf mod">Moderate</span
+            ><span class="gp-pct">about 65%</span>
+          </p>
+          <p>
+            Segments 104402, 132164 and 167112 (20.7 km) each have at least one
+            end beyond the query box. Isolation inside the box is not isolation
+            in the layer.
+          </p>
+        </li>
+        <li>
+          <h4>Segment 130227 is the weakest record in the set.</h4>
+          <p>
+            <span class="gp-conf mod">Moderate</span
+            ><span class="gp-pct">about 60%</span>
+          </p>
+          <p>
+            It fails five checks at once: status, far-end label, voltage, class
+            and INFERRED. One end stops 0.73 km short of the junction with no
+            substation point. It may be a stub, a mapping artefact or a real tap
+            that was never finished.
+          </p>
+        </li>
+        <li>
+          <h4>
+            Whether the three unattached substations are transmission assets.
+          </h4>
+          <p>
+            <span class="gp-conf spec">Speculative</span
+            ><span class="gp-pct">under 30% either way</span>
+          </p>
+          <p>
+            HARLOWE, UNKNOWN160793 and UNKNOWN148424 have LINES = 0 and sit 52
+            to 260 m from the nearest line. They could be distribution-level
+            sites or missing stubs. Nothing in the extract separates the two.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="gp-sec">
+      <h2>Where the evidence conflicts</h2>
+      <div class="gp-conflict">
+        <p>Six things limit how hard these results can be pushed.</p>
+        <ul>
+          <li>
+            <b>"Recorded" is not "verified".</b> INFERRED = Y on 50 of 58
+            segments, including every segment with a recorded 115 or 230 kV. The
+            pass on voltage-to-class consistency shows the fields agree, not
+            that either is right.
+          </li>
+          <li>
+            <b>Class is a range.</b> 100-161 admits 115, 138 and 161 kV. The 115
+            kV proposal rests on 28 of 28 neighbours in this box, not on the
+            class.
+          </li>
+          <li>
+            <b>Edges.</b> Seven line ends lie outside the envelope, so their
+            substation points were never requested. The isolate and open-end
+            results change if the box is widened.
+          </li>
+          <li>
+            <b>Snap tolerance.</b> The node count is stable from 2 m to 15 m. At
+            30 m the 35 m stub 110986 collapses into one node and at 60 m the
+            count drops to 53. The 15 m choice is a judgement.
+          </li>
+          <li>
+            <b>Thinned geometry.</b> Long lines were thinned by hand to roughly
+            every third to eighth vertex. Distances from an end point to a
+            thinned line can be wrong by tens of metres, so no near-miss or
+            unsnapped-junction test is reported.
+          </li>
+          <li>
+            <b>Relay of the geometry.</b> Geometry passed through a summarising
+            fetch tool. It was checked three ways: 58 of 58 IDs match the
+            attribute pull, 48 of 48 matched substation points coincide with a
+            line end within 25 m, and 42 of 43 segments longer than 200 m agree
+            with the service's own length within 6% after the Mercator
+            correction.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gp-sec">
+      <h2>Segment register</h2>
+      <p class="lede">
+        All 58 segments, blocking findings first. Select a row to zoom to the
+        segment.
+      </p>
+      <div class="gp-tablewrap tall">
+        <table class="reg" id="gp-reg">
+          <thead>
+            <tr>
+              <th>HIFLD ID</th>
+              <th>From / to (source labels)</th>
+              <th class="n">kV</th>
+              <th>Class</th>
+              <th>Owner string</th>
+              <th class="n">km</th>
+              <th>Rules</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="gp-sec">
+      <h2>Method and sources</h2>
+      <div class="gp-method">
+        <div>
+          <h3>Data</h3>
+          <ul>
+            <li>
+              HIFLD Electric Power Transmission Lines, hosted layer (ORNL, LANL,
+              INL and NGA HSIP team). Service metadata shows the last data edit
+              on 1 Dec 2021:
+              <a
+                href="https://services2.arcgis.com/wdQEqhSQSuYA89VW/ArcGIS/rest/services/ElectricTransLines12012021/FeatureServer/0"
+                >ElectricTransLines12012021, layer 0</a
+              >. Accessed 29 Oct 2026.
+            </li>
+            <li>
+              HIFLD Electric Substations, hosted layer:
+              <a
+                href="https://services5.arcgis.com/HDRa0B57OVrv2E1q/ArcGIS/rest/services/Electric_Substations/FeatureServer/0"
+                >Electric_Substations, layer 0</a
+              >. Accessed 29 Oct 2026. Its edition date was not returned. Its
+              names and IDs match the line layer's SUB_1 and SUB_2 labels, which
+              is the basis for treating the two as one release.
+            </li>
+            <li>
+              Operator naming:
+              <a
+                href="https://en.wikipedia.org/wiki/Carolina_Power_%26_Light_Company"
+                >Carolina Power &amp; Light</a
+              >
+              and
+              <a
+                href="https://www.sec.gov/Archives/edgar/data/0000017797/000110465915059386/a15-14216_3ex4d1.htm"
+                >SEC filings under CIK 0000017797</a
+              >
+              (Duke Energy Progress), used only for rule R9.
+            </li>
+            <li>
+              Basemaps: CARTO Positron (&copy; OpenStreetMap contributors,
+              &copy; CARTO); Esri World Topographic Map and World Imagery
+              (&copy; Esri and data providers). Map library:
+              <a href="https://leafletjs.com/">Leaflet 1.9.4</a>.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Processing</h3>
+          <ol>
+            <li>
+              Queried both layers with the envelope 34.50 to 35.10 N, 77.20 to
+              76.40 W (spatial relation: intersects). Result: 58 lines, 51
+              substation points.
+            </li>
+            <li>
+              Requested attributes once and geometry in four pages of 15, in WGS
+              84 with 4 decimal places (about 10 m). Joined on the HIFLD ID: 58
+              of 58 matched.
+            </li>
+            <li>
+              Thinned the long lines by hand and kept every end point exact.
+            </li>
+            <li>
+              Merged line ends within 15 m into nodes. Matched each node to a
+              substation point within 25 m. Resolved each SUB label to a node by
+              intersecting the end-point sets of every line that carries it.
+            </li>
+            <li>
+              Ran rules R1 to R10, assigned each segment its highest severity,
+              and wrote the flags into the GeoJSON.
+            </li>
+            <li>
+              Replaced Shape__Length with a ground length: the service stores
+              Web Mercator metres, so each value was multiplied by cos(mean
+              latitude). Median ratio of thinned geodesic length to corrected
+              length: 0.994.
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h3>Coordinates and projection</h3>
+          <ul>
+            <li>
+              Source services store geometry in Web Mercator (EPSG:3857, WKID
+              102100). Data here are WGS 84 (EPSG:4326), longitude first.
+              Leaflet displays them in Web Mercator.
+            </li>
+            <li>
+              Raw Shape__Length divided by geodesic length is 0.815, matching
+              cos(34.8 N) = 0.821. This confirms the field is planar Mercator
+              and overstates ground length by about 22% here.
+            </li>
+            <li>
+              Graticule is a plain 0.1 degree grid in geographic coordinates,
+              not a projected grid.
+            </li>
+          </ul>
+          <h3 style="margin-top: 14px">Known limitations</h3>
+          <ul>
+            <li>
+              This is a December 2021 snapshot built from imagery and EIA 861.
+              It says nothing about the grid today and does not show utility
+              records.
+            </li>
+            <li>
+              Findings describe the dataset. A missing voltage here does not
+              mean the line has none.
+            </li>
+            <li>
+              The extract is a box, so connectivity is only tested inside it.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Assumptions</h3>
+          <ol>
+            <li>-999999 means no value, not a voltage.</li>
+            <li>
+              SUB_1 and SUB_2 identify nodes by name and the substation layer's
+              NAME field is the same namespace.
+            </li>
+            <li>Line ends within 15 m are intended connections.</li>
+            <li>A TAP point is a junction with no voltage transformation.</li>
+            <li>
+              PROGRESS ENERGY CAROLINAS INC and DUKE ENERGY PROGRESS - (NC) name
+              one operator lineage.
+            </li>
+            <li>
+              INFERRED = Y marks an attribute that was not taken from a utility
+              record. HIFLD's own definition was not checked.
+            </li>
+            <li>Both layers come from one release.</li>
+          </ol>
+          <h3 style="margin-top: 14px">Not tested</h3>
+          <ul>
+            <li>
+              Phase, circuit and pressure-class attributes do not exist in this
+              layer, so no phase or class continuity checks beyond voltage class
+              were possible.
+            </li>
+            <li>
+              Line crossings, parallel circuits and corridor sharing, because of
+              the thinned geometry.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="gp-foot">
+      Confidence scale: High 85 to 95%, Moderate 60 to 85%, Low 30 to 60%,
+      Speculative under 30%. Percentages are judgement, not statistical output.
+      The GeoJSON in this page is a derived product of HIFLD data. Each line
+      keeps its HIFLD ID and OBJECTID, and each feature carries the rule codes
+      it triggered.
+    </footer>
+  </div>
+
+  <!-- ================= DATA BLOCK: lines, substation points and open ends in one FeatureCollection (swap this block to change the layers) ================= -->
+  <script type="application/json" id="qa-geojson">
+    {"type":"FeatureCollection","name":"hifld_transmission_qa_havelock_new_bern","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8498,34.7749],[-76.851,34.7748],[-76.8517,34.7746]]},"properties":{"layer":"line","hifld_id":"102665","objectid":84682,"sub_1":"UNKNOWN111616","sub_2":"TAP148404","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.18,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8041,34.7486],[-76.805,34.749],[-76.8066,34.7505],[-76.8105,34.7525],[-76.819,34.7569],[-76.8286,34.7617],[-76.8387,34.7669],[-76.8497,34.774],[-76.8498,34.7749]]},"properties":{"layer":"line","hifld_id":"103929","objectid":47056,"sub_1":"UNKNOWN111615","sub_2":"TAP148404","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":5.18,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8504,34.7806],[-76.8525,34.7901],[-76.8544,34.7961],[-76.8596,34.8043],[-76.8666,34.8153],[-76.8739,34.8272],[-76.8816,34.8395],[-76.8849,34.8449],[-76.891,34.8481],[-76.8971,34.8513],[-76.9032,34.8545],[-76.9082,34.8571],[-76.9098,34.858]]},"properties":{"layer":"line","hifld_id":"104270","objectid":47322,"sub_1":"TAP148405","sub_2":"TAP148407","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"OpenStreetMap, EIA 861","length_km":10.58,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8971,34.8796],[-76.898,34.8797],[-76.898,34.88],[-76.8977,34.88]]},"properties":{"layer":"line","hifld_id":"104387","objectid":47417,"sub_1":"UNKNOWN111434","sub_2":"TAP148408","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.15,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.145,35.1162],[-77.1482,35.1126],[-77.1522,35.108],[-77.1562,35.1034],[-77.1605,35.0985],[-77.1648,35.0937],[-77.1686,35.0893],[-77.1727,35.0847],[-77.1751,35.0818],[-77.1823,35.0782],[-77.1903,35.0741],[-77.1983,35.07],[-77.2042,35.0671],[-77.2061,35.0641],[-77.2093,35.0594],[-77.2107,35.0573]]},"properties":{"layer":"line","hifld_id":"104402","objectid":47424,"sub_1":"TAP148457","sub_2":"TAP148412","voltage_kv":230,"volt_class":"220-287","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":9.07,"qa":["R3","R7","R10"],"severity":"review","connected":false}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9442,34.9137],[-76.9448,34.9157],[-76.9533,34.9194],[-76.9631,34.9236],[-76.9731,34.9279],[-76.9832,34.9323],[-76.9933,34.9366],[-77.0033,34.9409],[-77.0132,34.9452],[-77.0232,34.9495],[-77.033,34.9537],[-77.0397,34.9496],[-77.0498,34.945],[-77.06,34.9404],[-77.0693,34.9358],[-77.0775,34.9301],[-77.0857,34.924],[-77.0947,34.9152],[-77.1028,34.9072],[-77.1123,34.9045],[-77.1211,34.9012],[-77.127,34.8982],[-77.1364,34.8976],[-77.1451,34.8957],[-77.1525,34.893],[-77.1592,34.8859],[-77.1661,34.8787],[-77.1737,34.8707],[-77.1804,34.8636],[-77.186,34.8577],[-77.1874,34.8562]]},"properties":{"layer":"line","hifld_id":"104951","objectid":79715,"sub_1":"HAVELOCK","sub_2":"TAP148411","voltage_kv":230,"volt_class":"220-287","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":27.74,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9098,34.858],[-76.9127,34.8594],[-76.9156,34.8638],[-76.9193,34.8692],[-76.9225,34.8741],[-76.9255,34.8786],[-76.931,34.8812],[-76.9372,34.8844],[-76.9399,34.8867],[-76.942,34.8916],[-76.9444,34.8973],[-76.9449,34.901],[-76.9442,34.9068],[-76.9435,34.9121],[-76.9434,34.9135],[-76.9442,34.9137]]},"properties":{"layer":"line","hifld_id":"106096","objectid":48728,"sub_1":"HAVELOCK","sub_2":"TAP148407","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":7.52,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.7506,34.7319],[-76.7507,34.7328],[-76.7699,34.7327],[-76.7793,34.7369],[-76.7865,34.7405],[-76.7968,34.7458],[-76.8021,34.7485],[-76.8028,34.7479],[-76.8033,34.7482]]},"properties":{"layer":"line","hifld_id":"108399","objectid":50731,"sub_1":"UNKNOWN111613","sub_2":"MOREHEAD WILDWOOD","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":5.45,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.0597,34.6611],[-77.0563,34.6605],[-77.0534,34.6605],[-77.0406,34.6633],[-77.0261,34.6666],[-77.0153,34.6685],[-77.0043,34.67],[-76.9898,34.6717],[-76.9687,34.6756],[-76.9569,34.6768],[-76.9419,34.6791],[-76.9288,34.6809],[-76.9151,34.6828],[-76.9052,34.6843],[-76.9006,34.6854],[-76.8928,34.6871],[-76.8865,34.6888],[-76.8765,34.689],[-76.8655,34.6903],[-76.8455,34.6924],[-76.8332,34.6937],[-76.8262,34.6943],[-76.8254,34.6944]]},"properties":{"layer":"line","hifld_id":"110460","objectid":52420,"sub_1":"TAP148397","sub_2":"TAP148398","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":21.89,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.7392,34.7047],[-76.7395,34.7046],[-76.7394,34.7045]]},"properties":{"layer":"line","hifld_id":"110986","objectid":52831,"sub_1":"UNKNOWN111635","sub_2":"TAP148399","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.04,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.1874,34.8562],[-77.1867,34.8553],[-77.1849,34.854],[-77.1831,34.8527],[-77.1815,34.8518]]},"properties":{"layer":"line","hifld_id":"112646","objectid":54157,"sub_1":"UNKNOWN111638","sub_2":"TAP148411","voltage_kv":230,"volt_class":"220-287","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"OpenStreetMap, EIA 861","length_km":0.77,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9442,34.9137],[-76.9431,34.9158],[-76.9416,34.9178],[-76.9364,34.9186],[-76.9236,34.9194],[-76.9144,34.9212],[-76.9122,34.9197],[-76.9091,34.917]]},"properties":{"layer":"line","hifld_id":"113352","objectid":84746,"sub_1":"UNKNOWN111438","sub_2":"HAVELOCK","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":3.84,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9442,34.9137],[-76.9433,34.9156],[-76.948,34.9221],[-76.9499,34.925],[-76.9535,34.9317],[-76.9558,34.936],[-76.9627,34.9487],[-76.9654,34.9512],[-76.9812,34.9602],[-76.9816,34.9604]]},"properties":{"layer":"line","hifld_id":"113393","objectid":54731,"sub_1":"HAVELOCK","sub_2":"TAP148410","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":6.55,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8971,34.8796],[-76.9003,34.8786],[-76.9027,34.8771],[-76.9059,34.8741],[-76.9089,34.8717],[-76.9145,34.8715],[-76.9209,34.8713],[-76.9243,34.8764],[-76.9271,34.8792],[-76.931,34.8811],[-76.9352,34.8832],[-76.9396,34.8855],[-76.9417,34.8904],[-76.9445,34.8972],[-76.9449,34.9029],[-76.9442,34.9082],[-76.9435,34.9135],[-76.9442,34.9137]]},"properties":{"layer":"line","hifld_id":"116848","objectid":57335,"sub_1":"HAVELOCK","sub_2":"TAP148408","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":8.54,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.0621,34.6597],[-77.0623,34.66],[-77.0618,34.66],[-77.0616,34.6595],[-77.0604,34.6597],[-77.0597,34.6611]]},"properties":{"layer":"line","hifld_id":"117786","objectid":58089,"sub_1":"UNKNOWN111636","sub_2":"TAP148397","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.44,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.7315,34.8236],[-76.7315,34.824],[-76.7321,34.8239],[-76.7319,34.823]]},"properties":{"layer":"line","hifld_id":"118047","objectid":79046,"sub_1":"UNKNOWN111640","sub_2":"TAP148400","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.19,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.751,34.7319],[-76.7509,34.7327],[-76.7689,34.7324],[-76.7754,34.7351],[-76.7842,34.7393],[-76.7923,34.7434],[-76.8021,34.7484],[-76.8028,34.7477],[-76.8034,34.748],[-76.8033,34.7482]]},"properties":{"layer":"line","hifld_id":"120853","objectid":60840,"sub_1":"MOREHEAD WILDWOOD","sub_2":"TAP148403","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":5.44,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.6547,34.7601],[-76.6554,34.76],[-76.6555,34.7605]]},"properties":{"layer":"line","hifld_id":"121218","objectid":84692,"sub_1":"UNKNOWN111641","sub_2":"TAP148401","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.11,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.751,34.7319],[-76.7506,34.7319]]},"properties":{"layer":"line","hifld_id":"121894","objectid":61736,"sub_1":"UNKNOWN111613","sub_2":"TAP148403","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.04,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8504,34.7806],[-76.851,34.7807],[-76.851,34.7812]]},"properties":{"layer":"line","hifld_id":"124402","objectid":63896,"sub_1":"UNKNOWN111617","sub_2":"TAP148405","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.12,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8498,34.7749],[-76.8504,34.7806]]},"properties":{"layer":"line","hifld_id":"125700","objectid":65036,"sub_1":"TAP148404","sub_2":"TAP148405","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.63,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9444,34.9145],[-76.9445,34.9142],[-76.9445,34.9139],[-76.9442,34.9137]]},"properties":{"layer":"line","hifld_id":"125832","objectid":65165,"sub_1":"UNKNOWN111435","sub_2":"HAVELOCK","voltage_kv":230,"volt_class":"220-287","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"OpenStreetMap, EIA 861","length_km":0.11,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8971,34.8826],[-76.8971,34.8828],[-76.8973,34.8828],[-76.8973,34.8834]]},"properties":{"layer":"line","hifld_id":"127134","objectid":79049,"sub_1":"UNKNOWN111433","sub_2":"TAP148406","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.11,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.6547,34.7601],[-76.6532,34.7569],[-76.6492,34.7487],[-76.6467,34.7439],[-76.6422,34.7415],[-76.6458,34.7361],[-76.6472,34.7344],[-76.6521,34.7366],[-76.6479,34.7266],[-76.648,34.7244],[-76.6501,34.7218],[-76.6509,34.7214],[-76.6529,34.7197],[-76.6547,34.718],[-76.6552,34.7174]]},"properties":{"layer":"line","hifld_id":"127980","objectid":84694,"sub_1":"TAP148402","sub_2":"TAP148401","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":6.73,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8254,34.6944],[-76.8251,34.6968],[-76.8243,34.6992],[-76.8239,34.6992],[-76.824,34.6987]]},"properties":{"layer":"line","hifld_id":"128060","objectid":67072,"sub_1":"UNKNOWN111639","sub_2":"TAP148398","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.63,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.909,34.8587],[-76.9097,34.8583],[-76.9098,34.858]]},"properties":{"layer":"line","hifld_id":"129097","objectid":67998,"sub_1":"UNKNOWN111436","sub_2":"TAP148407","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.12,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8107,34.7459],[-76.8088,34.7462],[-76.8063,34.7465],[-76.8056,34.7472],[-76.8041,34.7486]]},"properties":{"layer":"line","hifld_id":"130227","objectid":68997,"sub_1":"UNKNOWN111615","sub_2":"NOT AVAILABLE","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"NOT AVAILABLE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"N","source":"IMAGERY, EIA 861","length_km":0.73,"qa":["R1","R2","R6","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.6552,34.7174],[-76.6594,34.7187],[-76.665,34.7218],[-76.6685,34.7228],[-76.676,34.7225],[-76.6813,34.7217],[-76.6941,34.7206],[-76.702,34.7208],[-76.7058,34.721],[-76.7067,34.7219],[-76.708,34.7237],[-76.715,34.7242],[-76.7238,34.7249],[-76.7275,34.7242],[-76.7366,34.7251],[-76.7363,34.7288],[-76.7428,34.7291],[-76.7424,34.7325],[-76.7502,34.7329],[-76.7506,34.7319]]},"properties":{"layer":"line","hifld_id":"130773","objectid":69468,"sub_1":"UNKNOWN111613","sub_2":"TAP148402","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"Y","source":"IMAGERY","length_km":10.37,"qa":["R9","R10"],"severity":"cosmetic","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.2024,34.6658],[-77.2011,34.6678],[-77.1961,34.6724],[-77.1928,34.6755],[-77.188,34.6775],[-77.1794,34.6822],[-77.1737,34.6825],[-77.1681,34.6872],[-77.1649,34.6903],[-77.162,34.697],[-77.161,34.6982],[-77.1609,34.6986]]},"properties":{"layer":"line","hifld_id":"132164","objectid":85437,"sub_1":"UNKNOWN112214","sub_2":"UNKNOWN112215","voltage_kv":null,"volt_class":"UNDER 100","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"Y","source":"IMAGERY","length_km":5.73,"qa":["R1","R3","R7","R8","R9","R10"],"severity":"blocks","connected":false}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9411,34.9533],[-76.9434,34.9536],[-76.9538,34.9569],[-76.9714,34.9624],[-76.9761,34.9638],[-76.9816,34.9604]]},"properties":{"layer":"line","hifld_id":"138219","objectid":84745,"sub_1":"TAP148410","sub_2":"UNKNOWN169636","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"OpenStreetMap, EIA 861","length_km":4.05,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8033,34.7482],[-76.8041,34.7486]]},"properties":{"layer":"line","hifld_id":"139120","objectid":76729,"sub_1":"UNKNOWN111615","sub_2":"MOREHEAD WILDWOOD","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.09,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.751,34.7319],[-76.7516,34.7273],[-76.7436,34.7274],[-76.7395,34.7259],[-76.7354,34.724],[-76.7361,34.7203],[-76.7374,34.7109],[-76.7383,34.7041],[-76.7392,34.7047]]},"properties":{"layer":"line","hifld_id":"141932","objectid":84693,"sub_1":"TAP148399","sub_2":"TAP148403","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"NOT AVAILABLE","inferred":"Y","source":"IMAGERY","length_km":4.44,"qa":["R1","R5","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8971,34.8826],[-76.8971,34.8796]]},"properties":{"layer":"line","hifld_id":"143877","objectid":28100,"sub_1":"TAP148406","sub_2":"TAP148408","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.33,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9442,34.9137],[-76.9468,34.9169],[-76.9568,34.9212],[-76.965,34.9246],[-76.977,34.9299],[-76.9871,34.9342],[-76.9972,34.9385],[-77.0072,34.9428],[-77.0172,34.9471],[-77.0272,34.9514],[-77.0328,34.9538],[-77.0381,34.9602],[-77.045,34.9685],[-77.0518,34.9766],[-77.0564,34.9848],[-77.0598,34.9929],[-77.0612,35.001],[-77.0656,35.0049],[-77.0759,35.0102],[-77.086,35.0159],[-77.0972,35.0217],[-77.1081,35.0273],[-77.118,35.0324],[-77.1299,35.0385],[-77.1412,35.0444],[-77.1508,35.0493],[-77.158,35.0542],[-77.1643,35.0591],[-77.171,35.0644],[-77.1726,35.0724],[-77.1745,35.0818],[-77.1683,35.089],[-77.1616,35.0966],[-77.1532,35.1062],[-77.1437,35.117],[-77.1341,35.128],[-77.1243,35.1391],[-77.1234,35.1413]]},"properties":{"layer":"line","hifld_id":"145963","objectid":29748,"sub_1":"HAVELOCK","sub_2":"NEW BERN","voltage_kv":230,"volt_class":"220-287","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"OpenStreetMap, EIA 861","length_km":37.79,"qa":["R7","R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8033,34.7482],[-76.8037,34.7492],[-76.8078,34.7513],[-76.8121,34.7537],[-76.8213,34.7583],[-76.823,34.7724],[-76.824,34.7814],[-76.8278,34.7931],[-76.832,34.8059],[-76.8389,34.8137],[-76.8499,34.8213],[-76.8724,34.8368],[-76.8851,34.8448],[-76.8965,34.8508],[-76.9088,34.8572],[-76.9209,34.8632],[-76.9322,34.8688],[-76.9398,34.8725],[-76.9425,34.8766],[-76.9439,34.8822],[-76.946,34.8911],[-76.9456,34.8987],[-76.9448,34.9055],[-76.9439,34.9124],[-76.9449,34.9135],[-76.9442,34.9137]]},"properties":{"layer":"line","hifld_id":"147108","objectid":30665,"sub_1":"MOREHEAD WILDWOOD","sub_2":"HAVELOCK","voltage_kv":230,"volt_class":"220-287","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":24.8,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.6552,34.7174],[-76.6555,34.7176]]},"properties":{"layer":"line","hifld_id":"147680","objectid":31110,"sub_1":"UNKNOWN111612","sub_2":"TAP148402","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.03,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.1874,34.8562],[-77.1923,34.851],[-77.1982,34.8448],[-77.2045,34.8381],[-77.2108,34.8315],[-77.2166,34.8254],[-77.2202,34.8204],[-77.2231,34.816],[-77.226,34.8129]]},"properties":{"layer":"line","hifld_id":"150935","objectid":79710,"sub_1":"TAP148411","sub_2":"TAP148417","voltage_kv":230,"volt_class":"220-287","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":6.01,"qa":["R7","R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9816,34.9604],[-77.0045,34.9734],[-77.0255,34.9845],[-77.0371,34.9904],[-77.0542,34.9993],[-77.0653,35.005],[-77.075,35.01],[-77.0859,35.0156],[-77.0975,35.0216],[-77.1086,35.0273],[-77.1203,35.0333],[-77.1315,35.0391],[-77.1425,35.0447],[-77.1508,35.049],[-77.158,35.0538],[-77.1649,35.0593],[-77.1712,35.0643],[-77.1725,35.0706],[-77.1745,35.0805],[-77.1694,35.0881],[-77.1624,35.096],[-77.1537,35.1059],[-77.145,35.1159],[-77.1363,35.1257],[-77.1275,35.1358],[-77.1231,35.1408]]},"properties":{"layer":"line","hifld_id":"167039","objectid":80461,"sub_1":"TAP148410","sub_2":"TAP169639","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":30.89,"qa":["R7","R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.0687,34.6889],[-77.07,34.6911],[-77.0702,34.6929],[-77.0687,34.6977],[-77.0684,34.7011],[-77.0686,34.7057],[-77.068,34.7115],[-77.0676,34.7138],[-77.0685,34.716],[-77.0718,34.7212],[-77.0755,34.7261],[-77.0824,34.7354],[-77.0868,34.7414],[-77.087,34.7415]]},"properties":{"layer":"line","hifld_id":"167067","objectid":84680,"sub_1":"UNKNOWN111637","sub_2":"TAP169589","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"Y","source":"IMAGERY","length_km":6.57,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.1207,35.1345],[-77.1181,35.1266],[-77.1158,35.1198],[-77.1118,35.1153],[-77.1086,35.1116],[-77.103,35.1054],[-77.099,35.1058],[-77.091,35.1019],[-77.0855,35.0993],[-77.0834,35.0968],[-77.0832,35.0973]]},"properties":{"layer":"line","hifld_id":"167112","objectid":84744,"sub_1":"UNKNOWN111443","sub_2":"TAP169638","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":5.88,"qa":["R3","R7","R10"],"severity":"review","connected":false}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.822,34.6953],[-76.8072,34.6964],[-76.7958,34.6977],[-76.7804,34.6981],[-76.768,34.6987],[-76.7617,34.6996],[-76.752,34.701],[-76.7402,34.7013],[-76.7401,34.7034],[-76.7411,34.7049],[-76.7403,34.7061],[-76.7393,34.7048],[-76.7392,34.7047]]},"properties":{"layer":"line","hifld_id":"167420","objectid":47070,"sub_1":"TAP148399","sub_2":"TAP169593","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":8.33,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8971,34.8826],[-76.8945,34.8823],[-76.8743,34.8822],[-76.871,34.8814],[-76.8643,34.8802],[-76.8573,34.8763],[-76.8544,34.8717],[-76.8499,34.8682],[-76.8411,34.8703],[-76.836,34.8715],[-76.8278,34.8733],[-76.8145,34.8726],[-76.8055,34.8694],[-76.7978,34.8683]]},"properties":{"layer":"line","hifld_id":"167429","objectid":84734,"sub_1":"TAP148406","sub_2":"TAP169634","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":9.93,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.1257,34.7889],[-77.1302,34.7905],[-77.1317,34.7937],[-77.1321,34.8023],[-77.1344,34.8074],[-77.1363,34.8098],[-77.146,34.8175],[-77.1502,34.8231],[-77.1541,34.8249],[-77.1594,34.8298],[-77.1643,34.833],[-77.1699,34.8369],[-77.1742,34.8427],[-77.1777,34.8469],[-77.1806,34.8522],[-77.1815,34.8518]]},"properties":{"layer":"line","hifld_id":"167500","objectid":84695,"sub_1":"UNKNOWN111638","sub_2":"TAP169597","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":9.19,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.7319,34.823],[-76.7264,34.8238],[-76.7035,34.8271],[-76.6953,34.828],[-76.6888,34.8264],[-76.6847,34.8248],[-76.6825,34.8228],[-76.6783,34.8161],[-76.6742,34.814],[-76.6736,34.8118]]},"properties":{"layer":"line","hifld_id":"168008","objectid":84696,"sub_1":"TAP148400","sub_2":"TAP169595","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":6.34,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8517,34.7746],[-76.8532,34.7738],[-76.861,34.7727],[-76.8655,34.77],[-76.8744,34.7562],[-76.8864,34.7378],[-76.8916,34.7328],[-76.8979,34.7291],[-76.9028,34.7297],[-76.9113,34.7289],[-76.926,34.727],[-76.9306,34.7261],[-76.9358,34.7254]]},"properties":{"layer":"line","hifld_id":"171365","objectid":84683,"sub_1":"UNKNOWN111616","sub_2":"TAP169592","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"N","source":"IMAGERY","length_km":10.51,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.0597,34.6611],[-77.0613,34.6624],[-77.0628,34.6672],[-77.0651,34.6752],[-77.0677,34.6825],[-77.0687,34.6882],[-77.0687,34.6889]]},"properties":{"layer":"line","hifld_id":"171366","objectid":84684,"sub_1":"TAP148397","sub_2":"TAP169589","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"NOT AVAILABLE","inferred":"Y","source":"IMAGERY","length_km":3.24,"qa":["R1","R5","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.0687,34.6889],[-77.0647,34.6905],[-77.0533,34.6951],[-77.0535,34.6953]]},"properties":{"layer":"line","hifld_id":"171367","objectid":84685,"sub_1":"TAP169589","sub_2":"TAP169591","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"N","source":"IMAGERY","length_km":1.6,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.0535,34.6953],[-77.0539,34.6961],[-77.0545,34.6958],[-77.0546,34.696]]},"properties":{"layer":"line","hifld_id":"171368","objectid":84686,"sub_1":"UNKNOWN169590","sub_2":"TAP169591","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"N","source":"IMAGERY","length_km":0.18,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.0535,34.6953],[-77.0462,34.6972],[-77.0374,34.699],[-77.0304,34.7006],[-77.0252,34.7052],[-77.0171,34.708],[-77.0045,34.7081],[-76.9914,34.712],[-76.973,34.7167],[-76.9552,34.7209],[-76.9476,34.7226],[-76.9407,34.7251],[-76.9358,34.7254]]},"properties":{"layer":"line","hifld_id":"171369","objectid":84687,"sub_1":"TAP169591","sub_2":"TAP169592","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"N","source":"IMAGERY","length_km":11.49,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.9358,34.7254],[-76.9357,34.7265],[-76.9368,34.7263]]},"properties":{"layer":"line","hifld_id":"171370","objectid":84688,"sub_1":"UNKNOWN148422","sub_2":"TAP169592","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"N","source":"IMAGERY","length_km":0.23,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.8254,34.6944],[-76.822,34.6953]]},"properties":{"layer":"line","hifld_id":"171371","objectid":84689,"sub_1":"TAP148398","sub_2":"TAP169593","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":0.33,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.822,34.6953],[-76.8212,34.6976],[-76.8225,34.6977],[-76.824,34.6983],[-76.824,34.6987]]},"properties":{"layer":"line","hifld_id":"171372","objectid":84690,"sub_1":"UNKNOWN111639","sub_2":"TAP169593","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"N","source":"IMAGERY","length_km":0.59,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.6736,34.8118],[-76.6705,34.8002],[-76.6685,34.7931],[-76.6662,34.7848],[-76.6636,34.7797],[-76.6623,34.7769],[-76.6602,34.7711],[-76.6555,34.7627],[-76.6547,34.7601]]},"properties":{"layer":"line","hifld_id":"171373","objectid":84697,"sub_1":"TAP148401","sub_2":"TAP169595","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":6.09,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.6736,34.8118],[-76.6718,34.8132],[-76.672,34.8133],[-76.6718,34.8135]]},"properties":{"layer":"line","hifld_id":"171374","objectid":84698,"sub_1":"UNKNOWN169594","sub_2":"TAP169595","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"Y","source":"IMAGERY","length_km":0.28,"qa":["R9","R10"],"severity":"cosmetic","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.087,34.7415],[-77.0884,34.7436],[-77.0922,34.7489],[-77.0945,34.7578],[-77.0972,34.771],[-77.0996,34.7746],[-77.1043,34.7776],[-77.1091,34.7809],[-77.1153,34.7847],[-77.1198,34.787],[-77.1257,34.7889]]},"properties":{"layer":"line","hifld_id":"171375","objectid":84699,"sub_1":"UNKNOWN111637","sub_2":"TAP169597","voltage_kv":null,"volt_class":"100-161","proposed_kv":115,"type":"OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":6.85,"qa":["R1","R8","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.1257,34.7889],[-77.1263,34.7886],[-77.1268,34.7887]]},"properties":{"layer":"line","hifld_id":"171376","objectid":84700,"sub_1":"UNKNOWN169596","sub_2":"TAP169597","voltage_kv":null,"volt_class":"NOT AVAILABLE","proposed_kv":null,"type":"OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"N","source":"IMAGERY","length_km":0.11,"qa":["R1","R8","R9","R10"],"severity":"blocks","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.7978,34.8683],[-76.7875,34.8645],[-76.7728,34.8599],[-76.7676,34.8556],[-76.7615,34.8485],[-76.7618,34.8455],[-76.7566,34.841],[-76.7491,34.8318],[-76.7413,34.8224],[-76.7336,34.8226],[-76.7319,34.823]]},"properties":{"layer":"line","hifld_id":"171401","objectid":83943,"sub_1":"TAP148400","sub_2":"TAP169634","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"PROGRESS ENERGY CAROLINAS INC","inferred":"Y","source":"IMAGERY, EIA 861","length_km":8.75,"qa":["R10"],"severity":"pass","connected":true}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-76.7978,34.8683],[-76.7977,34.8686],[-76.7976,34.8692],[-76.7978,34.8693],[-76.7979,34.8689]]},"properties":{"layer":"line","hifld_id":"171402","objectid":79051,"sub_1":"TAP169634","sub_2":"UNKNOWN169635","voltage_kv":115,"volt_class":"100-161","proposed_kv":null,"type":"AC; OVERHEAD","status":"IN SERVICE","owner":"DUKE ENERGY PROGRESS - (NC)","inferred":"Y","source":"IMAGERY","length_km":0.17,"qa":["R9","R10"],"severity":"cosmetic","connected":true}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.75059,34.73192]},"properties":{"layer":"substation","name":"UNKNOWN111613","kind":"unknown","max_kv":115,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.98164,34.96041]},"properties":{"layer":"substation","name":"TAP148410","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.94442,34.9145]},"properties":{"layer":"substation","name":"UNKNOWN111435","kind":"unknown","max_kv":230,"min_kv":230,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.08703,34.74146]},"properties":{"layer":"substation","name":"UNKNOWN111637","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":2,"lines_found":2,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.0832,35.09733]},"properties":{"layer":"substation","name":"UNKNOWN111443","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.82541,34.69443]},"properties":{"layer":"substation","name":"TAP148398","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.12677,34.78868]},"properties":{"layer":"substation","name":"UNKNOWN169596","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.93676,34.72635]},"properties":{"layer":"substation","name":"UNKNOWN148422","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.90981,34.85795]},"properties":{"layer":"substation","name":"TAP148407","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.65474,34.76011]},"properties":{"layer":"substation","name":"TAP148401","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.89733,34.88341]},"properties":{"layer":"substation","name":"UNKNOWN111433","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.12575,34.78892]},"properties":{"layer":"substation","name":"TAP169597","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.7408,34.82007]},"properties":{"layer":"substation","name":"HARLOWE","kind":"named","max_kv":null,"min_kv":null,"lines_attr":0,"lines_found":0,"qa":["R4"],"severity":"review"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.05346,34.69534]},"properties":{"layer":"substation","name":"TAP169591","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.9442,34.91365]},"properties":{"layer":"substation","name":"HAVELOCK","kind":"named","max_kv":230,"min_kv":null,"lines_attr":8,"lines_found":8,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.79779,34.86827]},"properties":{"layer":"substation","name":"TAP169634","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.85097,34.78118]},"properties":{"layer":"substation","name":"UNKNOWN111617","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.18735,34.85623]},"properties":{"layer":"substation","name":"TAP148411","kind":"tap","max_kv":230,"min_kv":230,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.84979,34.77492]},"properties":{"layer":"substation","name":"TAP148404","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.67176,34.8135]},"properties":{"layer":"substation","name":"UNKNOWN169594","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.73148,34.82363]},"properties":{"layer":"substation","name":"UNKNOWN111640","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.90903,34.85873]},"properties":{"layer":"substation","name":"UNKNOWN111436","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.73923,34.70469]},"properties":{"layer":"substation","name":"TAP148399","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.85038,34.78059]},"properties":{"layer":"substation","name":"TAP148405","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.67364,34.81177]},"properties":{"layer":"substation","name":"TAP169595","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.73937,34.70449]},"properties":{"layer":"substation","name":"UNKNOWN111635","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.06868,34.68888]},"properties":{"layer":"substation","name":"TAP169589","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.65547,34.76047]},"properties":{"layer":"substation","name":"UNKNOWN111641","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.89714,34.87964]},"properties":{"layer":"substation","name":"TAP148408","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.80414,34.74856]},"properties":{"layer":"substation","name":"UNKNOWN111615","kind":"unknown","max_kv":115,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.6552,34.71745]},"properties":{"layer":"substation","name":"TAP148402","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.93577,34.72538]},"properties":{"layer":"substation","name":"TAP169592","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.85378,34.82458]},"properties":{"layer":"substation","name":"UNKNOWN160793","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":0,"lines_found":0,"qa":["R4"],"severity":"review"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.18147,34.8518]},"properties":{"layer":"substation","name":"UNKNOWN111638","kind":"unknown","max_kv":230,"min_kv":null,"lines_attr":2,"lines_found":2,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.80329,34.74819]},"properties":{"layer":"substation","name":"MOREHEAD WILDWOOD","kind":"named","max_kv":230,"min_kv":null,"lines_attr":4,"lines_found":4,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.79792,34.86893]},"properties":{"layer":"substation","name":"UNKNOWN169635","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.75105,34.73191]},"properties":{"layer":"substation","name":"TAP148403","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.05969,34.66113]},"properties":{"layer":"substation","name":"TAP148397","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.85166,34.77456]},"properties":{"layer":"substation","name":"UNKNOWN111616","kind":"unknown","max_kv":115,"min_kv":null,"lines_attr":2,"lines_found":2,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.82201,34.69531]},"properties":{"layer":"substation","name":"TAP169593","kind":"tap","max_kv":null,"min_kv":null,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.16087,34.69857]},"properties":{"layer":"substation","name":"UNKNOWN112215","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.82405,34.69874]},"properties":{"layer":"substation","name":"UNKNOWN111639","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":2,"lines_found":2,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.94115,34.95326]},"properties":{"layer":"substation","name":"UNKNOWN169636","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.90906,34.91695]},"properties":{"layer":"substation","name":"UNKNOWN111438","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.65547,34.71759]},"properties":{"layer":"substation","name":"UNKNOWN111612","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.73188,34.82299]},"properties":{"layer":"substation","name":"TAP148400","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.89708,34.88259]},"properties":{"layer":"substation","name":"TAP148406","kind":"tap","max_kv":115,"min_kv":115,"lines_attr":3,"lines_found":3,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.89766,34.88004]},"properties":{"layer":"substation","name":"UNKNOWN111434","kind":"unknown","max_kv":115,"min_kv":115,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.06213,34.65967]},"properties":{"layer":"substation","name":"UNKNOWN111636","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.05462,34.69604]},"properties":{"layer":"substation","name":"UNKNOWN169590","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":1,"lines_found":1,"qa":[],"severity":"pass"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.95898,34.67782]},"properties":{"layer":"substation","name":"UNKNOWN148424","kind":"unknown","max_kv":null,"min_kv":null,"lines_attr":0,"lines_found":0,"qa":["R4"],"severity":"review"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.8107,34.7459]},"properties":{"layer":"open_end","name":"Line end with no substation point","lines":["130227"],"qa":["R2"],"severity":"blocks"}}]}
+  </script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+  /* Transmission QA page script. Reads the GeoJSON block above, draws the map, builds the rule table, the register and the chart. */
+  (function () {
+    var root = document.getElementById("geo-transmission-qa");
+    var DATA;
+    try {
+      DATA = JSON.parse(document.getElementById("qa-geojson").textContent);
+    } catch (e) {
+      document.getElementById("gp-map").textContent =
+        "The data block could not be read.";
+      return;
+    }
+    if (typeof L === "undefined") {
+      document.getElementById("gp-map").textContent =
+        "The map library did not load.";
+      return;
+    }
+
+    /* colours come from the CSS custom properties so the palette lives in one place */
+    var cs = getComputedStyle(root);
+    function css(n) {
+      return cs.getPropertyValue(n).trim();
+    }
+    var C = {
+      v230: css("--v230"),
+      v115: css("--v115"),
+      miss: css("--miss"),
+      hl: css("--hl"),
+      ink: css("--ink"),
+      panel: css("--panel"),
+    };
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+    var feats = DATA.features;
+    var lines = feats.filter(function (f) {
+      return f.properties.layer === "line";
+    });
+    var subs = feats.filter(function (f) {
+      return f.properties.layer === "substation";
+    });
+    var opens = feats.filter(function (f) {
+      return f.properties.layer === "open_end";
+    });
+    function ll(c) {
+      return [c[1], c[0]];
+    }
+    function sum(a, fn) {
+      return a.reduce(function (s, x) {
+        return s + fn(x);
+      }, 0);
+    }
+
+    function ownerName(o) {
+      if (o === "PROGRESS ENERGY CAROLINAS INC")
+        return "Progress Energy Carolinas";
+      if (o === "DUKE ENERGY PROGRESS - (NC)")
+        return "Duke Energy Progress (NC)";
+      return "not available";
+    }
+
+    /* ---------- headline numbers ---------- */
+    var totalKm = sum(lines, function (f) {
+      return f.properties.length_km;
+    });
+    var missing = lines.filter(function (f) {
+      return f.properties.voltage_kv == null;
+    });
+    var matchedSubs = subs.filter(function (f) {
+      return f.properties.lines_attr > 0;
+    }).length;
+    document.getElementById("st-seg").textContent = lines.length;
+    document.getElementById("st-km").textContent = Math.round(totalKm);
+    document.getElementById("st-miss").textContent = missing.length;
+    document.getElementById("st-misskm").textContent = Math.round(
+      sum(missing, function (f) {
+        return f.properties.length_km;
+      }),
+    );
+    document.getElementById("st-sub").textContent =
+      matchedSubs + " / " + subs.length;
+
+    /* ---------- map ---------- */
+    var map = L.map("gp-map", {
+      zoomSnap: 0.25,
+      zoomControl: true,
+      attributionControl: true,
+    });
+    var mapEl = document.getElementById("gp-map");
+    map.createPane("hl");
+    map.getPane("hl").style.zIndex = 399;
+    map.createPane("casing");
+    map.getPane("casing").style.zIndex = 401;
+    map.createPane("lines");
+    map.getPane("lines").style.zIndex = 402;
+    map.createPane("subs");
+    map.getPane("subs").style.zIndex = 450;
+    map.createPane("flags");
+    map.getPane("flags").style.zIndex = 460;
+
+    var bases = {
+      positron: L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+        {
+          subdomains: "abcd",
+          maxZoom: 18,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        },
+      ),
+      topo: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 17,
+          attribution: "Tiles &copy; Esri, USGS, NOAA and data providers",
+        },
+      ),
+      imagery: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 17,
+          attribution:
+            "Tiles &copy; Esri, Maxar, Earthstar Geographics and the GIS User Community",
+        },
+      ),
+    };
+    var activeBase = null,
+      tileOk = 0,
+      tileBad = 0;
+    var noteEl = document.getElementById("gp-notile");
+    function watch(layer) {
+      layer.on("tileload", function () {
+        tileOk++;
+        noteEl.hidden = true;
+      });
+      layer.on("tileerror", function () {
+        tileBad++;
+        if (tileOk === 0 && tileBad > 3) noteEl.hidden = false;
+      });
+    }
+    Object.keys(bases).forEach(function (k) {
+      watch(bases[k]);
+    });
+    function setBase(k) {
+      if (activeBase) map.removeLayer(activeBase);
+      activeBase = bases[k] || null;
+      tileOk = 0;
+      tileBad = 0;
+      noteEl.hidden = true;
+      if (activeBase) activeBase.addTo(map);
+      mapEl.setAttribute("data-base", k);
+    }
+    setBase("positron");
+    Array.prototype.forEach.call(
+      document.querySelectorAll("input[name=gp-base]"),
+      function (r) {
+        r.addEventListener("change", function () {
+          if (r.checked) setBase(r.value);
+        });
+      },
+    );
+
+    L.control
+      .scale({
+        metric: true,
+        imperial: true,
+        position: "bottomleft",
+        maxWidth: 140,
+      })
+      .addTo(map);
+
+    /* line styling: one rule, three classes */
+    function lineStyle(p) {
+      if (p.voltage_kv === 230)
+        return { color: C.v230, weight: 3.6, opacity: 1, pane: "lines" };
+      if (p.voltage_kv === 115)
+        return { color: C.v115, weight: 2.6, opacity: 1, pane: "lines" };
+      return {
+        color: C.miss,
+        weight: 2.8,
+        opacity: 1,
+        dashArray: "7 5",
+        pane: "lines",
+      };
+    }
+    function qaText(p) {
+      if (!p.qa || !p.qa.length) return "";
+      return (
+        '<div class="qa">Rules: ' +
+        p.qa
+          .map(function (c) {
+            return "<b>" + c + "</b>";
+          })
+          .join(", ") +
+        "</div>"
+      );
+    }
+    function linePopup(p) {
+      var kv =
+        p.voltage_kv != null
+          ? '<span class="big">' + p.voltage_kv + " kV</span>"
+          : '<span class="big" style="color:' +
+            C.miss +
+            '">voltage not recorded</span>';
+      var fix = p.proposed_kv
+        ? '<div class="nt">Proposed fill: ' +
+          p.proposed_kv +
+          " kV, pending owner confirmation.</div>"
+        : "";
+      return (
+        '<div class="gp-pop"><h5>' +
+        esc(p.sub_1) +
+        " to " +
+        esc(p.sub_2) +
+        "</h5>" +
+        kv +
+        "<dl><dt>Class</dt><dd>" +
+        esc(p.volt_class) +
+        "</dd><dt>Type</dt><dd>" +
+        esc(p.type) +
+        "</dd><dt>Owner string</dt><dd>" +
+        esc(ownerName(p.owner)) +
+        "</dd><dt>Length</dt><dd>" +
+        p.length_km.toFixed(2) +
+        " km</dd><dt>Source</dt><dd>" +
+        esc(p.source) +
+        "</dd><dt>HIFLD ID</dt><dd>" +
+        esc(p.hifld_id) +
+        "</dd></dl>" +
+        fix +
+        qaText(p) +
+        "</div>"
+      );
+    }
+    var lineLayers = {};
+    var casingGroup = L.layerGroup(),
+      lineGroup = L.layerGroup();
+    lines.forEach(function (f) {
+      var p = f.properties,
+        pts = f.geometry.coordinates.map(ll);
+      L.polyline(pts, {
+        color: "#ffffff",
+        weight: lineStyle(p).weight + 3,
+        opacity: 0.75,
+        pane: "casing",
+        interactive: false,
+      }).addTo(casingGroup);
+      var pl = L.polyline(pts, lineStyle(p))
+        .bindPopup(linePopup(p), { maxWidth: 280 })
+        .addTo(lineGroup);
+      lineLayers[p.hifld_id] = pl;
+    });
+    casingGroup.addTo(map);
+    lineGroup.addTo(map);
+
+    /* substation points */
+    var subGroup = L.layerGroup(),
+      flagGroup = L.layerGroup();
+    subs.forEach(function (f) {
+      var p = f.properties,
+        pt = ll(f.geometry.coordinates),
+        m;
+      var orphan = p.qa && p.qa.indexOf("R4") >= 0;
+      var tail =
+        "<dl><dt>Lines (attribute)</dt><dd>" +
+        p.lines_attr +
+        "</dd><dt>Line ends found</dt><dd>" +
+        p.lines_found +
+        "</dd><dt>Max kV</dt><dd>" +
+        (p.max_kv == null ? "not recorded" : p.max_kv) +
+        "</dd><dt>Min kV</dt><dd>" +
+        (p.min_kv == null ? "not recorded" : p.min_kv) +
+        "</dd></dl>" +
+        qaText(p);
+      var pop =
+        '<div class="gp-pop"><h5>' +
+        esc(p.name) +
+        "</h5>" +
+        (p.kind === "tap"
+          ? '<div class="nt">Tap point</div>'
+          : p.kind === "unknown"
+            ? '<div class="nt">Unnamed substation in source</div>'
+            : '<div class="nt">Named substation</div>') +
+        tail +
+        "</div>";
+      if (orphan)
+        m = L.circleMarker(pt, {
+          radius: 7,
+          color: C.miss,
+          weight: 2,
+          dashArray: "3 3",
+          fillColor: C.panel,
+          fillOpacity: 0.6,
+          pane: "flags",
+        }).addTo(flagGroup);
+      else if (p.kind === "named")
+        m = L.circleMarker(pt, {
+          radius: 7,
+          color: "#fff",
+          weight: 2,
+          fillColor: C.ink,
+          fillOpacity: 1,
+          pane: "subs",
+        }).addTo(subGroup);
+      else if (p.kind === "tap")
+        m = L.circleMarker(pt, {
+          radius: 3.8,
+          color: C.ink,
+          weight: 1.4,
+          fillColor: "#fff",
+          fillOpacity: 1,
+          pane: "subs",
+        }).addTo(subGroup);
+      else
+        m = L.circleMarker(pt, {
+          radius: 3.2,
+          color: "#fff",
+          weight: 0.8,
+          fillColor: C.ink,
+          fillOpacity: 1,
+          pane: "subs",
+        }).addTo(subGroup);
+      m.bindPopup(pop, { maxWidth: 260 });
+      if (p.kind === "named" || (orphan && p.name === "HARLOWE"))
+        m.bindTooltip(p.name, {
+          permanent: true,
+          direction: "right",
+          offset: [8, 0],
+          className: "gp-tip",
+        });
+    });
+    opens.forEach(function (f) {
+      var p = f.properties,
+        pt = ll(f.geometry.coordinates);
+      var m = L.marker(pt, {
+        icon: L.divIcon({
+          className: "",
+          html: '<div class="gp-open-ico"></div>',
+          iconSize: [12, 12],
+          iconAnchor: [6, 6],
+        }),
+        pane: "flags",
+        keyboard: false,
+      }).addTo(flagGroup);
+      m.bindPopup(
+        '<div class="gp-pop"><h5>Line end with no substation point</h5><div class="nt">Segment ' +
+          esc(p.lines.join(", ")) +
+          " stops here. No substation or tap point lies within 25 m, and the far-end label reads NOT AVAILABLE.</div>" +
+          qaText(p) +
+          "</div>",
+        { maxWidth: 260 },
+      );
+    });
+    subGroup.addTo(map);
+    flagGroup.addTo(map);
+
+    /* graticule every 0.1 degree and the query envelope */
+    var gratGroup = L.layerGroup();
+    var W = -77.2,
+      S = 34.5,
+      E = -76.4,
+      N = 35.1,
+      i,
+      v;
+    for (i = 0; i <= 8; i++) {
+      v = Math.round((W + i * 0.1) * 10) / 10;
+      L.polyline(
+        [
+          [S - 0.1, v],
+          [N + 0.1, v],
+        ],
+        {
+          color: "#7f8f93",
+          weight: 0.6,
+          opacity: 0.55,
+          interactive: false,
+          pane: "hl",
+        },
+      ).addTo(gratGroup);
+      if (i % 2 === 0)
+        L.marker([S + 0.015, v], {
+          icon: L.divIcon({ className: "", html: "", iconSize: [0, 0] }),
+          interactive: false,
+          keyboard: false,
+        })
+          .bindTooltip(Math.abs(v).toFixed(1) + " W", {
+            permanent: true,
+            direction: "top",
+            className: "gp-grat",
+            offset: [0, 0],
+          })
+          .addTo(gratGroup);
+    }
+    for (i = 0; i <= 6; i++) {
+      v = Math.round((S + i * 0.1) * 10) / 10;
+      L.polyline(
+        [
+          [v, W - 0.1],
+          [v, E + 0.1],
+        ],
+        {
+          color: "#7f8f93",
+          weight: 0.6,
+          opacity: 0.55,
+          interactive: false,
+          pane: "hl",
+        },
+      ).addTo(gratGroup);
+      if (i % 2 === 0)
+        L.marker([v, W + 0.01], {
+          icon: L.divIcon({ className: "", html: "", iconSize: [0, 0] }),
+          interactive: false,
+          keyboard: false,
+        })
+          .bindTooltip(v.toFixed(1) + " N", {
+            permanent: true,
+            direction: "right",
+            className: "gp-grat",
+            offset: [0, -7],
+          })
+          .addTo(gratGroup);
+    }
+    L.rectangle(
+      [
+        [S, W],
+        [N, E],
+      ],
+      {
+        color: C.ink,
+        weight: 1.2,
+        dashArray: "2 5",
+        fill: false,
+        interactive: false,
+        pane: "hl",
+      },
+    ).addTo(gratGroup);
+    gratGroup.addTo(map);
+
+    /* initial view: the envelope */
+    map.fitBounds([
+      [S - 0.02, W - 0.03],
+      [N + 0.06, E + 0.02],
+    ]);
+
+    /* layer toggles */
+    function bindToggle(id, groups) {
+      var el = document.getElementById(id);
+      el.addEventListener("change", function () {
+        groups.forEach(function (g) {
+          if (el.checked) g.addTo(map);
+          else map.removeLayer(g);
+        });
+      });
+    }
+    bindToggle("gp-t-lines", [casingGroup, lineGroup]);
+    bindToggle("gp-t-subs", [subGroup]);
+    bindToggle("gp-t-flags", [flagGroup]);
+    bindToggle("gp-t-grat", [gratGroup]);
+
+    /* ---------- rule highlight ---------- */
+    var hlGroup = L.layerGroup().addTo(map);
+    var tag = document.getElementById("gp-maptag");
+    var activeRule = null;
+    function highlight(code, label) {
+      hlGroup.clearLayers();
+      document.querySelectorAll("#gp-rules button").forEach(function (b) {
+        b.setAttribute("aria-pressed", "false");
+      });
+      if (!code || code === activeRule) {
+        activeRule = null;
+        tag.textContent = "All segments";
+        return;
+      }
+      activeRule = code;
+      var b = [];
+      feats.forEach(function (f) {
+        var q = f.properties.qa;
+        if (!q || q.indexOf(code) < 0) return;
+        if (f.geometry.type === "LineString") {
+          var pts = f.geometry.coordinates.map(ll);
+          L.polyline(pts, {
+            color: C.hl,
+            weight: 12,
+            opacity: 0.6,
+            lineCap: "round",
+            lineJoin: "round",
+            interactive: false,
+            pane: "hl",
+          }).addTo(hlGroup);
+          pts.forEach(function (p) {
+            b.push(p);
+          });
+        } else {
+          var p = ll(f.geometry.coordinates);
+          L.circleMarker(p, {
+            radius: 15,
+            color: C.hl,
+            weight: 0,
+            fillColor: C.hl,
+            fillOpacity: 0.55,
+            interactive: false,
+            pane: "hl",
+          }).addTo(hlGroup);
+          b.push(p);
+        }
+      });
+      var btn = document.querySelector(
+        "#gp-rules button[data-rule=" + code + "]",
+      );
+      if (btn) btn.setAttribute("aria-pressed", "true");
+      tag.textContent = code + ": " + label;
+      if (b.length) map.fitBounds(b, { padding: [50, 50], maxZoom: 13 });
+    }
+
+    /* ---------- rule table ---------- */
+    var RULES = [
+      {
+        code: "R1",
+        sev: "blocks",
+        check: "VOLTAGE holds the -999999 placeholder in a required field",
+        fix: "14 segments with class 100-161: set 115 kV once the owner confirms. 9 others (8 class NOT AVAILABLE, 1 UNDER 100): obtain from the owner. Do not infer.",
+      },
+      {
+        code: "R2",
+        sev: "blocks",
+        check:
+          "Line end inside the envelope with no substation or tap point, and far-end label NOT AVAILABLE",
+        fix: "Find the missing end. Snap to the nearest substation point or remove the stub.",
+      },
+      {
+        code: "R3",
+        sev: "review",
+        check: "Segment not connected to the main network inside the envelope",
+        fix: "Re-run with a wider envelope. Each has at least one end beyond the box.",
+      },
+      {
+        code: "R4",
+        sev: "review",
+        check: "Substation point with LINES = 0 and no line end within 25 m",
+        fix: "Confirm whether the site is distribution-level. If transmission-connected, add the stub segment.",
+      },
+      {
+        code: "R5",
+        sev: "review",
+        check: "OWNER reads NOT AVAILABLE",
+        fix: "Neighbouring segments carry both owner strings, so none can be copied. Confirm with the owner.",
+      },
+      {
+        code: "R6",
+        sev: "review",
+        check: "STATUS reads NOT AVAILABLE",
+        fix: "Confirm status with the owner. Same segment as R2.",
+      },
+      {
+        code: "R7",
+        sev: "info",
+        check:
+          "Line end beyond the envelope, so its substation point was not requested",
+        fix: "Re-pull with the envelope buffered by 0.1 degree.",
+      },
+      {
+        code: "R8",
+        sev: "cosmetic",
+        check: "TYPE uses two strings for overhead AC (OVERHEAD, AC; OVERHEAD)",
+        fix: "Collapse to one domain value after voltage is filled. The AC; prefix tracks recorded voltage on all 58.",
+      },
+      {
+        code: "R9",
+        sev: "cosmetic",
+        check:
+          "OWNER uses the Duke Energy Progress string for part of a circuit that elsewhere uses Progress Energy Carolinas",
+        fix: "Normalise to one operator name. The string changes at 13 nodes.",
+      },
+      {
+        code: "R10",
+        sev: "cosmetic",
+        check:
+          "Shape__Length stored as Web Mercator metres, about 22% long at 34.8 N",
+        fix: "Recompute geodesic length. The km in this page are already corrected.",
+      },
+    ];
+    var tbody = document.querySelector("#gp-rules tbody");
+    RULES.forEach(function (r) {
+      var hit = feats.filter(function (f) {
+        return f.properties.qa && f.properties.qa.indexOf(r.code) >= 0;
+      });
+      var hl = hit.filter(function (f) {
+        return f.properties.layer === "line";
+      });
+      var cnt, unit;
+      if (r.code === "R4") {
+        cnt = hit.filter(function (f) {
+          return f.properties.layer === "substation";
+        }).length;
+        unit = " points";
+      } else {
+        cnt = hl.length;
+        unit = " segments";
+      }
+      var km = hl.length
+        ? sum(hl, function (f) {
+            return f.properties.length_km;
+          }).toFixed(1)
+        : "";
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td class="code">' +
+        r.code +
+        "</td><td>" +
+        esc(r.check) +
+        '</td><td><span class="sev ' +
+        r.sev +
+        '">' +
+        (r.sev === "blocks"
+          ? "Blocks delivery"
+          : r.sev === "info"
+            ? "Information"
+            : r.sev === "review"
+              ? "Needs review"
+              : "Cosmetic") +
+        '</span></td><td class="n">' + cnt + (cnt === 1 ? unit.replace(/s$/, "") : unit) +
+        '</td><td class="n">' +
+        km +
+        '</td><td class="fix">' +
+        esc(r.fix) +
+        '</td><td><button type="button" class="gp-btn alt sm" data-rule="' +
+        r.code +
+        '" aria-pressed="false">Show</button></td>';
+      tbody.appendChild(tr);
+    });
+    tbody.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-rule]");
+      if (!b) return;
+      var r = RULES.filter(function (x) {
+        return x.code === b.getAttribute("data-rule");
+      })[0];
+      highlight(
+        r.code,
+        r.check.length > 54 ? r.check.slice(0, 52) + "..." : r.check,
+      );
+      if (activeRule)
+        document
+          .getElementById("gp-map")
+          .scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    /* ---------- segment register ---------- */
+    var order = { blocks: 0, review: 1, cosmetic: 2, pass: 3 };
+    var sorted = lines.slice().sort(function (a, b) {
+      return (
+        order[a.properties.severity] - order[b.properties.severity] ||
+        (a.properties.hifld_id < b.properties.hifld_id ? -1 : 1)
+      );
+    });
+    var rb = document.querySelector("#gp-reg tbody");
+    sorted.forEach(function (f) {
+      var p = f.properties,
+        tr = document.createElement("tr");
+      tr.className = "row-click";
+      tr.tabIndex = 0;
+      tr.innerHTML =
+        '<td class="mono">' +
+        esc(p.hifld_id) +
+        '</td><td class="mono">' +
+        esc(p.sub_1) +
+        " / " +
+        esc(p.sub_2) +
+        '</td><td class="n">' +
+        (p.voltage_kv == null ? "none" : p.voltage_kv) +
+        "</td><td>" +
+        esc(p.volt_class) +
+        "</td><td>" +
+        esc(ownerName(p.owner)) +
+        '</td><td class="n">' +
+        p.length_km.toFixed(2) +
+        '</td><td class="mono">' +
+        esc(
+          p.qa
+            .filter(function (c) {
+              return c !== "R10";
+            })
+            .join(" ") || "-",
+        ) +
+        "</td>";
+      function go() {
+        var layer = lineLayers[p.hifld_id];
+        map.fitBounds(layer.getBounds(), { padding: [60, 60], maxZoom: 14 });
+        layer.openPopup();
+        document
+          .getElementById("gp-map")
+          .scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      tr.addEventListener("click", go);
+      tr.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") go();
+      });
+      rb.appendChild(tr);
+    });
+
+    /* ---------- chart: recorded voltage by source ---------- */
+    function counts(sel) {
+      var a = lines.filter(sel);
+      return {
+        n: a.length,
+        v230: a.filter(function (f) {
+          return f.properties.voltage_kv === 230;
+        }).length,
+        v115: a.filter(function (f) {
+          return f.properties.voltage_kv === 115;
+        }).length,
+        miss: a.filter(function (f) {
+          return f.properties.voltage_kv == null;
+        }).length,
+      };
+    }
+    var rows = [
+      {
+        label: "Imagery only",
+        c: counts(function (f) {
+          return f.properties.source === "IMAGERY";
+        }),
+      },
+      {
+        label: "EIA 861 / OSM",
+        c: counts(function (f) {
+          return f.properties.source !== "IMAGERY";
+        }),
+      },
+      {
+        label: "All segments",
+        c: counts(function () {
+          return true;
+        }),
+      },
+    ];
+    var X0 = 136, BW = 270,
+      RH = 30,
+      TOP = 8,
+      maxN = lines.length;
+    var svg =
+      '<svg viewBox="0 0 440 ' +
+      (TOP + rows.length * RH + 26) +
+      '" role="img" aria-label="Segments by recorded voltage and source">';
+    [0, 20, 40, 58].forEach(function (t) {
+      var x = X0 + (BW * t) / maxN;
+      svg +=
+        '<line class="grid" x1="' +
+        x +
+        '" x2="' +
+        x +
+        '" y1="' +
+        TOP +
+        '" y2="' +
+        (TOP + rows.length * RH) +
+        '"/><text class="ax" x="' +
+        x +
+        '" y="' +
+        (TOP + rows.length * RH + 14) +
+        '" text-anchor="middle">' +
+        t +
+        "</text>";
+    });
+    rows.forEach(function (r, k) {
+      var y = TOP + k * RH + 4,
+        h = 20,
+        x = X0;
+      svg +=
+        '<text x="' +
+        (X0 - 8) +
+        '" y="' +
+        (y + 14) +
+        '" text-anchor="end">' +
+        r.label +
+        " (" +
+        r.c.n +
+        ")</text>";
+      [
+        ["v230", C.v230],
+        ["v115", C.v115],
+        ["miss", C.miss],
+      ].forEach(function (s) {
+        var n = r.c[s[0]],
+          w = (BW * n) / maxN;
+        if (!n) return;
+        svg +=
+          '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="' +
+          h +
+          '" fill="' +
+          s[1] +
+          '"' +
+          (s[0] === "miss" ? ' opacity="0.92"' : "") +
+          "/>";
+        if (w >= 20)
+          svg +=
+            '<text class="in" x="' +
+            (x + w / 2) +
+            '" y="' +
+            (y + 14) +
+            '" text-anchor="middle">' +
+            n +
+            "</text>";
+        x += w;
+      });
+    });
+    svg +=
+      '</svg><div class="lg"><span class="gp-sw"><i class="bar" style="background:' +
+      C.v230 +
+      '"></i>230 kV</span><span class="gp-sw"><i class="bar" style="background:' +
+      C.v115 +
+      '"></i>115 kV</span><span class="gp-sw"><i class="bar" style="background:' +
+      C.miss +
+      '"></i>No voltage</span></div>';
+    document.getElementById("gp-chart").innerHTML = svg;
+
+    /* ---------- data product ---------- */
+    var json = JSON.stringify(DATA);
+    var status = document.getElementById("gp-status");
+    document.getElementById("gp-dl").addEventListener("click", function () {
+      try {
+        var blob = new Blob([json], { type: "application/geo+json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "hifld-transmission-qa-havelock-new-bern.geojson";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        status.textContent =
+          "Download started: " +
+          feats.length +
+          " features, " +
+          Math.round(json.length / 1024) +
+          " KB.";
+      } catch (e) {
+        status.textContent =
+          "Download is blocked in this view. Use Copy GeoJSON instead.";
+      }
+    });
+    document.getElementById("gp-copy").addEventListener("click", function () {
+      var done = function () {
+        status.textContent =
+          "Copied " + Math.round(json.length / 1024) + " KB of GeoJSON.";
+      };
+      var fail = function () {
+        var d = document.querySelector("#geo-transmission-qa details");
+        d.open = true;
+        status.textContent =
+          "Copy was refused. The GeoJSON is open below; select it and copy.";
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(json).then(done, fail);
+      else fail();
+    });
+    var pre = document.getElementById("gp-pre");
+    document
+      .querySelector("#geo-transmission-qa details")
+      .addEventListener("toggle", function (e) {
+        if (e.target.open && !pre.textContent)
+          pre.textContent = JSON.stringify(DATA, null, 1);
+      });
+
+    /* make sure Leaflet sizes itself after fonts and layout settle */
+    setTimeout(function () {
+      map.invalidateSize();
+    }, 300);
+  })();
+</script>
+
+</body></html>

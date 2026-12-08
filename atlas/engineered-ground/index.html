@@ -1,0 +1,2405 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Engineered Ground Habitat Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+/>
+<style>
+  /* Layout: a journal supplement. Controls bar, then numbered figure plates with captions,
+   a claims-to-evidence table, and methods notes. Quiet chrome; color is reserved for data. */
+  :root {
+    --bg: #f5f7f9;
+    --surface: #ffffff;
+    --ink: #17202b;
+    --muted: #566271;
+    --rule: #d6dce3;
+    --accent: #1f5ea8;
+    --accent-2: #c0532a;
+    --accent-soft: #e3ecf7;
+    --z-res: #d9a273;
+    --z-ag: #8db17a;
+    --z-park: #c3d8ae;
+    --z-ind: #9ea3b6;
+    --z-transit: #3c4a5f;
+    --z-lowg: #a9c3e3;
+    --shell: #c7cdd5;
+    --g0: #eef3f9;
+    --g1: #7ea6d6;
+    --g2: #163868;
+    --band: #2f7d4f;
+    --c-high: #1f6b45;
+    --c-mod: #8a5a12;
+    --c-low: #9b3b2a;
+    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-ui:
+      "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono:
+      "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --step--1: 0.8125rem;
+    --step-0: 0.9375rem;
+    --step-1: 1.0625rem;
+    --step-2: 1.375rem;
+    --step-3: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10141a;
+      --surface: #171d25;
+      --ink: #e3e8ee;
+      --muted: #96a2b1;
+      --rule: #2a323d;
+      --accent: #79adec;
+      --accent-2: #ee8a63;
+      --accent-soft: #1d2a3b;
+      --z-res: #b5845a;
+      --z-ag: #6c925e;
+      --z-park: #53704a;
+      --z-ind: #6d7387;
+      --z-transit: #c4cedb;
+      --z-lowg: #5b7ea8;
+      --shell: #3a434e;
+      --g0: #1c2735;
+      --g1: #3e78b8;
+      --g2: #d2e5fb;
+      --band: #62c18c;
+      --c-high: #6fd3a0;
+      --c-mod: #e3b25c;
+      --c-low: #f08c75;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10141a;
+    --surface: #171d25;
+    --ink: #e3e8ee;
+    --muted: #96a2b1;
+    --rule: #2a323d;
+    --accent: #79adec;
+    --accent-2: #ee8a63;
+    --accent-soft: #1d2a3b;
+    --z-res: #b5845a;
+    --z-ag: #6c925e;
+    --z-park: #53704a;
+    --z-ind: #6d7387;
+    --z-transit: #c4cedb;
+    --z-lowg: #5b7ea8;
+    --shell: #3a434e;
+    --g0: #1c2735;
+    --g1: #3e78b8;
+    --g2: #d2e5fb;
+    --band: #62c18c;
+    --c-high: #6fd3a0;
+    --c-mod: #e3b25c;
+    --c-low: #f08c75;
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: var(--step-0);
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 48px;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-3);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  p {
+    margin: 0;
+    max-width: 68ch;
+  }
+  a {
+    color: var(--accent);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 22px;
+  }
+  .lede {
+    font-size: var(--step-1);
+    color: var(--ink);
+  }
+  .lede-sub {
+    color: var(--muted);
+  }
+
+  /* Controls */
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px 28px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .ctl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ctl label,
+  .ctl .lbl {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    overflow: hidden;
+    width: max-content;
+    max-width: 100%;
+  }
+  .seg button {
+    font: inherit;
+    font-size: var(--step--1);
+    padding: 7px 12px;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    border-right: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  .seg button:last-child {
+    border-right: 0;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .seg button:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .out {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font: inherit;
+    font-size: var(--step--1);
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+
+  /* Figures */
+  .grid2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 920px) {
+    .grid2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  figcaption {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 72ch;
+  }
+  figcaption b {
+    font-family: var(--font-ui);
+    font-weight: 600;
+  }
+  .fig-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .fig-tag {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .viewer {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: 4px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  @media (max-width: 600px) {
+    .viewer {
+      height: 300px;
+    }
+  }
+  .viewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  .viewer .note {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .viewer .fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+  #map {
+    display: block;
+    width: 100%;
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+    border: 1px solid var(--rule);
+  }
+  .legend .ramp {
+    width: 140px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  .hint {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  /* Readout */
+  .readout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 24px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  @media (max-width: 760px) {
+    .readout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    font-size: var(--step--1);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  dd.flag {
+    color: var(--accent-2);
+    font-weight: 500;
+  }
+  #profile {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* SVG charts */
+  svg text {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    fill: var(--muted);
+  }
+  svg .lab-ink {
+    fill: var(--ink);
+  }
+  svg .mono {
+    font-family: var(--font-mono);
+  }
+  .chart-wrap {
+    overflow-x: auto;
+  }
+  #ds {
+    min-width: 520px;
+  }
+
+  /* Shielding */
+  .shield-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .srow {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 210px;
+    gap: 12px;
+    align-items: center;
+    font-size: var(--step--1);
+  }
+  @media (max-width: 640px) {
+    .srow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .srow .name {
+    font-weight: 500;
+  }
+  .srow.cur .name {
+    color: var(--accent);
+  }
+  .bar {
+    height: 16px;
+    background: var(--accent-soft);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar > div {
+    height: 100%;
+    background: var(--muted);
+    width: 0;
+    transition: width 0.2s;
+  }
+  .srow.cur .bar > div {
+    background: var(--accent);
+  }
+  .srow .val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  @media (max-width: 640px) {
+    .srow .val {
+      text-align: left;
+    }
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Claims */
+  section.block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tablewrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 720px;
+    font-size: var(--step--1);
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  th {
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+  td.claim {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    max-width: 52ch;
+  }
+  .conf {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .conf.high {
+    color: var(--c-high);
+  }
+  .conf.mod {
+    color: var(--c-mod);
+  }
+  .conf.low {
+    color: var(--c-low);
+  }
+  ul.notes {
+    margin: 0;
+    padding-left: 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 78ch;
+  }
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar > div {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">
+      Engineered Ground v2 · Framing B supplementary figures · draft 0.1
+    </div>
+    <h1>Mapping the floor of a rotating habitat</h1>
+    <p class="lede">
+      Five interactive figures for the habitat half of the research design. Each
+      one shows a quantity the argument depends on: spin gravity,
+      direction-dependent weight, the habitat coordinate system, the limits on
+      radius and spin rate, and shielding mass.
+    </p>
+    <p class="lede-sub">
+      Geometry comes from published design dimensions and the physics is
+      computed in the page. Land use is an illustrative scenario, labeled as
+      such. Tap the map or the model to place point A, then B, and every figure
+      updates.
+    </p>
+  </header>
+
+  <div class="controls" role="group" aria-label="Figure controls">
+    <div class="ctl">
+      <span class="lbl" id="lbl-design">Habitat design</span>
+      <div class="seg" id="seg-design" aria-labelledby="lbl-design">
+        <button type="button" data-v="kalpana">Kalpana One</button>
+        <button type="button" data-v="torus">Stanford torus</button>
+        <button type="button" data-v="bernal">Island One</button>
+      </div>
+      <span class="out" id="design-dims"></span>
+    </div>
+    <div class="ctl">
+      <label for="rpm">Spin rate</label>
+      <input type="range" id="rpm" min="0.3" max="6" step="0.01" value="1.89" />
+      <div class="row">
+        <span class="out" id="rpm-out"></span
+        ><button type="button" class="btn" id="rpm-reset">
+          Reset to design
+        </button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lbl" id="lbl-speed">Travel mode</span>
+      <div class="seg" id="seg-speed" aria-labelledby="lbl-speed">
+        <button type="button" data-v="1.4">Walk 1.4 m/s</button>
+        <button type="button" data-v="5">Bike 5 m/s</button>
+        <button type="button" data-v="10">Tram 10 m/s</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lbl" id="lbl-mode">Color the floor by</span>
+      <div class="seg" id="seg-mode" aria-labelledby="lbl-mode">
+        <button type="button" data-v="land">Land use</button>
+        <button type="button" data-v="grav">Spin gravity</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <figure id="fig1">
+      <div class="fig-head">
+        <h2>Figure 1</h2>
+        <span class="fig-tag" id="f1-tag"></span>
+      </div>
+      <div class="viewer" id="viewer">
+        <canvas
+          id="three"
+          aria-label="3D model of the selected habitat. Drag to orbit, scroll or pinch to zoom, tap the floor to place a point."
+        ></canvas>
+        <div class="note" id="viewer-note">
+          Drag to orbit · scroll to zoom · tap floor to place a point
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="spin-toggle">Pause spin</button
+        ><span class="hint" id="spin-note"></span>
+      </div>
+      <figcaption id="cap1"></figcaption>
+    </figure>
+
+    <figure id="fig2">
+      <div class="fig-head">
+        <h2>Figure 2</h2>
+        <span class="fig-tag">Habitat-fixed map</span>
+      </div>
+      <canvas
+        id="map"
+        aria-label="Unrolled map of the habitat floor. Tap to place route points."
+      ></canvas>
+      <div class="legend" id="legend"></div>
+      <div class="row">
+        <span class="hint" id="tap-hint">Next tap sets point A.</span
+        ><button type="button" class="btn" id="clear-route">Clear route</button>
+      </div>
+      <figcaption id="cap2"></figcaption>
+    </figure>
+  </div>
+
+  <div class="readout" aria-live="polite">
+    <div class="ro">
+      <h3 id="ro-title">Point A</h3>
+      <dl id="ro-point"></dl>
+    </div>
+    <div class="ro">
+      <h3>Route A to B</h3>
+      <dl id="ro-route"></dl>
+      <svg
+        id="profile"
+        viewBox="0 0 420 120"
+        role="img"
+        aria-label="Apparent weight along the route"
+      ></svg>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <figure id="fig3">
+      <div class="fig-head">
+        <h2>Figure 3</h2>
+        <span class="fig-tag">Weight by travel direction</span>
+      </div>
+      <svg
+        id="rose"
+        viewBox="0 0 360 340"
+        role="img"
+        aria-label="Polar plot of apparent weight by travel direction"
+      ></svg>
+      <figcaption id="cap3"></figcaption>
+    </figure>
+    <figure id="fig4">
+      <div class="fig-head">
+        <h2>Figure 4</h2>
+        <span class="fig-tag">Design space</span>
+      </div>
+      <div class="chart-wrap">
+        <svg
+          id="ds"
+          viewBox="0 0 640 390"
+          role="img"
+          aria-label="Spin rate against radius with design points and limits"
+        ></svg>
+      </div>
+      <figcaption>
+        Spin rate against floor radius, both on log scales. Dots are published
+        designs and the ring is the current selection. The solid curve gives 1 g
+        at the floor. Horizontal lines are proposed comfort limits. Dotted
+        vertical lines mark the smallest radius that keeps each travel mode
+        within ±10% weight change when moving spinward at 1 g, and the radius
+        where a steel shell's self-weight stress reaches 400 MPa.
+      </figcaption>
+    </figure>
+  </div>
+
+  <figure id="fig5">
+    <div class="fig-head">
+      <h2>Figure 5</h2>
+      <span class="fig-tag">Shielding mass</span>
+    </div>
+    <div class="ctl">
+      <label for="dens">Shield areal density</label>
+      <input type="range" id="dens" min="0" max="12" step="0.1" value="6.5" />
+      <div class="row"><span class="out" id="dens-out"></span></div>
+      <div class="presets">
+        <button type="button" class="btn" data-d="0">
+          0 t/m² · equatorial LEO below ~500 km
+        </button>
+        <button type="button" class="btn" data-d="6.5">
+          6.5 t/m² · deep space
+        </button>
+        <button type="button" class="btn" data-d="10">
+          10 t/m² · Kalpana One budget
+        </button>
+      </div>
+    </div>
+    <div class="shield-rows" id="shield"></div>
+    <figcaption>
+      Mass of a shield with the chosen areal density covering each hull. Launch
+      counts assume 100 t delivered per flight, an assumption for scale only. At
+      deep-space densities every design needs millions of tonnes of shielding,
+      typically most of a free-space settlement's mass. That material would come
+      from lunar or asteroid regolith, which is why the supply-site analysis
+      (Framing A) carries the geographic weight of the project.
+    </figcaption>
+  </figure>
+
+  <section class="block" id="claims">
+    <h2>Claims and the figures that support them</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Figure</th>
+            <th>Confidence</th>
+            <th>Basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="claim">
+              Moving at speed v along the spin direction multiplies apparent
+              weight by (1 + v/ωr)². Axial travel leaves it unchanged.
+            </td>
+            <td><a href="#fig3">3</a>, <a href="#fig2">2</a></td>
+            <td><span class="conf high">High</span></td>
+            <td>Rotating-frame kinematics, computed here</td>
+          </tr>
+          <tr>
+            <td class="claim">
+              A cylinder's floor is developable, so its habitat map is exact.
+              Torus and sphere floors need a projection with a stated distortion
+              budget.
+            </td>
+            <td><a href="#fig2">2</a></td>
+            <td><span class="conf high">High</span></td>
+            <td>Differential geometry (Gaussian curvature)</td>
+          </tr>
+          <tr>
+            <td class="claim">
+              On an unterraced sphere or torus floor, spin gravity tilts away
+              from the surface normal by the latitude angle, so latitude acts as
+              both a gravity map and a slope map.
+            </td>
+            <td><a href="#fig1">1</a>, <a href="#fig2">2</a></td>
+            <td><span class="conf high">High</span></td>
+            <td>Computed here</td>
+          </tr>
+          <tr>
+            <td class="claim">
+              Proposed comfort limits for spin range from 1 rpm (1975 study) to
+              about 4 rpm, possibly 6, after adaptation.
+            </td>
+            <td><a href="#fig4">4</a></td>
+            <td><span class="conf mod">Moderate</span></td>
+            <td>
+              <a
+                href="https://nss.org/settlement/nasa/75SummerStudy/Chapt3.html"
+                target="_blank"
+                rel="noopener"
+                >NASA SP-413 ch. 3</a
+              >;
+              <a
+                href="https://nss.org/wp-content/uploads/2017/07/Space-Settlement-Population-Rotation-Tolerance-Globus.pdf"
+                target="_blank"
+                rel="noopener"
+                >Globus &amp; Hall 2017</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="claim">
+              Keeping a 10 m/s tram within ±10% weight change at 1 g needs a
+              radius of about 4.3 km. Small habitats are walking cities by
+              physics.
+            </td>
+            <td><a href="#fig4">4</a></td>
+            <td>
+              <span class="conf high">High</span> math ·
+              <span class="conf low">Low</span> for ±10% as a comfort threshold
+            </td>
+            <td>Computed here; threshold is an assumption</td>
+          </tr>
+          <tr>
+            <td class="claim">
+              Floor gravity falls linearly with height, so a building of height
+              0.1r has 10% less gravity on its top floor (25 m at Kalpana One).
+            </td>
+            <td>Readout</td>
+            <td><span class="conf high">High</span></td>
+            <td>g = ω²r</td>
+          </tr>
+          <tr>
+            <td class="claim">
+              Deep-space settlements need about 6 to 7 t/m² of shielding;
+              equatorial orbits below about 500 km need little or none.
+            </td>
+            <td><a href="#fig5">5</a></td>
+            <td><span class="conf mod">Moderate</span></td>
+            <td>
+              <a
+                href="https://nss.org/wp-content/uploads/2017/07/Orbital-Space-Settlement-Radiation-Shielding-Globus.pdf"
+                target="_blank"
+                rel="noopener"
+                >Globus &amp; Strout 2017</a
+              >
+              (OLTARIS runs)
+            </td>
+          </tr>
+          <tr>
+            <td class="claim">
+              Shell self-weight stress is ρgR, independent of thickness, which
+              caps 1 g steel habitats near 5 km radius before payload is added.
+            </td>
+            <td><a href="#fig4">4</a></td>
+            <td>
+              <span class="conf high">High</span> scaling ·
+              <span class="conf mod">Moderate</span> limit
+            </td>
+            <td>
+              <a
+                href="https://arxiv.org/pdf/1806.09808"
+                target="_blank"
+                rel="noopener"
+                >Janhunen 2018</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="methods">
+    <h2>Methods and limits</h2>
+    <ul class="notes">
+      <li>
+        <b>Dimensions.</b> Kalpana One: cylinder, radius 250 m, length 325 m (<a
+          href="https://nss.org/kalpana-one-space-settlement/"
+          target="_blank"
+          rel="noopener"
+          >Globus et al.</a
+        >). Stanford torus: 1,790 m outer diameter, 130 m tube, 1 rpm, after
+        NASA SP-413 (1977). Island One: sphere about 500 m across, after
+        O'Neill. Spin for the cylinder and sphere is set to give 1 g at the
+        floor and computed here, not quoted.
+      </li>
+      <li>
+        <b>Weight factor.</b> A traveler moving with spinward speed v<sub
+          >t</sub
+        >
+        circles the axis at ω + v<sub>t</sub>/r, so the outward acceleration is
+        (ωr + v<sub>t</sub>)²/r. Divided by the standing value ω²r this gives (1
+        + v<sub>t</sub>/ωr)². The sideways Coriolis term 2ω·v<sub>r</sub>
+        applies only to motion that changes distance from the axis.
+      </li>
+      <li>
+        <b>Routes</b> are straight lines in the map coordinates, taking the
+        short way around. On the cylinder that is a true shortest path (a
+        helix). On the torus and sphere it is not.
+      </li>
+      <li>
+        <b>Land use</b> is the author's illustrative scenario. The Island One
+        bands follow a rule derived from gravity (residential where gravity is
+        at least 0.9 of the equator value, then commons, agriculture and low-g
+        recreation). It is not a published plan.
+      </li>
+      <li>
+        <b>The ±10% band</b> is a working assumption for comparing designs, not
+        a validated tolerance.
+      </li>
+      <li>
+        <b>The steel line</b> uses self-weight only (ρ = 7,850 kg/m³, 400 MPa).
+        Soil, buildings and shielding add load and pull the limit inward.
+      </li>
+      <li>
+        <b>Not modeled:</b> cross-coupled head-motion effects behind motion
+        sickness, adaptation over time, terraced floors, and the lunar supply
+        chain (Framing A, a separate artifact).
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    Engineered Ground · Eric C. Atkinson · Habitat Atlas v0.1, October 2026. All
+    geometry and physics are computed in the page; no external data is loaded.
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  (function () {
+    "use strict";
+    const DEG = Math.PI / 180,
+      G0 = 9.81;
+    const $ = (s) => document.querySelector(s);
+    const reduceMotion =
+      window.matchMedia &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Designs (published dimensions) ---------- */
+    const rpmFor1g = (r) => (Math.sqrt(G0 / r) * 60) / (2 * Math.PI);
+    const DESIGNS = {
+      kalpana: {
+        key: "kalpana",
+        name: "Kalpana One",
+        kind: "cylinder",
+        R: 250,
+        L: 325,
+        strips: 2,
+        dims: "Cylinder · radius 250 m · length 325 m",
+        designRpm: rpmFor1g(250),
+      },
+      torus: {
+        key: "torus",
+        name: "Stanford torus",
+        kind: "torus",
+        Rc: 830,
+        a: 65,
+        psiMax: 40 * DEG,
+        strips: 6,
+        dims: "Torus · 1,790 m diameter · 130 m tube",
+        designRpm: 1.0,
+      },
+      bernal: {
+        key: "bernal",
+        name: "Island One",
+        kind: "sphere",
+        R: 250,
+        phiMax: 70 * DEG,
+        strips: 1,
+        dims: "Bernal sphere · about 500 m diameter",
+        designRpm: rpmFor1g(250),
+      },
+    };
+    const SAMPLE = {
+      kalpana: { A: { x: 140, y: -70 }, B: { x: 640, y: 50 } },
+      torus: { A: { x: 220, y: 4 }, B: { x: 1700, y: -8 } },
+      bernal: { A: { x: 300, y: 20 }, B: { x: 430, y: 250 } },
+    };
+    const SPEEDS = [1.4, 5, 10];
+
+    /* ---------- Habitat-fixed coordinate systems ----------
+   Map x = arc length along the spin direction (spinward = +x), map y = arc across it.
+   r(y) = distance from spin axis, k(y) = east-west scale factor, slope(y) = tilt of spin gravity from the floor normal. */
+    function makeGeom(d) {
+      if (d.kind === "cylinder") {
+        const rRef = d.R;
+        return {
+          rRef,
+          W: 2 * Math.PI * rRef,
+          ymin: -d.L / 2,
+          ymax: d.L / 2,
+          size: Math.max(d.R, d.L / 2),
+          r: () => d.R,
+          k: () => 1,
+          slope: () => 0,
+          drdy: () => 0,
+          to3(x, y, inset) {
+            const t = x / rRef,
+              rr = d.R - inset;
+            return [rr * Math.cos(t), y, rr * Math.sin(t)];
+          },
+          xLabel: "s = Rθ, along spin (m)",
+          yLabel: "z, axial (m)",
+          pLabel: ["s", "z"],
+        };
+      }
+      if (d.kind === "torus") {
+        const rRef = d.Rc + d.a;
+        const r = (y) => d.Rc + d.a * Math.cos(y / d.a);
+        return {
+          rRef,
+          W: 2 * Math.PI * rRef,
+          ymin: -d.a * d.psiMax,
+          ymax: d.a * d.psiMax,
+          size: rRef,
+          r,
+          k: (y) => r(y) / rRef,
+          slope: (y) => y / d.a,
+          drdy: (y) => -Math.sin(y / d.a),
+          to3(x, y, inset) {
+            const t = x / rRef,
+              aa = d.a - inset,
+              p = y / d.a,
+              rr = d.Rc + aa * Math.cos(p);
+            return [rr * Math.cos(t), aa * Math.sin(p), rr * Math.sin(t)];
+          },
+          xLabel: "ring arc at floor centerline (m)",
+          yLabel: "tube arc (m)",
+          pLabel: ["ring arc", "tube arc"],
+        };
+      }
+      const rRef = d.R;
+      return {
+        rRef,
+        W: 2 * Math.PI * rRef,
+        ymin: -d.R * d.phiMax,
+        ymax: d.R * d.phiMax,
+        size: d.R,
+        r: (y) => d.R * Math.cos(y / d.R),
+        k: (y) => Math.cos(y / d.R),
+        slope: (y) => y / d.R,
+        drdy: (y) => -Math.sin(y / d.R),
+        to3(x, y, inset) {
+          const t = x / rRef,
+            rr = d.R - inset,
+            f = y / d.R;
+          return [
+            rr * Math.cos(f) * Math.cos(t),
+            rr * Math.sin(f),
+            rr * Math.cos(f) * Math.sin(t),
+          ];
+        },
+        xLabel: "equatorial arc (m)",
+        yLabel: "meridian arc (m)",
+        pLabel: ["equatorial arc", "meridian arc"],
+      };
+    }
+
+    /* ---------- Illustrative land use ---------- */
+    const ZONES = {
+      res: { label: "Residential" },
+      ag: { label: "Agriculture" },
+      park: { label: "Parks and commons" },
+      ind: { label: "Industry and end-cap access" },
+      transit: { label: "Transit spine or spoke" },
+      lowg: { label: "Low-g recreation" },
+    };
+    function zoneOf(d, G, x, y) {
+      x = ((x % G.W) + G.W) % G.W;
+      if (d.kind === "cylinder") {
+        const sec = G.W / 3,
+          u = x % sec;
+        if (u < 8 || u > sec - 8) return "transit";
+        if (Math.abs(y) > 135) return "ind";
+        const f = u / sec;
+        return f < 0.45 ? "res" : f < 0.75 ? "ag" : "park";
+      }
+      if (d.kind === "torus") {
+        const sec = G.W / 6,
+          u = x % sec,
+          idx = Math.floor(x / sec);
+        if (u < 45) return "transit";
+        if (Math.abs(y) > 34) return "park";
+        return idx % 2 ? "ag" : "res";
+      }
+      const gf = Math.cos(y / d.R);
+      return gf >= 0.9 ? "res" : gf >= 0.7 ? "park" : gf >= 0.5 ? "ag" : "lowg";
+    }
+    const ZONE_ORDER = {
+      cylinder: ["res", "ag", "park", "ind", "transit"],
+      torus: ["res", "ag", "park", "transit"],
+      sphere: ["res", "park", "ag", "lowg"],
+    };
+
+    /* ---------- State ---------- */
+    const state = {
+      design: "kalpana",
+      rpm: DESIGNS.kalpana.designRpm,
+      speed: 10,
+      mode: "land",
+      A: null,
+      B: null,
+      next: "A",
+      last: "A",
+      spinning: !reduceMotion,
+      dens: 6.5,
+    };
+    let G = makeGeom(DESIGNS.kalpana);
+    const cur = () => DESIGNS[state.design];
+    const omega = () => (state.rpm * 2 * Math.PI) / 60;
+
+    /* ---------- Formatting ---------- */
+    const nf = (v, dp = 0) =>
+      (isFinite(v) ? v : 0).toLocaleString("en-US", {
+        minimumFractionDigits: dp,
+        maximumFractionDigits: dp,
+      });
+    const signed = (v, dp = 0) => (v < 0 ? "−" : "") + nf(Math.abs(v), dp);
+
+    /* ---------- Palette from CSS tokens (theme-aware) ---------- */
+    function hexRGB(h) {
+      h = (h || "").trim().replace("#", "");
+      if (h.length === 3)
+        h = h
+          .split("")
+          .map((c) => c + c)
+          .join("");
+      const n = parseInt(h, 16);
+      if (isNaN(n)) return [128, 128, 128];
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function readPalette() {
+      const cs = getComputedStyle(document.documentElement),
+        v = (n) => cs.getPropertyValue(n);
+      const zone = {};
+      Object.keys(ZONES).forEach((k) => (zone[k] = hexRGB(v("--z-" + k))));
+      return {
+        zone,
+        g0: hexRGB(v("--g0")),
+        g1: hexRGB(v("--g1")),
+        g2: hexRGB(v("--g2")),
+        shell: hexRGB(v("--shell")),
+        accent: v("--accent").trim(),
+        accent2: v("--accent-2").trim(),
+        ink: v("--ink").trim(),
+        muted: v("--muted").trim(),
+        rule: v("--rule").trim(),
+        surface: v("--surface").trim(),
+        band: v("--band").trim(),
+      };
+    }
+    let PAL = readPalette();
+    const mix = (a, b, t) => [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t,
+    ];
+    function ramp(f) {
+      const t = Math.max(0, Math.min(1, f / 1.2));
+      return t < 0.5
+        ? mix(PAL.g0, PAL.g1, t / 0.5)
+        : mix(PAL.g1, PAL.g2, (t - 0.5) / 0.5);
+    }
+    function colorAt(x, y) {
+      if (state.mode === "land") return PAL.zone[zoneOf(cur(), G, x, y)];
+      const om = omega();
+      return ramp((om * om * G.r(y)) / G0);
+    }
+
+    /* ---------- Physics ---------- */
+    function weightFactor(vt, r) {
+      const om = omega();
+      return Math.pow(1 + vt / (om * r), 2);
+    }
+    function wrapDx(dx) {
+      const W = G.W;
+      if (dx > W / 2) dx -= W;
+      if (dx < -W / 2) dx += W;
+      return dx;
+    }
+    function computeRoute() {
+      if (!state.A || !state.B) return null;
+      const v = state.speed,
+        om = omega(),
+        N = 240;
+      const dx = wrapDx(state.B.x - state.A.x),
+        dy = state.B.y - state.A.y;
+      const pts = [],
+        prof = [];
+      let len = 0,
+        out = 0,
+        minF = Infinity,
+        maxF = -Infinity,
+        maxCor = 0;
+      for (let i = 0; i <= N; i++)
+        pts.push([state.A.x + (dx * i) / N, state.A.y + (dy * i) / N]);
+      for (let i = 0; i < N; i++) {
+        const ym = (pts[i][1] + pts[i + 1][1]) / 2;
+        const gx = (dx / N) * G.k(ym),
+          gy = dy / N,
+          ds = Math.hypot(gx, gy);
+        if (ds === 0) continue;
+        const vt = (v * gx) / ds,
+          vr = v * (gy / ds) * G.drdy(ym);
+        const F = weightFactor(vt, G.r(ym)),
+          cor = (2 * om * Math.abs(vr)) / G0;
+        prof.push([len + ds / 2, F]);
+        len += ds;
+        if (Math.abs(F - 1) > 0.1) out += ds;
+        minF = Math.min(minF, F);
+        maxF = Math.max(maxF, F);
+        maxCor = Math.max(maxCor, cor);
+      }
+      if (len === 0)
+        return {
+          pts,
+          prof: [],
+          len: 0,
+          time: 0,
+          minF: 1,
+          maxF: 1,
+          pctOut: 0,
+          maxCor: 0,
+        };
+      return {
+        pts,
+        prof,
+        len,
+        time: len / v,
+        minF,
+        maxF,
+        pctOut: out / len,
+        maxCor,
+      };
+    }
+
+    /* ---------- Text, captions, controls ---------- */
+    function setPressed(segId, val) {
+      document
+        .querySelectorAll("#" + segId + " button")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.v === String(val))),
+        );
+    }
+    function updateTexts() {
+      const d = cur(),
+        om = omega(),
+        gFloor = (om * om * G.rRef) / G0;
+      $("#design-dims").textContent = d.dims;
+      $("#rpm").value = state.rpm.toFixed(2);
+      $("#rpm-out").textContent =
+        `${nf(state.rpm, 2)} rpm · ${nf(gFloor, 2)} g at floor`;
+      $("#f1-tag").textContent = d.name;
+      const period = 60 / state.rpm;
+      $("#spin-note").textContent =
+        `True rate: one turn every ${nf(period, 1)} s`;
+      $("#spin-toggle").textContent = state.spinning
+        ? "Pause spin"
+        : "Resume spin";
+      setPressed("seg-design", state.design);
+      setPressed("seg-speed", state.speed);
+      setPressed("seg-mode", state.mode);
+      $("#cap1").innerHTML =
+        `<b>${d.name}</b> (${d.dims.toLowerCase()}), cut away on the side facing you, with the floor colored by ${state.mode === "land" ? "illustrative land use" : "spin gravity"}. The dashed line is the spin axis. The model turns at the selected rate in real time; A and B mark the current route.`;
+      let c2;
+      if (d.kind === "cylinder") {
+        c2 = `The floor unrolled into the habitat-fixed CRS, shown as two 180° strips. Spinward is +s. A cylinder's floor is developable, so this map has <b>zero distortion</b>: every distance and area on it is true, and spin gravity is the same everywhere on it.`;
+      } else if (d.kind === "torus") {
+        const kEdge = G.k(G.ymax);
+        c2 = `The floor band (±40° around the tube) unrolled as six 60° strips, one per spoke sector. A torus is not developable: along-spin scale runs from 1.000 at the floor centerline to ${nf(kEdge, 3)} at the band edges, and the unterraced floor tilts up to 40° against spin gravity. This is a projection with a distortion budget, like any terrestrial map.`;
+      } else {
+        c2 = `The sphere's floor from 70°S to 70°N in an equirectangular projection. Along-spin scale falls with cos φ to ${nf(Math.cos(70 * DEG), 2)} at ±70°. Spin gravity falls the same way, so <b>latitude is a gravity map</b>, and the land-use bands follow it. On an unterraced floor the tilt from vertical equals the latitude.`;
+      }
+      $("#cap2").innerHTML = c2;
+      const hint =
+        state.next === "A"
+          ? "Next tap sets point A and starts a new route."
+          : "Next tap sets point B.";
+      $("#tap-hint").textContent = hint;
+    }
+
+    /* ---------- Legend ---------- */
+    function updateLegend() {
+      const el = $("#legend");
+      if (state.mode === "land") {
+        el.innerHTML =
+          ZONE_ORDER[cur().kind]
+            .map(
+              (k) =>
+                `<span><i style="background:var(--z-${k})"></i>${ZONES[k].label}</span>`,
+            )
+            .join("") +
+          `<span><i style="background:var(--accent);border-radius:50%"></i>A</span><span><i style="background:var(--accent-2);border-radius:50%"></i>B</span>`;
+      } else {
+        el.innerHTML = `<span>0 g <i class="ramp" style="background:linear-gradient(90deg,var(--g0),var(--g1),var(--g2))"></i> 1.2 g</span><span>Spin gravity at the floor, standing still</span>`;
+      }
+    }
+
+    /* ---------- Figure 2: strip map ---------- */
+    let mapLayout = null;
+    function niceStep(v) {
+      const p = Math.pow(10, Math.floor(Math.log10(v)));
+      for (const m of [1, 2, 5, 10]) if (m * p >= v) return m * p;
+      return 10 * p;
+    }
+    function layoutMap(cssW) {
+      const n = cur().strips,
+        Ws = G.W / n,
+        H = G.ymax - G.ymin;
+      const padL = 46,
+        padR = 10,
+        padT = 26,
+        gap = 30;
+      const scale = Math.max(0.05, (cssW - padL - padR) / Ws),
+        sh = H * scale;
+      return {
+        n,
+        Ws,
+        H,
+        padL,
+        padR,
+        padT,
+        gap,
+        scale,
+        sh,
+        cssW,
+        height: Math.ceil(padT + n * (sh + gap)),
+      };
+    }
+    const stripTop = (L, i) => L.padT + i * (L.sh + L.gap);
+    function mapPx(L, x, y) {
+      const xm = ((x % G.W) + G.W) % G.W;
+      const i = Math.min(L.n - 1, Math.floor(xm / L.Ws));
+      return {
+        i,
+        px: L.padL + (xm - i * L.Ws) * L.scale,
+        py: stripTop(L, i) + (G.ymax - y) * L.scale,
+      };
+    }
+    function drawMap() {
+      const cv = $("#map"),
+        cssW = Math.max(240, cv.parentElement.clientWidth - 28);
+      const L = layoutMap(cssW);
+      mapLayout = L;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(cssW * dpr);
+      cv.height = Math.round(L.height * dpr);
+      cv.style.width = cssW + "px";
+      cv.style.height = L.height + "px";
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      // raster floor, one strip at a time, in device pixels
+      for (let i = 0; i < L.n; i++) {
+        const px0 = Math.round(L.padL * dpr),
+          py0 = Math.round(stripTop(L, i) * dpr);
+        const pw = Math.max(1, Math.round(L.Ws * L.scale * dpr)),
+          ph = Math.max(1, Math.round(L.sh * dpr));
+        const img = ctx.createImageData(pw, ph),
+          data = img.data;
+        for (let b = 0; b < ph; b++) {
+          const y = G.ymax - ((b + 0.5) / ph) * L.H;
+          for (let a = 0; a < pw; a++) {
+            const x = i * L.Ws + ((a + 0.5) / pw) * L.Ws,
+              c = colorAt(x, y),
+              o = (b * pw + a) * 4;
+            data[o] = c[0];
+            data[o + 1] = c[1];
+            data[o + 2] = c[2];
+            data[o + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, px0, py0);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = '11px "IBM Plex Mono", ui-monospace, monospace';
+      const xStep = niceStep(70 / L.scale),
+        yStep = niceStep(20 / L.scale);
+      for (let i = 0; i < L.n; i++) {
+        const top = stripTop(L, i),
+          w = L.Ws * L.scale;
+        ctx.strokeStyle = PAL.ink;
+        ctx.globalAlpha = 0.12;
+        ctx.lineWidth = 1;
+        for (
+          let xv = Math.ceil((i * L.Ws) / xStep) * xStep;
+          xv <= (i + 1) * L.Ws + 0.01;
+          xv += xStep
+        ) {
+          const px = L.padL + (xv - i * L.Ws) * L.scale;
+          ctx.beginPath();
+          ctx.moveTo(px + 0.5, top);
+          ctx.lineTo(px + 0.5, top + L.sh);
+          ctx.stroke();
+        }
+        for (
+          let yv = Math.ceil(G.ymin / yStep) * yStep;
+          yv <= G.ymax + 0.01;
+          yv += yStep
+        ) {
+          const py = top + (G.ymax - yv) * L.scale;
+          ctx.beginPath();
+          ctx.moveTo(L.padL, py + 0.5);
+          ctx.lineTo(L.padL + w, py + 0.5);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = PAL.rule;
+        ctx.strokeRect(L.padL + 0.5, top + 0.5, w - 1, L.sh - 1);
+        ctx.fillStyle = PAL.muted;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        for (
+          let xv = Math.ceil((i * L.Ws) / xStep) * xStep;
+          xv <= (i + 1) * L.Ws + 0.01;
+          xv += xStep
+        ) {
+          const px = L.padL + (xv - i * L.Ws) * L.scale;
+          if (px > L.padL + w - 14 && i < L.n - 1) continue;
+          ctx.fillText(nf(xv), px, top + L.sh + 4);
+        }
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        for (
+          let yv = Math.ceil(G.ymin / yStep) * yStep;
+          yv <= G.ymax + 0.01;
+          yv += yStep
+        ) {
+          const py = top + (G.ymax - yv) * L.scale;
+          if (
+            L.sh < 40 &&
+            Math.abs(yv) > 1e-6 &&
+            yv !== Math.ceil(G.ymin / yStep) * yStep &&
+            yv + yStep <= G.ymax
+          )
+            continue;
+          ctx.fillText(signed(yv), L.padL - 5, py);
+        }
+      }
+      // axis captions and spin direction
+      ctx.fillStyle = PAL.muted;
+      ctx.textBaseline = "alphabetic";
+      ctx.textAlign = "left";
+      ctx.font = '11px "IBM Plex Sans", system-ui, sans-serif';
+      ctx.fillText(`x: ${G.xLabel}   ·   y: ${G.yLabel}`, L.padL, 12);
+      ctx.textAlign = "right";
+      ctx.fillStyle = PAL.ink;
+      ctx.fillText("spinward →", L.padL + L.Ws * L.scale, 12);
+
+      // route
+      const route = computeRoute();
+      if (route && route.len > 0) {
+        const segs = [];
+        let curSeg = [],
+          lastI = -1,
+          lastPx = null;
+        for (const [x, y] of route.pts) {
+          const p = mapPx(L, x, y);
+          if (
+            p.i !== lastI ||
+            (lastPx !== null && Math.abs(p.px - lastPx) > (L.Ws * L.scale) / 2)
+          ) {
+            if (curSeg.length) segs.push(curSeg);
+            curSeg = [];
+          }
+          curSeg.push(p);
+          lastI = p.i;
+          lastPx = p.px;
+        }
+        if (curSeg.length) segs.push(curSeg);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        for (const pass of [
+          [PAL.surface, 5],
+          [PAL.accent, 2.5],
+        ]) {
+          ctx.strokeStyle = pass[0];
+          ctx.lineWidth = pass[1];
+          for (const s of segs) {
+            ctx.beginPath();
+            s.forEach((p, j) =>
+              j ? ctx.lineTo(p.px, p.py) : ctx.moveTo(p.px, p.py),
+            );
+            ctx.stroke();
+          }
+        }
+      }
+      const drawPin = (P, fill, label) => {
+        if (!P) return;
+        const p = mapPx(L, P.x, P.y);
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, 7, 0, 2 * Math.PI);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = PAL.surface;
+        ctx.stroke();
+        ctx.fillStyle = PAL.surface;
+        ctx.font = '600 9px "IBM Plex Sans", system-ui, sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, p.px, p.py + 0.5);
+      };
+      drawPin(state.A, PAL.accent, "A");
+      drawPin(state.B, PAL.accent2, "B");
+    }
+    $("#map").addEventListener("click", (e) => {
+      const L = mapLayout;
+      if (!L) return;
+      const rect = e.currentTarget.getBoundingClientRect(),
+        px = e.clientX - rect.left,
+        py = e.clientY - rect.top;
+      for (let i = 0; i < L.n; i++) {
+        const top = stripTop(L, i);
+        if (
+          py >= top &&
+          py <= top + L.sh &&
+          px >= L.padL &&
+          px <= L.padL + L.Ws * L.scale
+        ) {
+          tap({
+            x: i * L.Ws + (px - L.padL) / L.scale,
+            y: Math.max(
+              G.ymin,
+              Math.min(G.ymax, G.ymax - (py - top) / L.scale),
+            ),
+          });
+          return;
+        }
+      }
+    });
+
+    function tap(pt) {
+      if (state.next === "A") {
+        state.A = pt;
+        state.B = null;
+        state.next = "B";
+        state.last = "A";
+      } else {
+        state.B = pt;
+        state.next = "A";
+        state.last = "B";
+      }
+      renderDynamic();
+    }
+
+    /* ---------- Readout ---------- */
+    function updateReadout() {
+      const P = state.last === "B" && state.B ? state.B : state.A;
+      const which = P === state.B ? "B" : "A";
+      $("#ro-title").textContent = "Point " + which;
+      const om = omega(),
+        d = cur();
+      if (!P) {
+        $("#ro-point").innerHTML = "<dt>No point set</dt><dd>Tap the map</dd>";
+      } else {
+        const xm = ((P.x % G.W) + G.W) % G.W,
+          r = G.r(P.y),
+          g = (om * om * r) / G0,
+          slope = G.slope(P.y) / DEG;
+        $("#ro-point").innerHTML = [
+          [
+            `Map position (${G.pLabel[0]}, ${G.pLabel[1]})`,
+            `${nf(xm)} m, ${signed(P.y)} m`,
+          ],
+          ["Distance from spin axis", `${nf(r)} m`],
+          ["Spin gravity, standing", `${nf(g, 2)} g`],
+          [
+            "Tilt from vertical (unterraced)",
+            d.kind === "cylinder" ? "0° (level)" : `${nf(Math.abs(slope), 1)}°`,
+          ],
+          ["Gravity is 10% lower at", `${nf(0.1 * r)} m above floor`],
+          ["Head-to-foot drop, 2 m person", `${nf(200 / r, 2)}%`],
+        ]
+          .map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`)
+          .join("");
+      }
+      const R = computeRoute();
+      if (!R) {
+        $("#ro-route").innerHTML =
+          "<dt>Set point B to see the route</dt><dd></dd>";
+        $("#profile").innerHTML = "";
+        return;
+      }
+      const flag = R.pctOut > 0 ? ' class="flag"' : "";
+      $("#ro-route").innerHTML = [
+        ["Ground length", `${nf(R.len)} m`, ""],
+        [`Time at ${nf(state.speed, 1)} m/s`, `${nf(R.time, 0)} s`, ""],
+        ["Weight vs standing", `×${nf(R.minF, 2)} to ×${nf(R.maxF, 2)}`, ""],
+        ["Length outside ±10%", `${nf(R.pctOut * 100, 0)}%`, flag],
+        ["Peak sideways Coriolis", `${nf(R.maxCor * 100, 1)}% g`, ""],
+      ]
+        .map(([a, b, f]) => `<dt>${a}</dt><dd${f}>${b}</dd>`)
+        .join("");
+      drawProfile(R);
+    }
+    function drawProfile(R) {
+      const svg = $("#profile"),
+        W = 420,
+        H = 120,
+        m = { l: 40, r: 10, t: 10, b: 22 };
+      if (!R.prof.length) {
+        svg.innerHTML = "";
+        return;
+      }
+      const lo = Math.min(0.85, R.minF - 0.03),
+        hi = Math.max(1.15, R.maxF + 0.03);
+      const x = (d) => m.l + (d / R.len) * (W - m.l - m.r),
+        y = (f) => m.t + ((hi - f) / (hi - lo)) * (H - m.t - m.b);
+      const path = R.prof
+        .map(
+          (p, i) =>
+            (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1),
+        )
+        .join(" ");
+      svg.innerHTML = `
+    <rect x="${m.l}" y="${y(1.1)}" width="${W - m.l - m.r}" height="${y(0.9) - y(1.1)}" fill="${PAL.band}" fill-opacity="0.12"/>
+    <line x1="${m.l}" x2="${W - m.r}" y1="${y(1)}" y2="${y(1)}" stroke="${PAL.muted}" stroke-dasharray="3 3"/>
+    <path d="${path}" fill="none" stroke="${PAL.accent}" stroke-width="2" stroke-linejoin="round"/>
+    <text x="${m.l - 6}" y="${y(1) + 4}" text-anchor="end" class="mono">×1.0</text>
+    <text x="${m.l - 6}" y="${y(1.1) + 4}" text-anchor="end" class="mono">×1.1</text>
+    <text x="${m.l - 6}" y="${y(0.9) + 4}" text-anchor="end" class="mono">×0.9</text>
+    <text x="${m.l}" y="${H - 6}" class="mono">A · 0 m</text>
+    <text x="${W - m.r}" y="${H - 6}" text-anchor="end" class="mono">B · ${nf(R.len)} m</text>
+    <text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">weight along route; band is ±10%</text>`;
+    }
+
+    /* ---------- Figure 3: weight rose ---------- */
+    function drawRose() {
+      const svg = $("#rose"),
+        cx = 180,
+        cy = 168,
+        Rmax = 128;
+      const P = state.last === "B" && state.B ? state.B : state.A;
+      const r = P ? G.r(P.y) : G.rRef,
+        om = omega();
+      const curves = SPEEDS.map((v) => ({
+        v,
+        pts: Array.from({ length: 181 }, (_, i) => {
+          const b = (i / 180) * 2 * Math.PI;
+          return [b, weightFactor(v * Math.cos(b), r)];
+        }),
+      }));
+      const maxF = Math.max(
+        1.25,
+        ...curves.map((c) => Math.max(...c.pts.map((p) => p[1]))),
+      );
+      const top = Math.ceil(maxF * 4) / 4,
+        sc = Rmax / top;
+      const pt = (b, f) => [
+        cx + Math.cos(b) * f * sc,
+        cy - Math.sin(b) * f * sc,
+      ];
+      let s = "";
+      s += `<path d="M ${cx - 1.1 * sc} ${cy} a ${1.1 * sc} ${1.1 * sc} 0 1 0 ${2.2 * sc} 0 a ${1.1 * sc} ${1.1 * sc} 0 1 0 ${-2.2 * sc} 0 Z M ${cx - 0.9 * sc} ${cy} a ${0.9 * sc} ${0.9 * sc} 0 1 1 ${1.8 * sc} 0 a ${0.9 * sc} ${0.9 * sc} 0 1 1 ${-1.8 * sc} 0 Z" fill="${PAL.band}" fill-opacity="0.13" fill-rule="evenodd"/>`;
+      const rings = [0.5, 1, top].filter(
+        (v, i, a) => a.indexOf(v) === i && v <= top,
+      );
+      rings.forEach((f) => {
+        s += `<circle cx="${cx}" cy="${cy}" r="${f * sc}" fill="none" stroke="${PAL.rule}" ${f === 1 ? "" : 'stroke-dasharray="2 3"'}/>`;
+        s += `<text x="${cx + f * sc * 0.71 + 3}" y="${cy - f * sc * 0.71 - 3}" class="mono">×${nf(f, 2)}</text>`;
+      });
+      s += `<line x1="${cx - Rmax - 8}" x2="${cx + Rmax + 8}" y1="${cy}" y2="${cy}" stroke="${PAL.rule}"/><line x1="${cx}" x2="${cx}" y1="${cy - Rmax - 8}" y2="${cy + Rmax + 8}" stroke="${PAL.rule}"/>`;
+      curves.forEach((c) => {
+        const active = c.v === state.speed;
+        const d =
+          c.pts
+            .map((p, i) => {
+              const q = pt(p[0], p[1]);
+              return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1);
+            })
+            .join(" ") + " Z";
+        s += `<path d="${d}" fill="none" stroke="${active ? PAL.accent : PAL.muted}" stroke-width="${active ? 2.4 : 1.2}" ${active ? "" : 'stroke-dasharray="4 3"'}/>`;
+      });
+      s += `<text x="${cx + Rmax + 6}" y="${cy - 6}" text-anchor="end" class="lab-ink">spinward</text>`;
+      s += `<text x="${cx - Rmax - 6}" y="${cy - 6}" class="lab-ink">antispinward</text>`;
+      s += `<text x="${cx + 6}" y="${cy - Rmax - 2}" class="lab-ink">axial</text>`;
+      s += `<text x="${cx + 6}" y="${cy + Rmax + 10}" class="lab-ink">axial</text>`;
+      const ly = 326;
+      s += `<text x="12" y="${ly}">Solid: ${nf(state.speed, 1)} m/s. Dashed: ${SPEEDS.filter(
+        (v) => v !== state.speed,
+      )
+        .map((v) => nf(v, 1))
+        .join(" and ")} m/s.</text>`;
+      svg.innerHTML = s;
+      const w = Math.pow(1 + state.speed / (om * r), 2),
+        a = Math.pow(1 - state.speed / (om * r), 2);
+      $("#cap3").innerHTML =
+        `Apparent weight relative to standing still, by direction of travel, at point ${P === state.B ? "B" : "A"} (${nf(r)} m from the axis, ${nf(state.rpm, 2)} rpm). Distance from the center is the weight factor; the shaded ring is ±10%. At ${nf(state.speed, 1)} m/s, going spinward multiplies weight by <b>×${nf(w, 2)}</b> and going antispinward by <b>×${nf(a, 2)}</b>. Axial travel changes nothing, which is why fast transit belongs on the axis.`;
+    }
+
+    /* ---------- Figure 4: design space ---------- */
+    function drawDesignSpace() {
+      const svg = $("#ds"),
+        W = 640,
+        H = 390,
+        m = { l: 56, r: 18, t: 24, b: 48 };
+      const lx0 = Math.log10(50),
+        lx1 = Math.log10(20000),
+        ly0 = Math.log10(0.2),
+        ly1 = Math.log10(10);
+      const X = (R) =>
+        m.l + ((Math.log10(R) - lx0) / (lx1 - lx0)) * (W - m.l - m.r);
+      const Y = (rpm) =>
+        H - m.b - ((Math.log10(rpm) - ly0) / (ly1 - ly0)) * (H - m.t - m.b);
+      const q = Math.sqrt(1.1) - 1,
+        Rmode = (v) => ((v / q) * (v / q)) / G0;
+      const Rsteel = 400e6 / (7850 * G0);
+      let s = "";
+      // grid + ticks
+      [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].forEach((t) => {
+        s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H - m.b}" stroke="${PAL.rule}" stroke-width="0.8"/>`;
+        s += `<text x="${X(t)}" y="${H - m.b + 16}" text-anchor="middle" class="mono">${t >= 1000 ? t / 1000 + " km" : t}</text>`;
+      });
+      [0.2, 0.5, 1, 2, 5, 10].forEach((t) => {
+        s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${PAL.rule}" stroke-width="0.8"/>`;
+        s += `<text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end" class="mono">${t}</text>`;
+      });
+      s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 10}" text-anchor="middle">Floor radius from spin axis</text>`;
+      s += `<text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">Spin rate (rpm)</text>`;
+      // comfort limits
+      [
+        [1, "1 rpm · NASA SP-413 (1977) limit"],
+        [4, "4 rpm · Globus & Hall (2017)"],
+        [6, "6 rpm · their upper estimate"],
+      ].forEach(([r, lab]) => {
+        s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(r)}" y2="${Y(r)}" stroke="${PAL.muted}" stroke-width="1" stroke-dasharray="${r === 1 ? "" : "5 4"}"/>`;
+        s += `<text x="${W - m.r - 4}" y="${Y(r) - 5}" text-anchor="end">${lab}</text>`;
+      });
+      // gravity curves
+      const curve = (gf) => {
+        let d = "";
+        for (let i = 0; i <= 80; i++) {
+          const R = Math.pow(10, lx0 + ((lx1 - lx0) * i) / 80),
+            rpm = (Math.sqrt((gf * G0) / R) * 60) / (2 * Math.PI);
+          if (rpm < 0.2 || rpm > 10) continue;
+          d += (d ? "L" : "M") + X(R).toFixed(1) + " " + Y(rpm).toFixed(1);
+        }
+        return d;
+      };
+      s += `<path d="${curve(1)}" fill="none" stroke="${PAL.ink}" stroke-width="1.8"/>`;
+      s += `<path d="${curve(0.38)}" fill="none" stroke="${PAL.muted}" stroke-width="1.2" stroke-dasharray="2 3"/>`;
+      s += `<text x="${X(70) + 6}" y="${Y(rpmFor1g(70)) + 2}" class="lab-ink">1 g</text>`;
+      const r38 = 9000,
+        rpm38 = (Math.sqrt((0.38 * G0) / r38) * 60) / (2 * Math.PI);
+      s += `<text x="${X(r38)}" y="${Y(rpm38) - 7}" text-anchor="middle">0.38 g (Mars)</text>`;
+      // vertical limits
+      [
+        [Rmode(1.4), "walk ±10%"],
+        [Rmode(5), "bike ±10%"],
+        [Rmode(10), "tram ±10%"],
+        [Rsteel, "steel 400 MPa"],
+      ].forEach(([R, lab]) => {
+        s += `<line x1="${X(R)}" x2="${X(R)}" y1="${m.t}" y2="${H - m.b}" stroke="${PAL.accent2}" stroke-width="1.1" stroke-dasharray="1 3"/>`;
+        s += `<text transform="translate(${X(R) + 4} ${m.t + 4}) rotate(90)" style="fill:${PAL.accent2}">${lab} · ${nf(R)} m</text>`;
+      });
+      // design points
+      const pts = [
+        {
+          R: 250,
+          rpm: rpmFor1g(250),
+          lab: "Kalpana One, Island One",
+          dx: -8,
+          dy: -10,
+          anchor: "end",
+        },
+        {
+          R: 895,
+          rpm: 1.0,
+          lab: "Stanford torus",
+          dx: -8,
+          dy: 16,
+          anchor: "end",
+        },
+        {
+          R: 4000,
+          rpm: rpmFor1g(4000),
+          lab: "Island Three",
+          dx: -8,
+          dy: 16,
+          anchor: "end",
+        },
+      ];
+      pts.forEach((p) => {
+        s += `<circle cx="${X(p.R)}" cy="${Y(p.rpm)}" r="4.5" fill="${PAL.ink}"/>`;
+        s += `<text x="${X(p.R) + p.dx}" y="${Y(p.rpm) + p.dy}" text-anchor="${p.anchor}" class="lab-ink">${p.lab}</text>`;
+      });
+      // current selection
+      const rr = G.rRef,
+        cr = Math.max(0.2, Math.min(10, state.rpm));
+      s += `<circle cx="${X(rr)}" cy="${Y(cr)}" r="9" fill="none" stroke="${PAL.accent}" stroke-width="2.4"/>`;
+      s += `<text x="${X(rr) + 13}" y="${Y(cr) + 4}" style="fill:${PAL.accent}" class="mono">${nf(state.rpm, 2)} rpm</text>`;
+      svg.innerHTML = s;
+    }
+
+    /* ---------- Figure 5: shielding mass ---------- */
+    function hullArea(d) {
+      if (d.kind === "cylinder")
+        return 2 * Math.PI * d.R * d.L + 2 * Math.PI * d.R * d.R;
+      if (d.kind === "torus") return 4 * Math.PI * Math.PI * d.Rc * d.a;
+      return 4 * Math.PI * d.R * d.R;
+    }
+    function drawShield() {
+      const dens = state.dens;
+      $("#dens").value = dens;
+      $("#dens-out").textContent = `${nf(dens, 1)} t/m²`;
+      const maxMass = Math.max(
+        ...Object.values(DESIGNS).map((d) => hullArea(d) * 12),
+      );
+      $("#shield").innerHTML = Object.values(DESIGNS)
+        .map((d) => {
+          const A = hullArea(d),
+            mass = A * dens;
+          const val =
+            dens === 0
+              ? "no dedicated shield"
+              : `${nf(mass / 1e6, 1)} Mt · ${nf(Math.round(mass / 100 / 100) * 100)} launches`;
+          return `<div class="srow ${d.key === state.design ? "cur" : ""}"><span class="name">${d.name}<br><span class="out" style="color:var(--muted)">hull ${nf(A / 1e6, 2)} km²</span></span>
+      <div class="bar" role="img" aria-label="${d.name} shielding ${nf(mass / 1e6, 1)} million tonnes"><div style="width:${((mass / maxMass) * 100).toFixed(1)}%"></div></div>
+      <span class="val">${val}</span></div>`;
+        })
+        .join("");
+    }
+    $("#dens").addEventListener("input", (e) => {
+      state.dens = parseFloat(e.target.value);
+      drawShield();
+    });
+    document.querySelectorAll(".presets button").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.dens = parseFloat(b.dataset.d);
+        drawShield();
+      }),
+    );
+
+    /* ---------- Figure 1: three.js habitat ---------- */
+    let renderer = null,
+      scene,
+      camera,
+      hab,
+      floorMesh,
+      markerA,
+      markerB,
+      routeMesh,
+      clipPlane,
+      orbit = { az: 0.9, el: 0.42, dist: 900 };
+    const lin = (rgb) =>
+      new THREE.Color()
+        .setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255)
+        .convertSRGBToLinear();
+    function paramGeom(nu, nv, fn, colfn) {
+      const pos = [],
+        col = [],
+        uv = [],
+        idx = [];
+      for (let j = 0; j <= nv; j++)
+        for (let i = 0; i <= nu; i++) {
+          const u = i / nu,
+            v = j / nv,
+            p = fn(u, v);
+          pos.push(p[0], p[1], p[2]);
+          uv.push(u, v);
+          if (colfn) {
+            const c = colfn(u, v);
+            col.push(c.r, c.g, c.b);
+          }
+        }
+      for (let j = 0; j < nv; j++)
+        for (let i = 0; i < nu; i++) {
+          const a = j * (nu + 1) + i,
+            b = a + 1,
+            c = a + nu + 1,
+            d = c + 1;
+          idx.push(a, c, b, b, c, d);
+        }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      if (colfn)
+        g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      return g;
+    }
+    function floorTexture() {
+      const W = 2048,
+        H = Math.max(
+          64,
+          Math.min(1024, Math.round((2048 * (G.ymax - G.ymin)) / G.W)),
+        );
+      const c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext("2d"),
+        img = ctx.createImageData(W, H),
+        data = img.data;
+      for (let j = 0; j < H; j++) {
+        const y = G.ymax - ((j + 0.5) / H) * (G.ymax - G.ymin);
+        for (let i = 0; i < W; i++) {
+          const col = colorAt(((i + 0.5) / W) * G.W, y),
+            o = (j * W + i) * 4;
+          data[o] = col[0];
+          data[o + 1] = col[1];
+          data[o + 2] = col[2];
+          data[o + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      // 50 m reference grid
+      ctx.strokeStyle = "rgba(0,0,0,0.12)";
+      ctx.lineWidth = 1;
+      for (let xv = 0; xv < G.W; xv += 50) {
+        const px = (xv / G.W) * W;
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, H);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = 4;
+      return tex;
+    }
+    function init3D() {
+      if (!window.THREE) {
+        throw new Error("3D library did not load");
+      }
+      const canvas = $("#three");
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.localClippingEnabled = true;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(38, 1, 1, 200000);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const d1 = new THREE.DirectionalLight(0xffffff, 0.5);
+      d1.position.set(1, 2, 1.5);
+      scene.add(d1);
+      const d2 = new THREE.DirectionalLight(0xffffff, 0.25);
+      d2.position.set(-1.5, -1, -1);
+      scene.add(d2);
+      clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+      bindOrbit(canvas);
+      requestAnimationFrame(frame);
+    }
+    function build3D() {
+      if (!renderer) return;
+      if (hab) {
+        scene.remove(hab);
+        hab.traverse((o) => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) {
+            if (o.material.map) o.material.map.dispose();
+            o.material.dispose();
+          }
+        });
+      }
+      hab = new THREE.Group();
+      scene.add(hab);
+      const d = cur(),
+        om = omega(),
+        clip = [clipPlane];
+      const shellCol = lin(PAL.shell);
+      const gravCol = (r) =>
+        lin(state.mode === "grav" ? ramp((om * om * r) / G0) : PAL.shell);
+      // floor (textured with the same raster as the map)
+      const nu = d.kind === "torus" ? 260 : 160,
+        nv = d.kind === "cylinder" ? 6 : d.kind === "torus" ? 16 : 56;
+      const fg = paramGeom(nu, nv, (u, v) =>
+        G.to3(u * G.W, G.ymin + v * (G.ymax - G.ymin), 0),
+      );
+      floorMesh = new THREE.Mesh(
+        fg,
+        new THREE.MeshLambertMaterial({
+          map: floorTexture(),
+          side: THREE.DoubleSide,
+          clippingPlanes: clip,
+        }),
+      );
+      hab.add(floorMesh);
+      if (d.kind === "cylinder") {
+        [-1, 1].forEach((sgn) => {
+          const eg = paramGeom(
+            64,
+            8,
+            (u, v) => {
+              const t = u * 2 * Math.PI,
+                rr = v * d.R;
+              return [rr * Math.cos(t), (sgn * d.L) / 2, rr * Math.sin(t)];
+            },
+            (u, v) => gravCol(v * d.R),
+          );
+          hab.add(
+            new THREE.Mesh(
+              eg,
+              new THREE.MeshLambertMaterial({
+                vertexColors: true,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.6,
+                depthWrite: false,
+                clippingPlanes: clip,
+              }),
+            ),
+          );
+        });
+      } else if (d.kind === "sphere") {
+        [
+          [d.phiMax, Math.PI / 2],
+          [-Math.PI / 2, -d.phiMax],
+        ].forEach(([p0, p1]) => {
+          const cg = paramGeom(
+            96,
+            12,
+            (u, v) => {
+              const t = u * 2 * Math.PI,
+                f = p0 + v * (p1 - p0);
+              return [
+                d.R * Math.cos(f) * Math.cos(t),
+                d.R * Math.sin(f),
+                d.R * Math.cos(f) * Math.sin(t),
+              ];
+            },
+            (u, v) => gravCol(d.R * Math.cos(p0 + v * (p1 - p0))),
+          );
+          hab.add(
+            new THREE.Mesh(
+              cg,
+              new THREE.MeshLambertMaterial({
+                vertexColors: true,
+                side: THREE.DoubleSide,
+                clippingPlanes: clip,
+              }),
+            ),
+          );
+        });
+      } else {
+        const tg = paramGeom(200, 24, (u, v) => {
+          const t = u * 2 * Math.PI,
+            p = d.psiMax + v * (2 * Math.PI - 2 * d.psiMax),
+            rr = d.Rc + d.a * Math.cos(p);
+          return [rr * Math.cos(t), d.a * Math.sin(p), rr * Math.sin(t)];
+        });
+        hab.add(
+          new THREE.Mesh(
+            tg,
+            new THREE.MeshLambertMaterial({
+              color: shellCol,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0.2,
+              depthWrite: false,
+              clippingPlanes: clip,
+            }),
+          ),
+        );
+        for (let k = 0; k < 6; k++) {
+          const th = (k * Math.PI) / 3,
+            len = d.Rc - d.a - 60,
+            mid = 60 + len / 2;
+          const sp = new THREE.Mesh(
+            new THREE.CylinderGeometry(7, 7, len, 10),
+            new THREE.MeshLambertMaterial({
+              color: shellCol,
+              clippingPlanes: clip,
+            }),
+          );
+          sp.position.set(mid * Math.cos(th), 0, mid * Math.sin(th));
+          sp.rotation.set(0, -th, Math.PI / 2);
+          hab.add(sp);
+        }
+        const hub = new THREE.Mesh(
+          new THREE.CylinderGeometry(60, 60, 70, 32),
+          new THREE.MeshLambertMaterial({
+            color: shellCol,
+            clippingPlanes: clip,
+          }),
+        );
+        hab.add(hub);
+      }
+      // spin axis
+      const ax = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, -G.size * 1.35, 0),
+        new THREE.Vector3(0, G.size * 1.35, 0),
+      ]);
+      const axLine = new THREE.Line(
+        ax,
+        new THREE.LineDashedMaterial({
+          color: lin(hexRGB(PAL.muted)),
+          dashSize: G.size * 0.05,
+          gapSize: G.size * 0.035,
+        }),
+      );
+      axLine.computeLineDistances();
+      hab.add(axLine);
+      // markers and route
+      const mr = G.size * 0.02;
+      markerA = new THREE.Mesh(
+        new THREE.SphereGeometry(mr, 16, 12),
+        new THREE.MeshBasicMaterial({ color: lin(hexRGB(PAL.accent)) }),
+      );
+      markerB = new THREE.Mesh(
+        new THREE.SphereGeometry(mr, 16, 12),
+        new THREE.MeshBasicMaterial({ color: lin(hexRGB(PAL.accent2)) }),
+      );
+      hab.add(markerA);
+      hab.add(markerB);
+      routeMesh = null;
+      orbit.dist = G.size * (d.kind === "torus" ? 3.0 : 3.4);
+      update3DMarkers();
+    }
+    function update3DMarkers() {
+      if (!renderer || !hab) return;
+      const inset = Math.min(G.size * 0.012, (G.ymax - G.ymin) * 0.05);
+      const place = (m, P) => {
+        m.visible = !!P;
+        if (P) {
+          const p = G.to3(P.x, P.y, inset);
+          m.position.set(p[0], p[1], p[2]);
+        }
+      };
+      place(markerA, state.A);
+      place(markerB, state.B);
+      if (routeMesh) {
+        hab.remove(routeMesh);
+        routeMesh.geometry.dispose();
+        routeMesh.material.dispose();
+        routeMesh = null;
+      }
+      const R = computeRoute();
+      if (R && R.len > 0) {
+        const pts = R.pts.map(([x, y]) => {
+          const p = G.to3(x, y, inset);
+          return new THREE.Vector3(p[0], p[1], p[2]);
+        });
+        const tube = new THREE.TubeGeometry(
+          new THREE.CatmullRomCurve3(pts),
+          240,
+          G.size * 0.005,
+          6,
+          false,
+        );
+        routeMesh = new THREE.Mesh(
+          tube,
+          new THREE.MeshBasicMaterial({ color: lin(hexRGB(PAL.accent)) }),
+        );
+        hab.add(routeMesh);
+      }
+    }
+    let spinAngle = 0,
+      lastT = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.1, (now - lastT) / 1000);
+      lastT = now;
+      if (renderer && hab) {
+        if (state.spinning) spinAngle += omega() * dt;
+        hab.rotation.y = -spinAngle; // three.js +rotation.y moves points toward -θ, so negate: floor moves toward +x (spinward)
+        const ce = Math.cos(orbit.el);
+        camera.position.set(
+          orbit.dist * ce * Math.cos(orbit.az),
+          orbit.dist * Math.sin(orbit.el),
+          orbit.dist * ce * Math.sin(orbit.az),
+        );
+        camera.lookAt(0, 0, 0);
+        const c = camera.position.clone().normalize();
+        clipPlane.normal.copy(c).negate();
+        clipPlane.constant = G.size * 0.08;
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(frame);
+    }
+    function resize3D() {
+      if (!renderer) return;
+      const el = $("#viewer"),
+        w = el.clientWidth,
+        h = el.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    function bindOrbit(canvas) {
+      const pointers = new Map();
+      let start = null,
+        moved = 0,
+        pinch0 = 0,
+        dist0 = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          start = { x: e.clientX, y: e.clientY };
+          moved = 0;
+          canvas.style.cursor = "grabbing";
+        }
+        if (pointers.size === 2) {
+          const [a, b] = [...pointers.values()];
+          pinch0 = Math.hypot(a.x - b.x, a.y - b.y);
+          dist0 = orbit.dist;
+          moved = 99;
+        }
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        const p = pointers.get(e.pointerId);
+        if (!p) return;
+        const dx = e.clientX - p.x,
+          dy = e.clientY - p.y;
+        p.x = e.clientX;
+        p.y = e.clientY;
+        if (pointers.size === 1) {
+          moved += Math.abs(dx) + Math.abs(dy);
+          orbit.az += dx * 0.006;
+          orbit.el = Math.max(-1.35, Math.min(1.35, orbit.el + dy * 0.006));
+        } else if (pointers.size === 2) {
+          const [a, b] = [...pointers.values()],
+            dd = Math.hypot(a.x - b.x, a.y - b.y);
+          if (pinch0 > 0)
+            orbit.dist = Math.max(
+              G.size * 1.2,
+              Math.min(G.size * 8, (dist0 * pinch0) / dd),
+            );
+        }
+      });
+      const end = (e) => {
+        const wasSingle = pointers.size === 1;
+        pointers.delete(e.pointerId);
+        canvas.style.cursor = "grab";
+        if (wasSingle && moved < 6 && e.type === "pointerup") pick(e);
+      };
+      canvas.addEventListener("pointerup", end);
+      canvas.addEventListener("pointercancel", end);
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          orbit.dist = Math.max(
+            G.size * 1.2,
+            Math.min(G.size * 8, orbit.dist * Math.exp(e.deltaY * 0.001)),
+          );
+        },
+        { passive: false },
+      );
+    }
+    const ray = window.THREE ? new THREE.Raycaster() : null;
+    function pick(e) {
+      if (!renderer || !floorMesh) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ndc = new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1,
+      );
+      ray.setFromCamera(ndc, camera);
+      const c = camera.position.clone().normalize(),
+        k = G.size * 0.08;
+      const hit = ray
+        .intersectObject(floorMesh)
+        .find((h) => h.point.dot(c) <= k && h.uv);
+      if (hit)
+        tap({ x: hit.uv.x * G.W, y: G.ymin + hit.uv.y * (G.ymax - G.ymin) });
+    }
+
+    /* ---------- Orchestration ---------- */
+    let raf3d = 0;
+    function schedule3D() {
+      if (raf3d) return;
+      raf3d = requestAnimationFrame(() => {
+        raf3d = 0;
+        build3D();
+      });
+    }
+    function renderDynamic() {
+      updateTexts();
+      drawMap();
+      update3DMarkers();
+      updateReadout();
+      drawRose();
+      drawDesignSpace();
+    }
+    function renderAll(rebuild3D) {
+      PAL = readPalette();
+      updateTexts();
+      updateLegend();
+      drawMap();
+      if (rebuild3D) schedule3D();
+      else update3DMarkers();
+      updateReadout();
+      drawRose();
+      drawDesignSpace();
+      drawShield();
+    }
+
+    function setDesign(key) {
+      state.design = key;
+      const d = cur();
+      G = makeGeom(d);
+      state.rpm = d.designRpm;
+      state.A = { ...SAMPLE[key].A };
+      state.B = { ...SAMPLE[key].B };
+      state.next = "A";
+      state.last = "A";
+      renderAll(true);
+    }
+    document
+      .querySelectorAll("#seg-design button")
+      .forEach((b) =>
+        b.addEventListener("click", () => setDesign(b.dataset.v)),
+      );
+    document.querySelectorAll("#seg-speed button").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.speed = parseFloat(b.dataset.v);
+        renderDynamic();
+      }),
+    );
+    document.querySelectorAll("#seg-mode button").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.mode = b.dataset.v;
+        renderAll(true);
+      }),
+    );
+    $("#rpm").addEventListener("input", (e) => {
+      state.rpm = parseFloat(e.target.value);
+      if (state.mode === "grav") {
+        drawMap();
+        schedule3D();
+      }
+      updateTexts();
+      updateReadout();
+      drawRose();
+      drawDesignSpace();
+    });
+    $("#rpm-reset").addEventListener("click", () => {
+      state.rpm = cur().designRpm;
+      renderAll(state.mode === "grav");
+    });
+    $("#spin-toggle").addEventListener("click", () => {
+      state.spinning = !state.spinning;
+      updateTexts();
+    });
+    $("#clear-route").addEventListener("click", () => {
+      state.A = null;
+      state.B = null;
+      state.next = "A";
+      state.last = "A";
+      renderDynamic();
+    });
+
+    // Theme changes: re-read tokens and recolor everything
+    const onTheme = () => renderAll(true);
+    try {
+      matchMedia("(prefers-color-scheme: dark)").addEventListener(
+        "change",
+        onTheme,
+      );
+    } catch (_) {}
+    new MutationObserver(onTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    // Resizing
+    let rzT = 0;
+    new ResizeObserver(() => {
+      clearTimeout(rzT);
+      rzT = setTimeout(() => {
+        resize3D();
+        drawMap();
+      }, 60);
+    }).observe(document.querySelector(".wrap"));
+
+    // Boot
+    try {
+      init3D();
+    } catch (err) {
+      $("#viewer").insertAdjacentHTML(
+        "beforeend",
+        `<div class="fallback">The 3D view could not start (${String(err.message || err)}). The map and other figures still work.</div>`,
+      );
+      $("#viewer-note").hidden = true;
+    }
+    setDesign("kalpana");
+    resize3D();
+  })();
+</script>
+
+</body></html>

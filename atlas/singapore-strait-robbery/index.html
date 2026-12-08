@@ -1,0 +1,3040 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--
+METADATA (for site index)
+Title: Ship Robbery Hotspots - Singapore Strait
+Date: 2026-11-24
+Theme: GEOINT / OSINT. Event-pattern analysis of armed robbery against ships from open reporting.
+Summary: All 28 robberies against ships reported in the Straits of Malacca and Singapore from 1 Jan to 10 Nov 2026, mapped from ReCAAP's published positions. Night boardings of bulk carriers and tankers moved about 18 km west-northwest after June, from off Pulau Cula to off Pulau Iyu Kecil.
+Data sources: ReCAAP ISC List of Incidents for 2026; ReCAAP ISC Half Year Report press release (14 Jul 2026); ReCAAP ISC Annual Report 2025; Baird Maritime (12 Nov 2026); Safety4Sea (11 Nov 2026). All read 24 Nov 2026.
+Confidence headline: High that 2026 incidents run at about a quarter of the 2025 rate and split into two patterns by ship type and time of day. Moderate that the deep-draft hotspot moved west after June (6 incidents since July).
+Data layer: one GeoJSON FeatureCollection in the script element with id "geo-data" (search for "DATA BLOCK"). Replace it to update the map, chart and table.
+-->
+<meta name="claude:viewport-fit-sides" content="cover" />
+<title>Ship Robbery Hotspots - Singapore Strait</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+<style>
+    /* Leaflet 1.9.4 base styles, inlined. Leaflet's JavaScript loads from cdnjs. */
+  /* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+
+</style>
+<style>
+  /* ---------------------------------------------------------------
+   PAGE STYLES. Everything is scoped under .geo-piece so the page
+   can be pasted into another site without restyling it.
+   Layout: one reading column; the map runs the full column width,
+   with toggles, legend and a locator inset beneath it.
+   --------------------------------------------------------------- */
+  .geo-piece {
+    --bg: #eef1f2; /* chart paper */
+    --fg: #13232b; /* chart ink */
+    --muted: #56666e;
+    --rule: #c7d0d4;
+    --panel: #e1e7e9;
+    --deep: #b8431f; /* bulk carrier and tanker boardings */
+    --tow: #1b6b73; /* tug and barge boardings */
+    --f-display:
+      "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --f-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --f-data: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    box-sizing: border-box;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-text-size-adjust: 100%;
+    min-height: 100vh;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .geo-piece {
+      --bg: #10181c;
+      --fg: #dfe7ea;
+      --muted: #93a3aa;
+      --rule: #2a383e;
+      --panel: #172227;
+      --deep: #e2714d;
+      --tow: #55b3bb;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] .geo-piece {
+    --bg: #10181c;
+    --fg: #dfe7ea;
+    --muted: #93a3aa;
+    --rule: #2a383e;
+    --panel: #172227;
+    --deep: #e2714d;
+    --tow: #55b3bb;
+    color-scheme: dark;
+  }
+  .geo-piece *,
+  .geo-piece *::before,
+  .geo-piece *::after {
+    box-sizing: border-box;
+  }
+  .geo-piece .gp-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  /* Type scale: condensed display for headings and figures, Source Sans for reading, mono for positions and counts */
+  .geo-piece h1,
+  .geo-piece h2,
+  .geo-piece h3 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: 0.005em;
+  }
+  .geo-piece h1 {
+    font-size: clamp(34px, 6.4vw, 54px);
+    line-height: 1.02;
+    max-width: 20ch;
+  }
+  .geo-piece h2 {
+    font-size: clamp(24px, 3.6vw, 30px);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .geo-piece h3 {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .geo-piece p {
+    margin: 0;
+  }
+  .geo-piece a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .geo-piece a:focus-visible,
+  .geo-piece button:focus-visible,
+  .geo-piece input:focus-visible {
+    outline: 2px solid var(--deep);
+    outline-offset: 2px;
+  }
+  .geo-piece .gp-kicker {
+    font-family: var(--f-data);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .geo-piece .gp-deck {
+    font-size: 19px;
+    line-height: 1.45;
+    max-width: 60ch;
+    margin-top: 14px;
+  }
+  .geo-piece .gp-section {
+    margin-top: 44px;
+    min-width: 0;
+  }
+  .geo-piece .gp-note {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 70ch;
+    margin-bottom: 12px;
+  }
+
+  /* Figures strip: the four numbers the page rests on */
+  .geo-piece .gp-figs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 28px;
+    border-top: 2px solid var(--fg);
+    border-bottom: 1px solid var(--rule);
+  }
+  .geo-piece .gp-fig {
+    padding: 12px 16px 14px 0;
+    min-width: 0;
+  }
+  .geo-piece .gp-fig + .gp-fig {
+    padding-left: 16px;
+    border-left: 1px solid var(--rule);
+  }
+  .geo-piece .gp-fig b {
+    display: block;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .geo-piece .gp-fig span {
+    display: block;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  @media (max-width: 720px) {
+    .geo-piece .gp-figs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .geo-piece .gp-fig:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .geo-piece .gp-fig:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  /* Map frame */
+  .geo-piece .gp-map {
+    width: 100%;
+    max-width: 100%;
+    height: min(70vh, 600px);
+    min-height: 380px;
+    border: 1px solid var(--rule);
+    background: #dfe6e8;
+  }
+  .geo-piece .gp-fallback {
+    padding: 16px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .geo-piece .gp-under {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 200px;
+    gap: 28px;
+    margin-top: 18px;
+  }
+  @media (max-width: 860px) {
+    .geo-piece .gp-under {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .geo-piece .gp-under {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-under > * {
+    min-width: 0;
+  }
+  .geo-piece .gp-lbl {
+    font-family: var(--f-data);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding: 0;
+  }
+  .geo-piece fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .geo-piece .gp-checks {
+    display: grid;
+    gap: 6px;
+  }
+  .geo-piece .gp-checks label,
+  .geo-piece .gp-seg label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    cursor: pointer;
+  }
+  .geo-piece .gp-checks input,
+  .geo-piece .gp-seg input {
+    accent-color: var(--deep);
+    margin: 0;
+  }
+  .geo-piece .gp-seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 14px;
+  }
+
+  /* Legend swatches use the fixed map colours so they match the drawn symbols */
+  .geo-piece .gp-legend {
+    display: grid;
+    gap: 9px;
+  }
+  .geo-piece .gp-leg {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .geo-piece .gp-sw {
+    display: block;
+    width: 34px;
+    height: 20px;
+    position: relative;
+  }
+  .geo-piece .gp-sw::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+  }
+  .geo-piece .sw-deep::before {
+    left: 10px;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #b8431f;
+    border: 1.5px solid #13232b;
+  }
+  .geo-piece .sw-deep-old::before {
+    left: 10px;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(184, 67, 31, 0.38);
+    border: 1px solid #b8431f;
+  }
+  .geo-piece .sw-tow::before {
+    left: 10px;
+    top: 3px;
+    width: 13px;
+    height: 13px;
+    background: #1b6b73;
+    border: 1.5px solid #13232b;
+    transform: rotate(45deg);
+  }
+  .geo-piece .sw-cen::before {
+    left: 7px;
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #13232b;
+    background: transparent;
+  }
+  .geo-piece .sw-shift::before {
+    left: 0;
+    top: 9px;
+    width: 34px;
+    height: 0;
+    border-top: 2px dashed #13232b;
+  }
+  .geo-piece .sw-sd::before {
+    left: 3px;
+    top: 0;
+    width: 26px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px dashed #56666e;
+    background: rgba(19, 35, 43, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .geo-piece .sw-cen::before,
+    :root:not([data-theme="light"]) .geo-piece .sw-shift::before {
+      border-color: #dfe7ea;
+    }
+    :root:not([data-theme="light"]) .geo-piece .sw-deep::before,
+    :root:not([data-theme="light"]) .geo-piece .sw-tow::before {
+      border-color: #dfe7ea;
+    }
+  }
+  :root[data-theme="dark"] .geo-piece .sw-cen::before,
+  :root[data-theme="dark"] .geo-piece .sw-shift::before,
+  :root[data-theme="dark"] .geo-piece .sw-deep::before,
+  :root[data-theme="dark"] .geo-piece .sw-tow::before {
+    border-color: #dfe7ea;
+  }
+  .geo-piece .gp-locator {
+    width: 100%;
+    height: 170px;
+    border: 1px solid var(--rule);
+    background: #dfe6e8;
+  }
+  .geo-piece .gp-cap {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Leaflet overrides, scoped */
+  .geo-piece .leaflet-container {
+    font-family: var(--f-body);
+  }
+  .geo-piece .leaflet-control-attribution {
+    font-size: 10.5px;
+    background: rgba(238, 241, 242, 0.88);
+    color: #13232b;
+  }
+  .geo-piece .leaflet-control-attribution a {
+    color: #13232b;
+  }
+  .geo-piece .leaflet-control-scale-line {
+    font-family: var(--f-data);
+    font-size: 10.5px;
+    background: rgba(238, 241, 242, 0.88);
+    color: #13232b;
+    border-color: #13232b;
+  }
+  .geo-piece .leaflet-bar a {
+    color: #13232b;
+  }
+  .geo-piece .leaflet-popup-content-wrapper,
+  .geo-piece .leaflet-popup-tip {
+    border-radius: 0;
+    background: #f6f8f8;
+    color: #13232b;
+  }
+  .geo-piece .leaflet-popup-content {
+    margin: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    width: min(290px, 70vw) !important;
+  }
+  .geo-piece .leaflet-popup-content p {
+    margin: 0 0 5px;
+  }
+  .geo-piece .gp-pop-t {
+    font-family: var(--f-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 4px !important;
+  }
+  .geo-piece .gp-pop-m {
+    font-family: var(--f-data);
+    font-size: 11.5px;
+    color: #56666e;
+  }
+  .geo-piece .gp-maplabel {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    font-family: var(--f-data);
+    font-size: 11px;
+    color: #13232b;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff;
+  }
+  .geo-piece .gp-maplabel::before {
+    display: none;
+  }
+
+  /* Findings */
+  .geo-piece .gp-find {
+    display: grid;
+    gap: 0;
+    border-top: 2px solid var(--fg);
+  }
+  .geo-piece .gp-f {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .geo-piece .gp-f-n {
+    font-family: var(--f-display);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--deep);
+  }
+  .geo-piece .gp-f h3 {
+    margin-bottom: 4px;
+  }
+  .geo-piece .gp-f p {
+    max-width: 68ch;
+  }
+  .geo-piece .gp-f p + p {
+    margin-top: 6px;
+  }
+
+  /* Monthly chart */
+  .geo-piece .gp-chart {
+    width: 100%;
+    max-width: 720px;
+    overflow-x: auto;
+  }
+  .geo-piece .gp-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 460px;
+  }
+  .geo-piece .gp-chart text {
+    font-family: var(--f-data);
+    font-size: 11px;
+    fill: var(--muted);
+  }
+  .geo-piece .gp-chart .v {
+    fill: var(--fg);
+  }
+
+  /* Incident table */
+  .geo-piece .gp-tbl {
+    overflow-x: auto;
+    border-top: 2px solid var(--fg);
+    min-width: 0;
+  }
+  .geo-piece .gp-tbl table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .geo-piece .gp-tbl th {
+    font-family: var(--f-data);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: bottom;
+  }
+  .geo-piece .gp-tbl td {
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .geo-piece .gp-tbl td.m {
+    font-family: var(--f-data);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .geo-piece .gp-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .geo-piece .gp-dia {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+
+  /* Method and sources */
+  .geo-piece .gp-method {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 40px;
+  }
+  @media (max-width: 760px) {
+    .geo-piece .gp-method {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-method > div {
+    min-width: 0;
+  }
+  .geo-piece .gp-method ol,
+  .geo-piece .gp-method ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .geo-piece .gp-method li {
+    margin-bottom: 6px;
+  }
+  .geo-piece .gp-method p {
+    font-size: 14px;
+  }
+  .geo-piece .gp-method p + p {
+    margin-top: 8px;
+  }
+  .geo-piece .gp-btn {
+    font: inherit;
+    font-size: 14px;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid var(--fg);
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  .geo-piece .gp-btn:hover {
+    background: var(--panel);
+  }
+  .geo-piece .gp-dl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 14px;
+  }
+  .geo-piece .gp-msg {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .geo-piece .gp-foot {
+    margin-top: 44px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .geo-piece * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="geo-piece">
+  <main class="gp-wrap">
+    <header>
+      <p class="gp-kicker">
+        GEOINT / open-source event pattern &middot; Singapore Strait &middot;
+        Armed robbery against ships
+      </p>
+      <h1>Ship robbery hotspots in the Singapore Strait, 2026</h1>
+      <p class="gp-deck">
+        28 boardings reported from 1 January to 10 November 2026, each placed at
+        the position ReCAAP published. After June, night boardings of bulk
+        carriers and tankers moved about 18 km west, from off Pulau Cula to off
+        Pulau Iyu Kecil.
+      </p>
+      <div class="gp-figs" aria-label="Key figures">
+        <div class="gp-fig">
+          <b>28</b><span>incidents, 1 Jan to 10 Nov 2026</span>
+        </div>
+        <div class="gp-fig">
+          <b>108</b><span>incidents in the same straits in all of 2025</span>
+        </div>
+        <div class="gp-fig">
+          <b>26</b
+          ><span>in the eastbound lane of the traffic separation scheme</span>
+        </div>
+        <div class="gp-fig">
+          <b>18.3 km</b
+          ><span
+            >shift of the deep-draft boarding centre, Jan&ndash;Jun to
+            Jul&ndash;Nov</span
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+       MAP
+       ============================================================ -->
+    <section class="gp-section" aria-labelledby="gp-map-h">
+      <h2 id="gp-map-h">Incident positions</h2>
+      <p class="gp-note">
+        Extent 1.04 to 1.29 N, 103.42 to 104.16 E. Click a symbol for the ship,
+        time and what was taken. Turn on seamarks to see the traffic separation
+        lanes the boardings sit in.
+      </p>
+      <div
+        id="gp-map"
+        class="gp-map"
+        role="region"
+        aria-label="Map of 2026 robbery incidents in the Singapore Strait"
+      ></div>
+      <p id="gp-fallback" class="gp-fallback" hidden>
+        The map library did not load, so the map cannot be drawn. The table
+        below holds every record.
+      </p>
+
+      <div class="gp-under">
+        <div>
+          <fieldset>
+            <legend class="gp-lbl">Layers</legend>
+            <div class="gp-checks">
+              <label
+                ><input type="checkbox" id="gp-t-deep" checked /> Bulk carrier
+                and tanker boardings</label
+              >
+              <label
+                ><input type="checkbox" id="gp-t-tow" checked /> Tug and barge
+                boardings</label
+              >
+              <label
+                ><input type="checkbox" id="gp-t-cen" checked /> Mean centres
+                and shift</label
+              >
+              <label
+                ><input type="checkbox" id="gp-t-sea" /> Seamarks and lanes
+                (OpenSeaMap)</label
+              >
+              <label
+                ><input type="checkbox" id="gp-t-lbl" checked /> Date
+                labels</label
+              >
+            </div>
+          </fieldset>
+          <fieldset class="gp-seg">
+            <legend class="gp-lbl">Period</legend>
+            <label
+              ><input
+                type="radio"
+                name="gp-per"
+                id="gp-p-all"
+                value="all"
+                checked
+              />
+              All 2026</label
+            >
+            <label
+              ><input type="radio" name="gp-per" id="gp-p-h1" value="Jan-Jun" />
+              Jan&ndash;Jun</label
+            >
+            <label
+              ><input type="radio" name="gp-per" id="gp-p-h2" value="Jul-Nov" />
+              Jul&ndash;Nov</label
+            >
+          </fieldset>
+          <fieldset class="gp-seg">
+            <legend class="gp-lbl">Basemap</legend>
+            <label
+              ><input
+                type="radio"
+                name="gp-base"
+                id="gp-b-pos"
+                value="positron"
+                checked
+              />
+              Light (CARTO)</label
+            >
+            <label
+              ><input type="radio" name="gp-base" id="gp-b-ocn" value="ocean" />
+              Ocean (Esri)</label
+            >
+          </fieldset>
+        </div>
+
+        <div class="gp-legend" aria-label="Legend">
+          <p class="gp-lbl">Legend</p>
+          <div class="gp-leg">
+            <span class="gp-sw sw-deep"></span>
+            <p>
+              <strong>Bulk carrier or tanker, Jul&ndash;Nov.</strong> Boarded
+              underway, at night.
+            </p>
+          </div>
+          <div class="gp-leg">
+            <span class="gp-sw sw-deep-old"></span>
+            <p>
+              <strong>Bulk carrier or tanker, Jan&ndash;Jun.</strong> Same
+              pattern, earlier period.
+            </p>
+          </div>
+          <div class="gp-leg">
+            <span class="gp-sw sw-tow"></span>
+            <p>
+              <strong>Tug and towed barge.</strong> Mostly daylight scrap metal
+              theft.
+            </p>
+          </div>
+          <div class="gp-leg">
+            <span class="gp-sw sw-cen"></span>
+            <p>
+              <strong>Mean centre</strong> of bulk carrier and tanker boardings
+              for each period. Derived.
+            </p>
+          </div>
+          <div class="gp-leg">
+            <span class="gp-sw sw-sd"></span>
+            <p>
+              <strong>Standard distance</strong> around each centre: 6.7 km
+              (Jan&ndash;Jun), 6.0 km (Jul&ndash;Nov).
+            </p>
+          </div>
+          <div class="gp-leg">
+            <span class="gp-sw sw-shift"></span>
+            <p>
+              <strong>Shift</strong> between the two centres: 18.3 km (9.9 nm),
+              bearing 298&deg; true.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <p class="gp-lbl">Locator</p>
+          <div
+            id="gp-loc"
+            class="gp-locator"
+            role="img"
+            aria-label="Locator map: the study area sits between Singapore and the Riau Islands of Indonesia"
+          ></div>
+          <p class="gp-cap">
+            Box marks the main map extent, south of Singapore.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       FINDINGS
+       ============================================================ -->
+    <section class="gp-section" aria-labelledby="gp-find-h">
+      <h2 id="gp-find-h">Findings</h2>
+      <div class="gp-find">
+        <article class="gp-f">
+          <div class="gp-f-n">1</div>
+          <div>
+            <h3>The 2026 rate is about a quarter of 2025's</h3>
+            <p>
+              ReCAAP counted 108 incidents in the Straits of Malacca and
+              Singapore in 2025, the highest annual figure in its 2007 to 2025
+              series. The first half of 2026 had 21, against 80 a year earlier,
+              a 74% fall. January to September had 23 against 97.
+            </p>
+            <p>
+              The fall follows arrests by Indonesian authorities in July and
+              August 2025. ReCAAP's annual report counts 94 incidents before
+              those arrests and 14 after them in 2025.
+            </p>
+          </div>
+        </article>
+        <article class="gp-f">
+          <div class="gp-f-n">2</div>
+          <div>
+            <h3>Two patterns, separated by ship type, clock and place</h3>
+            <p>
+              All 21 bulk carrier and tanker boardings happened in darkness,
+              between 21:25 and 05:03 local time, on ships underway in the
+              western half of the strait. Perpetrators went to the engine room
+              or steering gear room, and engine spares were the usual loss.
+            </p>
+            <p>
+              Six of the seven tug and barge boardings happened in daylight,
+              10:00 to 16:30. Five of the seven were off Nongsa Point on Batam,
+              at the eastern end. People in sampans came alongside slow tows and
+              took scrap metal from the barge. The same tug and barge names
+              recur: LKH 2882 was boarded three times.
+            </p>
+          </div>
+        </article>
+        <article class="gp-f">
+          <div class="gp-f-n">3</div>
+          <div>
+            <h3>The deep-draft hotspot moved west after June</h3>
+            <p>
+              From January to June, 14 of 15 bulk carrier and tanker boardings
+              were referenced to Pulau Cula, 12 of those 14 within 7 nm of it. From
+              July to 10 November, 5 of 6 were referenced to Pulau Iyu Kecil or
+              the Malacca approach. The mean centre moved 18.3 km on a bearing
+              of 298&deg;. Each cluster is tight, with a standard distance of 6
+              to 7 km, so the two groups barely overlap.
+            </p>
+            <p>
+              Six incidents is a small sample. The shift is clear in the
+              positions, but open sources do not say why it happened.
+            </p>
+          </div>
+        </article>
+        <article class="gp-f">
+          <div class="gp-f-n">4</div>
+          <div>
+            <h3>Three boardings in nine days in early November</h3>
+            <p>
+              Star Calypso (2 Nov), APJ Priti 2 (4 Nov) and Salsa (10 Nov) were
+              boarded within 5 nm of each other. APJ Priti 2 and Salsa were 0.6
+              nm apart. ReCAAP issued an alert on 11 November asking littoral
+              states to increase patrols and ships to keep a sharp lookout at
+              night. No later incident appears in the sources read up to 24
+              November.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       MONTHLY CHART (drawn from the data block)
+       ============================================================ -->
+    <section class="gp-section" aria-labelledby="gp-chart-h">
+      <h2 id="gp-chart-h">Incidents by month, 2026</h2>
+      <p class="gp-note">
+        Counts from the data block. November covers 1 to 10 November only. For
+        scale, 2025 averaged 9 a month.
+      </p>
+      <div
+        class="gp-chart"
+        id="gp-chart"
+        role="img"
+        aria-label="Bar chart of incidents by month in 2026, split by ship type"
+      ></div>
+    </section>
+
+    <!-- ============================================================
+       INCIDENT TABLE (built from the data block)
+       ============================================================ -->
+    <section class="gp-section" aria-labelledby="gp-tbl-h">
+      <h2 id="gp-tbl-h">Incident record</h2>
+      <p class="gp-note">
+        Positions are as published, in degrees and decimal minutes. Times are
+        local (UTC+8). CAT is ReCAAP's severity category, from 1 (most serious)
+        to 4. The table scrolls sideways on narrow screens.
+      </p>
+      <div class="gp-tbl">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Time</th>
+              <th scope="col">Ship</th>
+              <th scope="col">Position</th>
+              <th scope="col">Location</th>
+              <th scope="col">CAT</th>
+              <th scope="col">What happened</th>
+            </tr>
+          </thead>
+          <tbody id="gp-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       METHOD AND SOURCES
+       ============================================================ -->
+    <section class="gp-section" aria-labelledby="gp-method-h">
+      <h2 id="gp-method-h">Method and sources</h2>
+      <div class="gp-method">
+        <div>
+          <h3>Sources (read 24 Nov 2026)</h3>
+          <ul>
+            <li>
+              <a
+                href="https://recaap.org/resources/ck/files/Number%20of%20Incidents/2026/List%20of%20Incidents%20for%202026.pdf"
+                target="_blank"
+                rel="noopener"
+                >ReCAAP ISC, List of Incidents for 2026</a
+              >. Positions, dates, times, ship names, categories. Latest entry
+              10 Nov 2026.
+            </li>
+            <li>
+              <a
+                href="https://www.recaap.org/resources/ck/files/news/2026/Press%20release%20-%20ReCAAP%20ISC%20Half%20Year%20Report%20(Jan%20-%20Jun%202026)%20-%20final.pdf"
+                target="_blank"
+                rel="noopener"
+                >ReCAAP ISC, Half Year Report press release</a
+              >, 14 Jul 2026. H1 totals.
+            </li>
+            <li>
+              <a
+                href="https://recaap.org/resources/ck/files/reports/annual/ReCAAP%20ISC%20Annual%20Report%202025.pdf"
+                target="_blank"
+                rel="noopener"
+                >ReCAAP ISC, Annual Report 2025</a
+              >. 2025 totals and arrest timing.
+            </li>
+            <li>
+              <a
+                href="https://www.bairdmaritime.com/security/incidents/piracy/singapore-strait-robberies-prompt-alert"
+                target="_blank"
+                rel="noopener"
+                >Baird Maritime</a
+              >, 12 Nov 2026. November alert, Jan&ndash;Sep comparison.
+            </li>
+            <li>
+              <a
+                href="https://safety4sea.com/recaap-isc-warns-of-renewed-sea-robbery-incidents-in-singapore-strait/"
+                target="_blank"
+                rel="noopener"
+                >Safety4Sea</a
+              >, 11 Nov 2026. Alert wording.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Processing</h3>
+          <ol>
+            <li>
+              Kept every row the incident list labels Straits of Malacca &amp;
+              Singapore: 28 of 56 Asian incidents.
+            </li>
+            <li>
+              Converted positions from degrees and decimal minutes to decimal
+              degrees (deg + min/60). No positions were moved or snapped.
+            </li>
+            <li>
+              Grouped incidents by the reference island ReCAAP names in each
+              description, not by a drawn boundary.
+            </li>
+            <li>
+              Mean centres are the arithmetic mean of longitude and latitude. At
+              1&deg; N the distortion from averaging degrees is negligible at
+              this extent.
+            </li>
+            <li>
+              Distances use the haversine formula, Earth radius 6,371.0088 km. 1
+              nm = 1.852 km.
+            </li>
+            <li>
+              Darkness is 20:00 to 05:59 local, as in ReCAAP's 2025 annual
+              report.
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h3>Coordinate reference</h3>
+          <p>
+            Data: WGS 84 geographic coordinates (EPSG:4326), as published by
+            ReCAAP. Display: Web Mercator (EPSG:3857) tiles. The scale bar is
+            true only at the map centre, though at this latitude Mercator scale
+            error is under 0.02%.
+          </p>
+          <p>
+            Basemaps: CARTO Positron on OpenStreetMap data, and Esri World Ocean
+            Base. Seamarks: OpenSeaMap overlay. Leaflet 1.9.4.
+          </p>
+        </div>
+        <div>
+          <h3>Data product</h3>
+          <p>
+            One GeoJSON FeatureCollection: 28 incident points, 2 derived centres
+            and 1 shift line. Incident properties carry ReCAAP's serial number
+            so each row can be traced back to the source list.
+          </p>
+          <div class="gp-dl">
+            <button type="button" class="gp-btn" id="gp-dl">
+              Download GeoJSON
+            </button>
+            <button type="button" class="gp-btn" id="gp-copy">
+              Copy GeoJSON
+            </button>
+            <span class="gp-msg" id="gp-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="gp-foot">
+      Eric Atkinson &middot; ehtkinsons.net &middot; Compiled 24 Nov 2026 from
+      open reporting. Ship names are as published by ReCAAP. No crew, owner or
+      private person is identified or profiled.
+    </p>
+  </main>
+</div>
+
+<!-- ================================================================
+     DATA BLOCK
+     One GeoJSON FeatureCollection. Replace the contents of this
+     script element to update the map, chart and table.
+     ================================================================ -->
+<script type="application/geo+json" id="geo-data">
+  {
+ "type": "FeatureCollection",
+ "name": "soms_aras_2026",
+ "crs_note": "WGS84 (EPSG:4326), decimal degrees, converted from degrees-decimal-minutes as published",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.07883,
+     1.26067
+    ]
+   },
+   "properties": {
+    "recaap_sn": 55,
+    "date": "2026-01-05",
+    "time_local": "1350",
+    "ship": "HK Tug 9 & LKH 7887",
+    "ship_type": "Tug and barge",
+    "ship_class": "tug",
+    "position_as_published": "1\u00b0 15.64' N, 104\u00b0 4.73' E",
+    "location": "Approx. 4.1 nm off Pulau Nongsa Beacon, eastbound TSS lane",
+    "category": 4,
+    "summary": "About six perpetrators from three sampans; scrap metal stolen; no injuries",
+    "zone": "Off Batam (Nongsa) / precautionary area",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": false,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.10317,
+     1.26067
+    ]
+   },
+   "properties": {
+    "recaap_sn": 53,
+    "date": "2026-01-16",
+    "time_local": "1335",
+    "ship": "HK Tug 8 & LKH 2882",
+    "ship_type": "Tug and barge",
+    "ship_class": "tug",
+    "position_as_published": "1\u00b0 15.64' N, 104\u00b0 6.19' E",
+    "location": "Approx. 3.8 nm off Pulau Nongsa Beacon, eastbound TSS lane",
+    "category": 4,
+    "summary": "About five perpetrators from a sampan taking scrap metal; no injuries",
+    "zone": "Off Batam (Nongsa) / precautionary area",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": false,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.68133,
+     1.0725
+    ]
+   },
+   "properties": {
+    "recaap_sn": 52,
+    "date": "2026-01-17",
+    "time_local": "0354",
+    "ship": "Empress Zonda",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 4.35' N, 103\u00b0 40.88' E",
+    "location": "Approx. 2.6 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Six perpetrators with knives at steering gear room; engine spares stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.15367,
+     1.26633
+    ]
+   },
+   "properties": {
+    "recaap_sn": 51,
+    "date": "2026-01-19",
+    "time_local": "1455",
+    "ship": "Hub 21 & Manyplus 5",
+    "ship_type": "Tug and barge",
+    "ship_class": "tug",
+    "position_as_published": "1\u00b0 15.98' N, 104\u00b0 9.22' E",
+    "location": "Approx. 6 nm off Pulau Nongsa, eastbound TSS lane",
+    "category": 4,
+    "summary": "Three perpetrators from three sampans taking scrap metal; no injuries",
+    "zone": "Off Batam (Nongsa) / precautionary area",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": false,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.65533,
+     1.04117
+    ]
+   },
+   "properties": {
+    "recaap_sn": 46,
+    "date": "2026-02-27",
+    "time_local": "0234",
+    "ship": "Taz",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 2.47' N, 103\u00b0 39.32' E",
+    "location": "Approx. 3.2 nm off Pulau Cula, eastbound TSS lane",
+    "category": 2,
+    "summary": "Five perpetrators, one with knife; crew mobile phone stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.55,
+     1.0955
+    ]
+   },
+   "properties": {
+    "recaap_sn": 45,
+    "date": "2026-02-28",
+    "time_local": "0248",
+    "ship": "Nord Auriga",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 5.73' N, 103\u00b0 33' E",
+    "location": "Approx. 13.2 nm off Pulau Cula, eastbound TSS lane",
+    "category": 4,
+    "summary": "Three unarmed perpetrators on board; nothing stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.67,
+     1.03833
+    ]
+   },
+   "properties": {
+    "recaap_sn": 44,
+    "date": "2026-03-07",
+    "time_local": "0300",
+    "ship": "Ocean Radiance",
+    "ship_type": "LPG tanker",
+    "ship_class": "tanker",
+    "position_as_published": "1\u00b0 2.3' N, 103\u00b0 40.2' E",
+    "location": "Approx. 2.38 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Seven perpetrators with knives in engine room; no confrontation; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.6,
+     1.06667
+    ]
+   },
+   "properties": {
+    "recaap_sn": 43,
+    "date": "2026-03-18",
+    "time_local": "0130",
+    "ship": "Darya Tiana",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 4' N, 103\u00b0 36' E",
+    "location": "Approx. 6.5 nm off Pulau Cula, eastbound TSS lane",
+    "category": 4,
+    "summary": "Four unarmed perpetrators at starboard gangway; nothing stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.62833,
+     1.04833
+    ]
+   },
+   "properties": {
+    "recaap_sn": 41,
+    "date": "2026-03-19",
+    "time_local": "0345",
+    "ship": "Aristoteles Graecia",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 2.9' N, 103\u00b0 37.7' E",
+    "location": "Approx. 5.1 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Four perpetrators, one with long knife, in engine room; engine spares stolen; crew safe",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.62767,
+     1.06017
+    ]
+   },
+   "properties": {
+    "recaap_sn": 42,
+    "date": "2026-03-19",
+    "time_local": "0155",
+    "ship": "Hellasship",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 3.61' N, 103\u00b0 37.66' E",
+    "location": "Approx. 5.7 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Four perpetrators with long knives in steering gear room; one crew member minor head laceration; nothing stolen",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.66167,
+     1.05
+    ]
+   },
+   "properties": {
+    "recaap_sn": 39,
+    "date": "2026-04-09",
+    "time_local": "0340",
+    "ship": "Lowlands Island",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 3' N, 103\u00b0 39.7' E",
+    "location": "Approx. 3 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Four perpetrators with knife and gun-like object in engine room; engine spares stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.088,
+     1.25533
+    ]
+   },
+   "properties": {
+    "recaap_sn": 38,
+    "date": "2026-04-13",
+    "time_local": "2144",
+    "ship": "HK Tug 8 & LKH 2882",
+    "ship_type": "Tug and barge",
+    "ship_class": "tug",
+    "position_as_published": "1\u00b0 15.32' N, 104\u00b0 5.28' E",
+    "location": "Approx. 3 nm off Pulau Nongsa, eastbound TSS lane",
+    "category": 4,
+    "summary": "About two unarmed perpetrators from a sampan; scrap metal stolen; no injuries",
+    "zone": "Off Batam (Nongsa) / precautionary area",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.47717,
+     1.13717
+    ]
+   },
+   "properties": {
+    "recaap_sn": 35,
+    "date": "2026-04-19",
+    "time_local": "1000",
+    "ship": "MTT Tahan & MTT Tioman",
+    "ship_type": "Tug and barge",
+    "ship_class": "tug",
+    "position_as_published": "1\u00b0 8.23' N, 103\u00b0 28.63' E",
+    "location": "Northeast of Pulau Karimun Besar, eastbound TSS lane",
+    "category": 4,
+    "summary": "Two unarmed perpetrators on the barge; mooring ropes and container goods stolen; no injuries",
+    "zone": "Off Pulau Iyu Kecil / Karimun",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": false,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.15617,
+     1.29117
+    ]
+   },
+   "properties": {
+    "recaap_sn": 33,
+    "date": "2026-04-20",
+    "time_local": "1630",
+    "ship": "HK Tug 3 & LKH 9889",
+    "ship_type": "Tug and barge",
+    "ship_class": "tug",
+    "position_as_published": "1\u00b0 17.47' N, 104\u00b0 9.37' E",
+    "location": "Precautionary area of the TSS",
+    "category": 4,
+    "summary": "Two perpetrators from a sampan on the barge; scrap metal stolen; no injuries",
+    "zone": "Off Batam (Nongsa) / precautionary area",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": false,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.611,
+     1.06983
+    ]
+   },
+   "properties": {
+    "recaap_sn": 34,
+    "date": "2026-04-20",
+    "time_local": "0358",
+    "ship": "Aliado",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 4.19' N, 103\u00b0 36.66' E",
+    "location": "Approx. 6.3 nm off Pulau Cula, eastbound TSS lane",
+    "category": 4,
+    "summary": "One perpetrator in engine room; nothing stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.625,
+     1.05667
+    ]
+   },
+   "properties": {
+    "recaap_sn": 31,
+    "date": "2026-04-22",
+    "time_local": "0010",
+    "ship": "Taipan",
+    "ship_type": "Tanker",
+    "ship_class": "tanker",
+    "position_as_published": "1\u00b0 3.4' N, 103\u00b0 37.5' E",
+    "location": "Approx. 3.6 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Four perpetrators with knives in engine room; engine spares stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.625,
+     1.0575
+    ]
+   },
+   "properties": {
+    "recaap_sn": 28,
+    "date": "2026-05-13",
+    "time_local": "0130",
+    "ship": "Broompark",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 3.45' N, 103\u00b0 37.5' E",
+    "location": "Approx. 5.3 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "One perpetrator with knife in engine room workshop; nothing stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.67967,
+     1.06217
+    ]
+   },
+   "properties": {
+    "recaap_sn": 25,
+    "date": "2026-06-05",
+    "time_local": "0352",
+    "ship": "Star Luna",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 3.73' N, 103\u00b0 40.78' E",
+    "location": "Approx. 2.3 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Three perpetrators with knives and gun-like objects in engine room; engine spares missing; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.6985,
+     1.06933
+    ]
+   },
+   "properties": {
+    "recaap_sn": 26,
+    "date": "2026-06-05",
+    "time_local": "0228",
+    "ship": "Xing Hai He",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 4.16' N, 103\u00b0 41.91' E",
+    "location": "Approx. 1.9 nm off Pulau Cula, eastbound TSS lane",
+    "category": 4,
+    "summary": "Two unarmed perpetrators seen on deck; nothing stolen; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.73133,
+     1.09083
+    ]
+   },
+   "properties": {
+    "recaap_sn": 23,
+    "date": "2026-06-13",
+    "time_local": "0503",
+    "ship": "Gul Bano",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 5.45' N, 103\u00b0 43.88' E",
+    "location": "Approx. 3.2 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Four perpetrators in engine room, one with gun-like object; engine spares missing; no injuries",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.505,
+     1.1405
+    ]
+   },
+   "properties": {
+    "recaap_sn": 19,
+    "date": "2026-06-26",
+    "time_local": "0040",
+    "ship": "Maria D",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 8.43' N, 103\u00b0 30.3' E",
+    "location": "Approx. 9.7 nm off Pulau Iyu Kecil, eastbound TSS lane",
+    "category": 3,
+    "summary": "Five perpetrators with knife and gun-like object in engine room; engine spares stolen; no injuries",
+    "zone": "Off Pulau Iyu Kecil / Karimun",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jan-Jun",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.41833,
+     1.19667
+    ]
+   },
+   "properties": {
+    "recaap_sn": 16,
+    "date": "2026-07-05",
+    "time_local": "0500",
+    "ship": "PM Crown",
+    "ship_type": "Tanker",
+    "ship_class": "tanker",
+    "position_as_published": "1\u00b0 11.8' N, 103\u00b0 25.1' E",
+    "location": "Malacca Strait, transiting before Singapore arrival",
+    "category": 4,
+    "summary": "Spare store disturbed; turbocharger kits, bearing metal and piston rings missing; crew safe",
+    "zone": "Off Pulau Iyu Kecil / Karimun",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jul-Nov",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.5195,
+     1.13333
+    ]
+   },
+   "properties": {
+    "recaap_sn": 7,
+    "date": "2026-09-17",
+    "time_local": "0318",
+    "ship": "Mineral Kiku",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 8' N, 103\u00b0 31.17' E",
+    "location": "Approx. 10.7 nm off Pulau Iyu Kecil, eastbound TSS lane",
+    "category": 3,
+    "summary": "Four perpetrators with knives and gun-like objects in engine room; engine spares stolen; no injuries",
+    "zone": "Off Pulau Iyu Kecil / Karimun",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jul-Nov",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.45967,
+     1.16283
+    ]
+   },
+   "properties": {
+    "recaap_sn": 6,
+    "date": "2026-10-01",
+    "time_local": "0200",
+    "ship": "Star Aqua",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 9.77' N, 103\u00b0 27.58' E",
+    "location": "Approx. 6.6 nm off Pulau Iyu Kecil, eastbound TSS lane",
+    "category": 4,
+    "summary": "Four perpetrators in engine room workshop; nothing stolen; no injuries",
+    "zone": "Off Pulau Iyu Kecil / Karimun",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jul-Nov",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.01617,
+     1.24033
+    ]
+   },
+   "properties": {
+    "recaap_sn": 4,
+    "date": "2026-10-17",
+    "time_local": "1523",
+    "ship": "HK Tug 9 & LKH 2882",
+    "ship_type": "Tug and barge",
+    "ship_class": "tug",
+    "position_as_published": "1\u00b0 14.42' N, 104\u00b0 0.97' E",
+    "location": "Approx. 4.3 nm off Pulau Nongsa, eastbound TSS lane",
+    "category": 4,
+    "summary": "About six perpetrators from a sampan on the barge; scrap metal stolen; no injuries",
+    "zone": "Off Batam (Nongsa) / precautionary area",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": false,
+    "period": "Jul-Nov",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.56267,
+     1.10217
+    ]
+   },
+   "properties": {
+    "recaap_sn": 3,
+    "date": "2026-11-02",
+    "time_local": "2125",
+    "ship": "Star Calypso",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 6.13' N, 103\u00b0 33.76' E",
+    "location": "Approx. 9.7 nm off Pulau Cula, eastbound TSS lane",
+    "category": 3,
+    "summary": "Three perpetrators, gun-like object, in engine room workshop; crew member tied up, minor hand injury; engine spares stolen",
+    "zone": "Off Pulau Cula",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jul-Nov",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.497,
+     1.1325
+    ]
+   },
+   "properties": {
+    "recaap_sn": 2,
+    "date": "2026-11-04",
+    "time_local": "2335",
+    "ship": "APJ Priti 2",
+    "ship_type": "Bulk carrier",
+    "ship_class": "bulk",
+    "position_as_published": "1\u00b0 7.95' N, 103\u00b0 29.82' E",
+    "location": "Approx. 9.4 nm off Pulau Iyu Kecil, eastbound TSS lane",
+    "category": 4,
+    "summary": "Seven to eight perpetrators sighted at poop deck; nothing stolen; no injuries",
+    "zone": "Off Pulau Iyu Kecil / Karimun",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jul-Nov",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.4875,
+     1.1365
+    ]
+   },
+   "properties": {
+    "recaap_sn": 1,
+    "date": "2026-11-10",
+    "time_local": "0232",
+    "ship": "Salsa",
+    "ship_type": "Oil tanker",
+    "ship_class": "tanker",
+    "position_as_published": "1\u00b0 8.19' N, 103\u00b0 29.25' E",
+    "location": "Approx. 8.8 nm off Pulau Iyu Kecil (Indonesia), eastbound TSS lane",
+    "category": 3,
+    "summary": "Six perpetrators in engine room, one with gun-like object; engine spares stolen; no injuries",
+    "zone": "Off Pulau Iyu Kecil / Karimun",
+    "source": "ReCAAP ISC, List of Incidents for 2026",
+    "darkness_2000_0559": true,
+    "period": "Jul-Nov",
+    "feature_kind": "incident"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.63666,
+     1.06797
+    ]
+   },
+   "properties": {
+    "feature_kind": "centroid",
+    "period": "Jan-Jun",
+    "n": 15,
+    "standard_distance_km": 6.7,
+    "note": "Mean centre of 15 bulk carrier and tanker boardings, Jan-Jun 2026. Derived, not a reported position."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.49078,
+     1.144
+    ]
+   },
+   "properties": {
+    "feature_kind": "centroid",
+    "period": "Jul-Nov",
+    "n": 6,
+    "standard_distance_km": 6.0,
+    "note": "Mean centre of 6 bulk carrier and tanker boardings, Jul-Nov 2026. Derived, not a reported position."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      103.63666,
+      1.06797
+     ],
+     [
+      103.49078,
+      1.144
+     ]
+    ]
+   },
+   "properties": {
+    "feature_kind": "centroid_shift",
+    "distance_km": 18.3,
+    "distance_nm": 9.9,
+    "bearing_deg_true": 298
+   }
+  }
+ ]
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+  (function () {
+    "use strict";
+
+    // Read the data block once. Everything below draws from it.
+    var DATA = JSON.parse(document.getElementById("geo-data").textContent);
+    var incidents = DATA.features.filter(function (f) {
+      return f.properties.feature_kind === "incident";
+    });
+    var centres = DATA.features.filter(function (f) {
+      return f.properties.feature_kind === "centroid";
+    });
+    var shift = DATA.features.filter(function (f) {
+      return f.properties.feature_kind === "centroid_shift";
+    });
+
+    var COL = {
+      deep: "#b8431f",
+      tow: "#1b6b73",
+      ink: "#13232b",
+      paper: "#eef1f2",
+    };
+    var MONTHS = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+    ];
+
+    function fmtDate(iso) {
+      var p = iso.split("-");
+      return (
+        parseInt(p[2], 10) + " " + MONTHS[parseInt(p[1], 10) - 1] + " " + p[0]
+      );
+    }
+    function fmtTime(t) {
+      return t.slice(0, 2) + ":" + t.slice(2);
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+    function isTow(p) {
+      return p.ship_class === "tug";
+    }
+
+    // ---------------- Incident table ----------------
+    var rows = incidents.slice().sort(function (a, b) {
+      return (a.properties.date + a.properties.time_local).localeCompare(
+        b.properties.date + b.properties.time_local,
+      );
+    });
+    document.getElementById("gp-rows").innerHTML = rows
+      .map(function (f) {
+        var p = f.properties;
+        var mark = isTow(p)
+          ? '<span class="gp-dia" style="background:' + COL.tow + '"></span>'
+          : '<span class="gp-dot" style="background:' + COL.deep + '"></span>';
+        return (
+          "<tr><td class='m'>" +
+          fmtDate(p.date) +
+          "</td><td class='m'>" +
+          fmtTime(p.time_local) +
+          "</td><td>" +
+          mark +
+          esc(p.ship) +
+          "<br><span class='gp-msg'>" +
+          esc(p.ship_type) +
+          "</span></td><td class='m'>" +
+          esc(p.position_as_published) +
+          "</td><td>" +
+          esc(p.location) +
+          "</td><td class='m'>" +
+          p.category +
+          "</td><td>" +
+          esc(p.summary) +
+          "</td></tr>"
+        );
+      })
+      .join("");
+
+    // ---------------- Monthly chart (inline SVG, one scale) ----------------
+    (function drawChart() {
+      var deep = new Array(11).fill(0),
+        tow = new Array(11).fill(0);
+      incidents.forEach(function (f) {
+        var m = parseInt(f.properties.date.slice(5, 7), 10) - 1;
+        if (isTow(f.properties)) tow[m]++;
+        else deep[m]++;
+      });
+      var W = 640,
+        H = 200,
+        padL = 30,
+        padB = 26,
+        padT = 16,
+        maxV = 6;
+      var plotH = H - padB - padT,
+        bw = (W - padL) / 11;
+      var y = function (v) {
+        return padT + plotH - (v / maxV) * plotH;
+      };
+      var s =
+        '<svg viewBox="0 0 ' +
+        W +
+        " " +
+        H +
+        '" xmlns="http://www.w3.org/2000/svg">';
+      for (var g = 0; g <= maxV; g += 2) {
+        s +=
+          '<line x1="' +
+          padL +
+          '" x2="' +
+          W +
+          '" y1="' +
+          y(g) +
+          '" y2="' +
+          y(g) +
+          '" stroke="currentColor" stroke-opacity="0.15" />';
+        s +=
+          '<text x="' +
+          (padL - 8) +
+          '" y="' +
+          (y(g) + 4) +
+          '" text-anchor="end">' +
+          g +
+          "</text>";
+      }
+      for (var i = 0; i < 11; i++) {
+        var x = padL + i * bw + bw * 0.18,
+          w = bw * 0.64;
+        if (deep[i])
+          s +=
+            '<rect x="' +
+            x +
+            '" y="' +
+            y(deep[i]) +
+            '" width="' +
+            w +
+            '" height="' +
+            (y(0) - y(deep[i])) +
+            '" fill="' +
+            COL.deep +
+            '" />';
+        if (tow[i])
+          s +=
+            '<rect x="' +
+            x +
+            '" y="' +
+            y(deep[i] + tow[i]) +
+            '" width="' +
+            w +
+            '" height="' +
+            (y(deep[i]) - y(deep[i] + tow[i])) +
+            '" fill="' +
+            COL.tow +
+            '" />';
+        var tot = deep[i] + tow[i];
+        s +=
+          '<text class="v" x="' +
+          (x + w / 2) +
+          '" y="' +
+          (y(tot) - 5) +
+          '" text-anchor="middle">' +
+          tot +
+          "</text>";
+        s +=
+          '<text x="' +
+          (x + w / 2) +
+          '" y="' +
+          (H - 8) +
+          '" text-anchor="middle">' +
+          MONTHS[i] +
+          (i === 10 ? "*" : "") +
+          "</text>";
+      }
+      s += "</svg>";
+      var el = document.getElementById("gp-chart");
+      el.style.color = "var(--fg)";
+      el.innerHTML = s;
+    })();
+
+    // ---------------- GeoJSON download and copy ----------------
+    var geoText = JSON.stringify(DATA, null, 1);
+    var msg = document.getElementById("gp-msg");
+    document.getElementById("gp-dl").addEventListener("click", function () {
+      try {
+        var blob = new Blob([geoText], { type: "application/geo+json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "2026-11-24-geoint-singapore-strait-robbery.geojson";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        msg.textContent =
+          "Download started. If nothing saved, use Copy GeoJSON.";
+      } catch (e) {
+        msg.textContent = "This viewer blocks downloads. Use Copy GeoJSON.";
+      }
+    });
+    document.getElementById("gp-copy").addEventListener("click", function () {
+      var done = function () {
+        msg.textContent = "Copied " + DATA.features.length + " features.";
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(geoText).then(done, function () {
+          msg.textContent =
+            "Clipboard blocked here. The data sits in the script element with id geo-data.";
+        });
+      } else {
+        msg.textContent =
+          "Clipboard unavailable. The data sits in the script element with id geo-data.";
+      }
+    });
+
+    // ---------------- Map ----------------
+    if (typeof L === "undefined") {
+      document.getElementById("gp-fallback").hidden = false;
+      return;
+    }
+
+    var map = L.map("gp-map", { scrollWheelZoom: false, zoomSnap: 0.25 });
+    var bases = {
+      positron: L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+        {
+          maxZoom: 18,
+          subdomains: "abcd",
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        },
+      ),
+      ocean: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 13,
+          attribution:
+            "Tiles &copy; Esri, GEBCO, NOAA, National Geographic, DeLorme, HERE, Geonames.org",
+        },
+      ),
+    };
+    var current = bases.positron.addTo(map);
+    var seamarks = L.tileLayer(
+      "https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",
+      {
+        maxZoom: 18,
+        attribution:
+          'Seamarks &copy; <a href="https://www.openseamap.org">OpenSeaMap</a>',
+      },
+    );
+    L.control
+      .scale({ metric: true, imperial: false, maxWidth: 140 })
+      .addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    map.attributionControl.addAttribution("Incidents: ReCAAP ISC");
+
+    // Nautical-mile scale alongside the metric one, since positions are reported in nm
+    var NmScale = L.Control.extend({
+      options: { position: "bottomleft" },
+      onAdd: function () {
+        this._d = L.DomUtil.create("div", "leaflet-control-scale-line");
+        return this._d;
+      },
+      update: function () {
+        var c = map.getSize().y / 2,
+          p1 = map.containerPointToLatLng([0, c]),
+          p2 = map.containerPointToLatLng([100, c]);
+        var nmPer100 = map.distance(p1, p2) / 1852,
+          nice = [0.5, 1, 2, 5, 10, 20, 50],
+          n = nice[0];
+        nice.forEach(function (v) {
+          if (v <= nmPer100 * 1.4) n = v;
+        });
+        this._d.style.width = Math.round((n / nmPer100) * 100) + "px";
+        this._d.textContent = n + " nm";
+      },
+    });
+    var nm = new NmScale().addTo(map);
+    map.on("zoomend moveend", function () {
+      nm.update();
+    });
+
+    // Symbols: colour = ship class; fill strength = period; diamond for tows so the split survives greyscale
+    function popup(p) {
+      return (
+        '<p class="gp-pop-t">' +
+        esc(p.ship) +
+        "</p>" +
+        '<p class="gp-pop-m">' +
+        esc(p.ship_type) +
+        " &middot; CAT " +
+        p.category +
+        " &middot; ReCAAP S/N " +
+        p.recaap_sn +
+        "</p>" +
+        "<p><strong>" +
+        fmtDate(p.date) +
+        ", " +
+        fmtTime(p.time_local) +
+        "</strong> local</p>" +
+        "<p>" +
+        esc(p.location) +
+        "</p><p>" +
+        esc(p.summary) +
+        "</p>" +
+        '<p class="gp-pop-m">' +
+        esc(p.position_as_published) +
+        "</p>"
+      );
+    }
+    function towIcon() {
+      return L.divIcon({
+        className: "",
+        iconSize: [14, 14],
+        iconAnchor: [7, 7],
+        html:
+          '<div style="width:11px;height:11px;margin:1.5px;background:' +
+          COL.tow +
+          ";border:1.5px solid " +
+          COL.ink +
+          ';transform:rotate(45deg)"></div>',
+      });
+    }
+
+    var deepLayer = L.layerGroup(),
+      towLayer = L.layerGroup(),
+      labelLayer = L.layerGroup(),
+      cenLayer = L.layerGroup();
+    var allMarkers = [];
+    incidents.forEach(function (f) {
+      var p = f.properties,
+        ll = [f.geometry.coordinates[1], f.geometry.coordinates[0]],
+        m;
+      if (isTow(p)) {
+        m = L.marker(ll, { icon: towIcon(), keyboard: true, title: p.ship });
+        towLayer.addLayer(m);
+      } else {
+        var recent = p.period === "Jul-Nov";
+        m = L.circleMarker(ll, {
+          radius: recent ? 7 : 6,
+          color: recent ? COL.ink : COL.deep,
+          weight: recent ? 1.5 : 1,
+          fillColor: COL.deep,
+          fillOpacity: recent ? 1 : 0.38,
+        });
+        deepLayer.addLayer(m);
+      }
+      m.bindPopup(popup(p));
+      m._gpPeriod = p.period;
+      m._gpTow = isTow(p);
+      // Short date label, kept small; only recent deep-draft and all tows get labels to avoid clutter
+      if (p.period === "Jul-Nov" || isTow(p)) {
+        // Hand-placed label directions for the three boardings that sit within 1 nm of each other
+        var dir = { 1: ["left", [-8, 0]], 2: ["bottom", [0, 6]] }[p.recaap_sn] || ["right", [8, 0]];
+        var lab = L.tooltip({
+          permanent: true,
+          direction: dir[0],
+          offset: dir[1],
+          className: "gp-maplabel",
+        })
+          .setLatLng(ll)
+          .setContent(fmtDate(p.date).replace(" 2026", ""));
+        lab._gpPeriod = p.period;
+        lab._gpTow = isTow(p);
+        labelLayer.addLayer(lab);
+      }
+      allMarkers.push(m);
+    });
+
+    // Derived centres with standard-distance circles, and the shift line
+    centres.forEach(function (f) {
+      var p = f.properties,
+        ll = [f.geometry.coordinates[1], f.geometry.coordinates[0]];
+      cenLayer.addLayer(
+        L.circle(ll, {
+          radius: p.standard_distance_km * 1000,
+          color: "#56666e",
+          weight: 1,
+          dashArray: "4 4",
+          fillColor: COL.ink,
+          fillOpacity: 0.04,
+          interactive: false,
+        }),
+      );
+      cenLayer.addLayer(
+        L.circleMarker(ll, {
+          radius: 8,
+          color: COL.ink,
+          weight: 2,
+          fill: false,
+        }).bindPopup(
+          '<p class="gp-pop-t">Mean centre, ' +
+            p.period.replace("-", "&ndash;") +
+            "</p><p>" +
+            esc(p.note) +
+            "</p><p>Standard distance " +
+            p.standard_distance_km +
+            " km.</p>",
+        ),
+      );
+    });
+    shift.forEach(function (f) {
+      var p = f.properties,
+        ll = f.geometry.coordinates.map(function (c) {
+          return [c[1], c[0]];
+        });
+      cenLayer.addLayer(
+        L.polyline(ll, {
+          color: COL.ink,
+          weight: 2,
+          dashArray: "6 5",
+        }).bindPopup(
+          '<p class="gp-pop-t">Centre shift</p><p>' +
+            p.distance_km +
+            " km (" +
+            p.distance_nm +
+            " nm), bearing " +
+            p.bearing_deg_true +
+            "&deg; true, Jan&ndash;Jun to Jul&ndash;Nov.</p>",
+        ),
+      );
+    });
+
+    deepLayer.addTo(map);
+    towLayer.addTo(map);
+    cenLayer.addTo(map);
+    labelLayer.addTo(map);
+    map.fitBounds(
+      L.latLngBounds(
+        allMarkers.map(function (m) {
+          return m.getLatLng();
+        }),
+      ).pad(0.12),
+    );
+    nm.update();
+
+    // Period filter: hides markers and labels outside the chosen period
+    function applyPeriod(per) {
+      [deepLayer, towLayer, labelLayer].forEach(function (g) {
+        g.eachLayer(function (l) {
+          var show = per === "all" || l._gpPeriod === per;
+          if (l.setStyle)
+            l.setStyle({
+              opacity: show ? 1 : 0,
+              fillOpacity: show ? (l._gpPeriod === "Jul-Nov" ? 1 : 0.38) : 0,
+            });
+          else if (l.setOpacity) l.setOpacity(show ? 1 : 0);
+          var el = l.getElement && l.getElement();
+          if (el) el.style.pointerEvents = show ? "" : "none";
+        });
+      });
+    }
+    document.querySelectorAll('input[name="gp-per"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        applyPeriod(r.value);
+      });
+    });
+
+    // Layer toggles
+    function bindToggle(id, layer) {
+      document.getElementById(id).addEventListener("change", function (e) {
+        if (e.target.checked) layer.addTo(map);
+        else map.removeLayer(layer);
+        var per = document.querySelector('input[name="gp-per"]:checked').value;
+        applyPeriod(per);
+      });
+    }
+    bindToggle("gp-t-deep", deepLayer);
+    bindToggle("gp-t-tow", towLayer);
+    bindToggle("gp-t-cen", cenLayer);
+    bindToggle("gp-t-sea", seamarks);
+    bindToggle("gp-t-lbl", labelLayer);
+
+    // Basemap switch
+    document.querySelectorAll('input[name="gp-base"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        map.removeLayer(current);
+        current = bases[r.value].addTo(map);
+        current.bringToBack();
+      });
+    });
+
+    // ---------------- Locator inset ----------------
+    var loc = L.map("gp-loc", {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
+      touchZoom: false,
+    });
+    L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+      { subdomains: "abcd" },
+    ).addTo(loc);
+    loc.setView([1.6, 103.9], 6);
+    L.rectangle(map.getBounds(), {
+      color: COL.deep,
+      weight: 2,
+      fill: false,
+      interactive: false,
+    }).addTo(loc);
+  })();
+</script>
+
+</body></html>

@@ -1,0 +1,1590 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lock Water Constraint - Panama Canal</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<!--
+METADATA (index entry for ehtkinsons.net)
+title:      Lock Water Constraint - Panama Canal
+date:       2026-10-30
+theme:      GEOINT / OSINT (open-source infrastructure assessment)
+summary:    Reads the Panama Canal's three old lock sites and the September 2026 draft and slot change to show that the transit limit is water, not steel.
+sources:    Panama Canal Authority advisory (pancanal.com, 2026-09-28); Newsroom Panama (2026-09-28); Wikipedia "Panama Canal locks", "Panama Canal", "Gatun Dam"; Esri World Imagery / Topographic and CARTO basemap tiles.
+confidence: Moderate overall. High on lock geometry and the announced draft/slot numbers. Moderate on lock point positions (3 of 4 taken from an extracted table). Low on the water-per-transit reconciliation.
+-->
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+/>
+<style>/* Leaflet 1.9.4 core CSS (BSD-2), inlined; image sprites removed (no default markers used) */
+/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: none;
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: none;
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: none;
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: none;
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+</style>
+<style>
+  /* ===== Design plan =====
+   Layout: one text column of findings beside a tall map; phone stacks map first.
+   Palette: lock sites are one ochre; schematic line and chrome stay in slate. Nothing else is coloured. */
+  .geo-piece {
+    --gp-bg: #e9edeb;
+    --gp-panel: #f6f8f7;
+    --gp-ink: #16211d;
+    --gp-mute: #52605a;
+    --gp-rule: #c3ccc8;
+    --gp-site: #b4620f;
+    --gp-site-ring: #ffffff;
+    --gp-line: #2f4a5c;
+    --gp-ok: #2d6a4f;
+    --gp-mid: #8a6d00;
+    --gp-low: #a4411f;
+    --gp-serif: "Spectral", Georgia, serif;
+    --gp-sans: "IBM Plex Sans", system-ui, sans-serif;
+    --gp-mono: "IBM Plex Mono", ui-monospace, monospace;
+    background: var(--gp-bg);
+    color: var(--gp-ink);
+    font-family: var(--gp-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    box-sizing: border-box;
+    padding-block: 28px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  @media (prefers-color-scheme: dark) {
+    .geo-piece:not([data-theme="light"]) {
+      --gp-bg: #121816;
+      --gp-panel: #1a2320;
+      --gp-ink: #e4ebe7;
+      --gp-mute: #97a69f;
+      --gp-rule: #32403b;
+      --gp-site: #e08a35;
+      --gp-site-ring: #121816;
+      --gp-line: #8fb4c9;
+      --gp-ok: #6cc59a;
+      --gp-mid: #d9b94a;
+      --gp-low: #e58a69;
+    }
+  }
+  .geo-piece *,
+  .geo-piece *::before,
+  .geo-piece *::after {
+    box-sizing: border-box;
+  }
+  .geo-piece .gp-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .geo-piece h1 {
+    font-family: var(--gp-serif);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.08;
+    margin: 0 0 10px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .geo-piece .gp-deck {
+    font-family: var(--gp-serif);
+    font-size: clamp(17px, 2.2vw, 20px);
+    line-height: 1.4;
+    color: var(--gp-mute);
+    max-width: 62ch;
+    margin: 0 0 6px;
+  }
+  .geo-piece .gp-meta {
+    font-family: var(--gp-mono);
+    font-size: 12px;
+    color: var(--gp-mute);
+    margin: 0 0 22px;
+  }
+  .geo-piece h2 {
+    font-family: var(--gp-serif);
+    font-size: 22px;
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  .geo-piece h3 {
+    font-family: var(--gp-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gp-mute);
+    margin: 0 0 8px;
+  }
+  .geo-piece p {
+    margin: 0 0 10px;
+    max-width: 68ch;
+  }
+  .geo-piece a {
+    color: var(--gp-line);
+    text-underline-offset: 2px;
+  }
+  .geo-piece .gp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .geo-piece .gp-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .gp-mapbox {
+    position: relative;
+    border: 1px solid var(--gp-rule);
+    background: var(--gp-panel);
+  }
+  .geo-piece #gp-map {
+    height: min(74vh, 640px);
+    min-height: 380px;
+    width: 100%;
+  }
+  .geo-piece .gp-inset {
+    position: absolute;
+    left: 10px;
+    bottom: 34px;
+    width: 118px;
+    height: 92px;
+    z-index: 500;
+    border: 1px solid var(--gp-ink);
+    background: var(--gp-panel);
+  }
+  .geo-piece #gp-inset {
+    width: 100%;
+    height: 100%;
+  }
+  .geo-piece .gp-legend {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 500;
+    background: var(--gp-panel);
+    border: 1px solid var(--gp-rule);
+    padding: 9px 11px;
+    font-size: 12px;
+    max-width: 210px;
+  }
+  .geo-piece .gp-legend div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .geo-piece .gp-legend h3 {
+    margin: 0 0 2px;
+  }
+  .geo-piece .sw-site {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gp-site);
+    border: 2px solid var(--gp-site-ring);
+    outline: 1px solid var(--gp-ink);
+    flex: none;
+  }
+  .geo-piece .sw-plant {
+    width: 11px;
+    height: 11px;
+    background: var(--gp-site);
+    border: 2px solid var(--gp-site-ring);
+    outline: 1px solid var(--gp-ink);
+    flex: none;
+  }
+  .geo-piece .sw-line {
+    width: 20px;
+    border-top: 2px dashed var(--gp-line);
+    flex: none;
+  }
+  .geo-piece .gp-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--gp-rule);
+    font-size: 12.5px;
+    align-items: center;
+  }
+  .geo-piece .gp-toolbar label {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    cursor: pointer;
+  }
+  .geo-piece .gp-toolbar select,
+  .geo-piece .gp-btn {
+    font: inherit;
+    font-size: 12.5px;
+    background: var(--gp-bg);
+    color: var(--gp-ink);
+    border: 1px solid var(--gp-rule);
+    padding: 3px 7px;
+  }
+  .geo-piece .gp-btn {
+    cursor: pointer;
+  }
+  .geo-piece .gp-btn:focus-visible,
+  .geo-piece select:focus-visible,
+  .geo-piece input:focus-visible,
+  .geo-piece a:focus-visible {
+    outline: 2px solid var(--gp-line);
+    outline-offset: 2px;
+  }
+  .geo-piece .gp-btn:hover {
+    border-color: var(--gp-ink);
+  }
+  .geo-piece .gp-credit {
+    font-family: var(--gp-mono);
+    font-size: 11px;
+    color: var(--gp-mute);
+    padding: 0 10px 8px;
+  }
+  .geo-piece .gp-find {
+    border-top: 1px solid var(--gp-rule);
+    padding: 12px 0 6px;
+  }
+  .geo-piece .gp-find:first-of-type {
+    border-top: 2px solid var(--gp-ink);
+  }
+  .geo-piece .gp-tag {
+    display: inline-block;
+    font-family: var(--gp-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 1px 7px;
+    border: 1px solid currentColor;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+  .geo-piece .gp-high {
+    color: var(--gp-ok);
+  }
+  .geo-piece .gp-mod {
+    color: var(--gp-mid);
+  }
+  .geo-piece .gp-lowc {
+    color: var(--gp-low);
+  }
+  .geo-piece .gp-find p.gp-src {
+    font-family: var(--gp-mono);
+    font-size: 11.5px;
+    color: var(--gp-mute);
+  }
+  .geo-piece .gp-method {
+    margin-top: 30px;
+    border-top: 2px solid var(--gp-ink);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px 28px;
+  }
+  .geo-piece .gp-method > div {
+    min-width: 0;
+  }
+  .geo-piece .gp-method ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+  }
+  .geo-piece .gp-method li {
+    margin-bottom: 5px;
+  }
+  .geo-piece table {
+    border-collapse: collapse;
+    font-size: 13px;
+    width: 100%;
+  }
+  .geo-piece .gp-tw {
+    overflow-x: auto;
+    margin-bottom: 10px;
+  }
+  .geo-piece th,
+  .geo-piece td {
+    text-align: left;
+    padding: 4px 8px 4px 0;
+    border-bottom: 1px solid var(--gp-rule);
+    vertical-align: top;
+  }
+  .geo-piece td.n,
+  .geo-piece th.n {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--gp-mono);
+  }
+  .geo-piece .leaflet-container {
+    font-family: var(--gp-sans);
+    background: #aab;
+  }
+  .geo-piece .leaflet-popup-content {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 10px 12px;
+  }
+  .geo-piece .leaflet-popup-content b {
+    font-family: var(--gp-serif);
+    font-size: 15px;
+  }
+  .geo-piece .gp-pop-mono {
+    font-family: var(--gp-mono);
+    font-size: 11.5px;
+  }
+  .geo-piece .gp-err {
+    padding: 30px;
+    font-size: 14px;
+  }
+  /* Host shim for the artifact viewer only: delete this line when pasting into another site. */
+  body {
+    background: #e9edeb;
+  }
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: #121816;
+    }
+  }
+</style>
+
+<div class="geo-piece" id="geo-piece">
+  <div class="gp-wrap">
+    <h1>Lock Water Constraint - Panama Canal</h1>
+    <p class="gp-deck">
+      The canal's old locks lift ships 85 ft on each side, using lake water
+      every time. In September 2026 the authority raised the draft limit to 49
+      ft and added a slot, while saying the water deficit continues.
+    </p>
+    <p class="gp-meta">
+      GEOINT exercise &middot; open sources only &middot; compiled 2026-10-30
+      &middot; WGS84 (EPSG:4326)
+    </p>
+
+    <div class="gp-grid">
+      <div>
+        <div class="gp-mapbox">
+          <div
+            id="gp-map"
+            role="application"
+            aria-label="Map of the Panama Canal lock sites"
+          ></div>
+          <div class="gp-inset" aria-hidden="true">
+            <div id="gp-inset"></div>
+          </div>
+          <div class="gp-legend" id="gp-legend">
+            <h3>Legend</h3>
+            <div><span class="sw-site"></span>Lock flight (old locks)</div>
+            <div><span class="sw-plant"></span>Gatun hydro plant</div>
+            <div>
+              <span class="sw-line"></span>Schematic order, not the channel
+            </div>
+          </div>
+          <div class="gp-toolbar">
+            <label
+              >Basemap
+              <select id="gp-base">
+                <option value="img">Esri World Imagery</option>
+                <option value="topo">Esri World Topographic</option>
+                <option value="pos">CARTO Positron</option>
+              </select></label
+            >
+            <label
+              ><input type="checkbox" id="gp-t-locks" checked /> Lock
+              flights</label
+            >
+            <label
+              ><input type="checkbox" id="gp-t-plant" checked /> Hydro
+              plant</label
+            >
+            <label
+              ><input type="checkbox" id="gp-t-line" checked /> Schematic
+              line</label
+            >
+            <button class="gp-btn" id="gp-dl" type="button">
+              Download GeoJSON
+            </button>
+            <button class="gp-btn" id="gp-copy" type="button">
+              Copy GeoJSON
+            </button>
+          </div>
+          <div class="gp-credit" id="gp-credit">
+            Locks sit about 3 km (Pedro Miguel to Miraflores) and 44 km (Gatun
+            to Pedro Miguel) apart in a straight line.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Findings</h2>
+        <div class="gp-find">
+          <p>
+            <span class="gp-tag gp-high">High 85-95%</span
+            ><b>Both sides of the canal lift to the same 85 ft lake.</b> Gatun
+            lifts 85 ft in three steps. Miraflores (54 ft, two steps) and Pedro
+            Miguel (31 ft, one step) together also total 85 ft. Normal Gatun
+            Lake elevation is 85 ft (26 m). Every chamber is 110 ft wide and
+            1,050 ft long.
+          </p>
+          <p class="gp-src">
+            Wikipedia: Panama Canal locks; Panama Canal; Gatun Dam.
+          </p>
+        </div>
+        <div class="gp-find">
+          <p>
+            <span class="gp-tag gp-high">High 85-95%</span
+            ><b
+              >The authority raised the Neopanamax draft limit from 48 to 49 ft
+              and daily slots from 32 to 33.</b
+            >
+            Draft change was immediate on 28 Sep 2026. The extra Neopanamax slot
+            (10 of 33) starts 15 Oct 2026. Two outlets agree on every number.
+          </p>
+          <p class="gp-src">
+            pancanal.com advisory; Newsroom Panama, both 2026-09-28.
+          </p>
+        </div>
+        <div class="gp-find">
+          <p>
+            <span class="gp-tag gp-mod">Moderate 60-85%</span
+            ><b>The binding limit is water, not hardware.</b> The advisory ties
+            the change to lake level and rainfall, says the watershed deficit
+            continues, and says booking remains the only way to guarantee a
+            transit. The new draft is 1 ft below the 50 ft maximum draft listed
+            for the canal. Not checked: whether the 15 Oct slot is in force
+            today, and the current lake level.
+          </p>
+          <p class="gp-src">
+            pancanal.com advisory; Wikipedia: Panama Canal infobox.
+          </p>
+        </div>
+        <div class="gp-find">
+          <p>
+            <span class="gp-tag gp-mod">Moderate 60-85%</span
+            ><b>Neopanamax ships get 30% of slots.</b> Of 33 daily slots, 10 are
+            Neopanamax (9 reserved, 1 auction), 18 Panamax Supers and 5 Panamax
+            Regulars. The split appears in one outlet only.
+          </p>
+          <p class="gp-src">
+            Newsroom Panama (split); 10 and 33 also in pancanal.com.
+          </p>
+        </div>
+        <div class="gp-find">
+          <p>
+            <span class="gp-tag gp-lowc">Low 30-60%</span
+            ><b
+              >Water arithmetic is consistent with shared lockages, but only
+              loosely.</b
+            >
+            One old chamber takes 26.7 million US gal (101,000 m&sup3;). A
+            single ship crossing six chambers would need up to 160.2 million gal
+            (606,000 m&sup3;). Wikipedia gives an average of 52 million gal per
+            ship, about one third. Assumes six full chamber fills per transit,
+            old locks only, and that shared lockages explain the gap.
+          </p>
+          <p class="gp-src">
+            Wikipedia: Panama Canal locks; Panama Canal. Calculation is mine.
+          </p>
+        </div>
+        <div class="gp-find">
+          <p>
+            <span class="gp-tag gp-mod">Conflict</span
+            ><b>Sources word the rainfall differently.</b> The authority says
+            "close to average precipitation". Newsroom Panama cites "rainfall
+            levels recorded during September". Neither gives a lake elevation.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gp-method" id="gp-method">
+      <div>
+        <h3>Lock flights in the data layer</h3>
+        <div class="gp-tw">
+          <table>
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th class="n">Steps</th>
+                <th class="n">Lift ft</th>
+                <th>Position</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gatun</td>
+                <td class="n">3</td>
+                <td class="n">85</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Pedro Miguel</td>
+                <td class="n">1</td>
+                <td class="n">31</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Miraflores</td>
+                <td class="n">2</td>
+                <td class="n">54 (43-64.5 tidal)</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Gatun hydro plant</td>
+                <td class="n">-</td>
+                <td class="n">-</td>
+                <td>High</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 13px">
+          Position confidence is separate from the attribute figures, which were
+          read from the article text.
+        </p>
+      </div>
+      <div>
+        <h3>Method and sources</h3>
+        <ul>
+          <li>
+            <a
+              href="https://pancanal.com/en/panama-canal-announces-increase-in-draft-and-daily-transit/"
+              >Panama Canal Authority advisory</a
+            >, published 2026-09-28, accessed 2026-10-30.
+          </li>
+          <li>
+            <a
+              href="https://newsroompanama.com/2026/09/28/panama-canal-increases-daily-transits-to-33-and-maximum-draft-to-49-feet/"
+              >Newsroom Panama</a
+            >, 2026-09-28, accessed 2026-10-30.
+          </li>
+          <li>
+            <a href="https://en.wikipedia.org/wiki/Panama_Canal_locks"
+              >Wikipedia, Panama Canal locks</a
+            >;
+            <a href="https://en.wikipedia.org/wiki/Panama_Canal">Panama Canal</a
+            >; <a href="https://en.wikipedia.org/wiki/Gatun_Dam">Gatun Dam</a>,
+            accessed 2026-10-30.
+          </li>
+          <li>
+            Processing: figures transcribed by hand into one GeoJSON block.
+            Straight-line distances by haversine (R = 6,371 km). Water totals
+            are simple multiplication. All tiles load from public services.
+          </li>
+          <li>
+            CRS: coordinates in WGS84 lon/lat; Leaflet displays Web Mercator
+            (EPSG:3857), so distances on screen are not true.
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3>Limits and assumptions</h3>
+        <ul>
+          <li>
+            Gatun Lake elevation: no current figure was retrievable. The
+            Authority's maritime-operations page failed to load.
+          </li>
+          <li>
+            Agua Clara and Cocoli (Neopanamax) lock positions were not
+            retrieved, so they are not mapped. Their draft and slot effects are
+            in the findings only.
+          </li>
+          <li>
+            Coordinates for Gatun, Pedro Miguel and Miraflores come from an
+            automated extraction of the Wikipedia "Panama Canal" points table
+            and were not read verbatim. Check them against the imagery layer
+            before reuse. The hydro plant coordinate is quoted from the Gatun
+            Dam infobox.
+          </li>
+          <li>
+            The dashed line joins the three flights in order. It is not the
+            channel, which is 82 km long.
+          </li>
+          <li>
+            Status after 28 Sep 2026 was not re-verified. Assumes the advisory
+            remains in force.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+  /* ===== DATA: single GeoJSON block. Swap this object to reuse the page. =====
+   Coordinates are [lon, lat], WGS84. Attributes are transcribed from the cited pages. */
+  var GP_DATA = {
+    type: "FeatureCollection",
+    name: "panama-canal-lock-water-constraint",
+    crs: {
+      type: "name",
+      properties: { name: "urn:ogc:def:crs:OGC:1.3:CRS84" },
+    },
+    features: [
+      {
+        type: "Feature",
+        properties: {
+          kind: "lock",
+          name: "Gatun Locks",
+          side: "Atlantic",
+          steps: 3,
+          lift_ft: 85,
+          lift_m: 25.9,
+          position_confidence: "Moderate",
+          position_source:
+            "Wikipedia Panama Canal points table (extracted, not read verbatim)",
+          attr_source: "Wikipedia: Panama Canal locks",
+        },
+        geometry: { type: "Point", coordinates: [-79.92266, 9.27215] },
+      },
+      {
+        type: "Feature",
+        properties: {
+          kind: "lock",
+          name: "Pedro Miguel Locks",
+          side: "Pacific",
+          steps: 1,
+          lift_ft: 31,
+          lift_m: 9.4,
+          position_confidence: "Moderate",
+          position_source:
+            "Wikipedia Panama Canal points table (extracted, not read verbatim)",
+          attr_source: "Wikipedia: Panama Canal locks",
+        },
+        geometry: { type: "Point", coordinates: [-79.61281, 9.01698] },
+      },
+      {
+        type: "Feature",
+        properties: {
+          kind: "lock",
+          name: "Miraflores Locks",
+          side: "Pacific",
+          steps: 2,
+          lift_ft: 54,
+          lift_m: 16,
+          tidal_lift_range_ft: "43 to 64.5",
+          position_confidence: "Moderate",
+          position_source:
+            "Wikipedia Panama Canal points table (extracted, not read verbatim)",
+          attr_source: "Wikipedia: Panama Canal locks",
+        },
+        geometry: { type: "Point", coordinates: [-79.59182, 8.99679] },
+      },
+      {
+        type: "Feature",
+        properties: {
+          kind: "plant",
+          name: "Gatun Hydroelectric Power Plant",
+          note: "Coordinates as labelled in the Gatun Dam infobox",
+          position_confidence: "High",
+          position_source: "Wikipedia: Gatun Dam infobox",
+        },
+        geometry: { type: "Point", coordinates: [-79.93088, 9.26391] },
+      },
+      {
+        type: "Feature",
+        properties: {
+          kind: "line",
+          name: "Schematic order of lock flights",
+          note: "Straight segments between points. Not the channel.",
+        },
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [-79.92266, 9.27215],
+            [-79.61281, 9.01698],
+            [-79.59182, 8.99679],
+          ],
+        },
+      },
+    ],
+  };
+
+  (function () {
+    /* Read computed colours from the page tokens so the map follows light/dark. */
+    var root = document.getElementById("geo-piece");
+    function tok(n) {
+      return getComputedStyle(root).getPropertyValue(n).trim();
+    }
+    var mapEl = document.getElementById("gp-map");
+    if (typeof L === "undefined") {
+      mapEl.innerHTML =
+        '<div class="gp-err">The map library did not load. The findings and the data block still apply.</div>';
+      return;
+    }
+
+    var BOUNDS = [
+      [8.93, -80.0],
+      [9.33, -79.52],
+    ];
+    var map = L.map("gp-map", {
+      zoomControl: true,
+      attributionControl: true,
+    }).fitBounds(BOUNDS);
+    L.control
+      .scale({ imperial: true, metric: true, position: "bottomleft" })
+      .addTo(map);
+
+    /* Basemaps: imagery first because the lock chambers are identifiable from above. */
+    var base = {
+      img: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 18,
+          attribution:
+            "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+        },
+      ),
+      topo: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 18,
+          attribution: "Tiles &copy; Esri, USGS, NOAA, and others",
+        },
+      ),
+      pos: L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+        {
+          maxZoom: 19,
+          subdomains: "abcd",
+          attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+        },
+      ),
+    };
+    var cur = base.img.addTo(map);
+    document.getElementById("gp-base").addEventListener("change", function (e) {
+      map.removeLayer(cur);
+      cur = base[e.target.value].addTo(map);
+      cur.bringToBack();
+    });
+
+    function pop(p) {
+      var h = "<b>" + p.name + "</b><br>";
+      if (p.kind === "lock") {
+        h +=
+          p.steps +
+          " step" +
+          (p.steps > 1 ? "s" : "") +
+          ", lift " +
+          p.lift_ft +
+          " ft (" +
+          p.lift_m +
+          " m)" +
+          (p.tidal_lift_range_ft
+            ? "; tidal range " + p.tidal_lift_range_ft + " ft"
+            : "") +
+          "<br>Chamber 110 x 1,050 ft<br>";
+      }
+      if (p.note) {
+        h += p.note + "<br>";
+      }
+      if (p.position_confidence) {
+        h +=
+          '<span class="gp-pop-mono">Position: ' +
+          p.position_confidence +
+          "<br>" +
+          p.position_source +
+          "</span>";
+      }
+      return h;
+    }
+    /* Symbology: one ochre fill for sites, round for locks and square for the plant; dashed slate for the schematic line. */
+    var site = tok("--gp-site"),
+      ring = tok("--gp-site-ring"),
+      line = tok("--gp-line");
+    var groups = {
+      locks: L.layerGroup(),
+      plant: L.layerGroup(),
+      line: L.layerGroup(),
+    };
+    GP_DATA.features.forEach(function (f) {
+      var p = f.properties,
+        g = f.geometry,
+        l;
+      if (g.type === "LineString") {
+        l = L.polyline(
+          g.coordinates.map(function (c) {
+            return [c[1], c[0]];
+          }),
+          { color: "#ffffff", weight: 3, opacity: 0.9, dashArray: "6 6" },
+        );
+        var l2 = L.polyline(
+          g.coordinates.map(function (c) {
+            return [c[1], c[0]];
+          }),
+          { color: line, weight: 2, dashArray: "6 6" },
+        );
+        groups.line.addLayer(l);
+        groups.line.addLayer(l2);
+        return;
+      }
+      var ll = [g.coordinates[1], g.coordinates[0]];
+      if (p.kind === "lock") {
+        l = L.circleMarker(ll, {
+          radius: 8,
+          color: "#16211d",
+          weight: 1.5,
+          fillColor: site,
+          fillOpacity: 1,
+        });
+        groups.locks.addLayer(l);
+        l.bindTooltip(p.name, {
+          permanent: true,
+          direction: "right",
+          offset: [8, 0],
+        });
+      } else {
+        l = L.marker(ll, {
+          icon: L.divIcon({
+            className: "",
+            html:
+              '<div style="width:11px;height:11px;background:' +
+              site +
+              ";border:2px solid " +
+              ring +
+              ';outline:1px solid #16211d"></div>',
+            iconSize: [11, 11],
+            iconAnchor: [5, 5],
+          }),
+        });
+        groups.plant.addLayer(l);
+        l.bindTooltip("Gatun hydro plant", {
+          permanent: false,
+          direction: "left",
+        });
+      }
+      l.bindPopup(pop(p));
+    });
+    groups.line.addTo(map);
+    groups.locks.addTo(map);
+    groups.plant.addTo(map);
+    [
+      ["gp-t-locks", "locks"],
+      ["gp-t-plant", "plant"],
+      ["gp-t-line", "line"],
+    ].forEach(function (t) {
+      document.getElementById(t[0]).addEventListener("change", function (e) {
+        e.target.checked
+          ? groups[t[1]].addTo(map)
+          : map.removeLayer(groups[t[1]]);
+      });
+    });
+
+    /* Locator inset: where the extent sits in the region. */
+    try {
+      var ins = L.map("gp-inset", {
+        zoomControl: false,
+        attributionControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
+        touchZoom: false,
+      }).setView([9.0, -80.0], 5);
+      L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+        { subdomains: "abcd" },
+      ).addTo(ins);
+      L.rectangle(BOUNDS, {
+        color: "#b4620f",
+        weight: 2,
+        fillOpacity: 0.25,
+      }).addTo(ins);
+    } catch (e) {}
+
+    /* GeoJSON export. Download works as a static file; copy is the fallback inside sandboxed viewers. */
+    var txt = JSON.stringify(GP_DATA, null, 2);
+    document.getElementById("gp-dl").addEventListener("click", function () {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([txt], { type: "application/geo+json" }),
+      );
+      a.download = "2026-10-30-panama-canal-lock-water-constraint.geojson";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+    document.getElementById("gp-copy").addEventListener("click", function (e) {
+      var b = e.target;
+      function done(m) {
+        var o = b.textContent;
+        b.textContent = m;
+        setTimeout(function () {
+          b.textContent = o;
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(
+          function () {
+            done("Copied");
+          },
+          function () {
+            done("Copy blocked");
+          },
+        );
+      } else {
+        done("Copy blocked");
+      }
+    });
+    window.addEventListener("load", function () {
+      map.invalidateSize();
+    });
+  })();
+</script>
+
+</body></html>

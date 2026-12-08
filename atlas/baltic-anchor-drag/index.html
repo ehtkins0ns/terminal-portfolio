@@ -1,0 +1,2635 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--
+METADATA (for site index)
+Title: Anchor Drag Incidents - Baltic Sea
+Date: 2026-11-03
+Theme: GEOINT / OSINT. Public-source analysis of seabed infrastructure damage.
+Summary: Six Baltic cable and pipeline breaks from October 2023 to January 2026, placed from the positions each source publishes. Anchor contact is the best-supported cause in four of the six.
+Data sources: Wikipedia incident pages and infobox coordinates (read 3 Nov 2026); Reuters factbox via Baird Maritime; gCaptain (Jan 2026); PortNews (16 Jun 2026); The Maritime Executive (15 Jun 2026); The Record (27 Aug 2026); National Prosecution Authority of Finland press release (9 Oct 2025); Technology's Legal Edge (4 Sep 2026).
+Confidence headline: High (85-95%) that anchor contact broke the Balticconnector, Eagle S and Fitburg cables. Low (30-60%) that anchor drag caused the Yi Peng 3 breaks. Deliberate damage is not established in any case.
+Data layer: one GeoJSON FeatureCollection in the script element with id "geo-data" (search for "DATA BLOCK"). Replace that block to update the map and table data.
+-->
+<meta name="claude:viewport-fit-sides" content="cover" />
+<title>Anchor Drag Incidents - Baltic Sea</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+/>
+<style>
+  /* Leaflet 1.9.4 base styles, inlined. Leaflet's JavaScript loads from cdnjs. */
+  /* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+</style>
+<style>
+  /* ---------------------------------------------------------------
+   PAGE STYLES
+   Everything is scoped under .geo-piece so the page can sit
+   inside another site without restyling it.
+   Colors are tokens. The dark theme applies under the system
+   setting unless the page sets data-theme="light".
+   --------------------------------------------------------------- */
+  .geo-piece {
+    --bg: #f4f5f2;
+    --fg: #1b2225;
+    --muted: #56626a;
+    --rule: #d2d8d5;
+    --panel: #e9ecea;
+    --accent: #b4482c;
+    box-sizing: border-box;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family:
+      "IBM Plex Sans",
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding-top: 32px;
+    padding-bottom: 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-color-scheme: dark) {
+    .geo-piece:not([data-theme="light"]) {
+      --bg: #151a1c;
+      --fg: #e3e8e8;
+      --muted: #9aa6aa;
+      --rule: #2d3639;
+      --panel: #1d2427;
+      --accent: #e27d5f;
+      color-scheme: dark;
+    }
+  }
+  .geo-piece[data-theme="dark"] {
+    --bg: #151a1c;
+    --fg: #e3e8e8;
+    --muted: #9aa6aa;
+    --rule: #2d3639;
+    --panel: #1d2427;
+    --accent: #e27d5f;
+    color-scheme: dark;
+  }
+
+  /* Type scale: display serif for headings, Plex Sans for running text, Plex Mono for labels and numbers */
+  .geo-piece h1,
+  .geo-piece h2,
+  .geo-piece h3 {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    text-wrap: balance;
+    margin: 0;
+  }
+  .geo-piece h1 {
+    font-size: clamp(28px, 6.2vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .geo-piece h2 {
+    font-size: clamp(21px, 3.4vw, 26px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .geo-piece h3 {
+    font-size: 18px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .geo-piece p {
+    margin: 0;
+  }
+  .geo-piece a {
+    color: var(--fg);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .geo-piece a:focus-visible,
+  .geo-piece button:focus-visible,
+  .geo-piece input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .geo-piece .geo-kicker {
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .geo-piece .geo-deck {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 62ch;
+    margin-top: 16px;
+  }
+  .geo-piece .geo-question {
+    margin-top: 14px;
+    max-width: 62ch;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent);
+  }
+  .geo-piece .geo-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  .geo-piece .geo-section {
+    margin-top: 48px;
+    min-width: 0;
+  }
+  .geo-piece .geo-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* Map frame. Height adjusts to the viewport and never drops below a usable size on phones. */
+  .geo-piece .geo-map {
+    width: 100%;
+    height: min(68vh, 620px);
+    min-height: 380px;
+    border: 1px solid var(--rule);
+    background: #e6e9e6;
+    max-width: 100%;
+  }
+  .geo-piece .geo-map-fallback {
+    display: none;
+    padding: 24px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* Layer toggles and legend sit under the map */
+  .geo-piece .geo-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 28px;
+    margin-top: 18px;
+  }
+  @media (max-width: 760px) {
+    .geo-piece .geo-controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .geo-toggles {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .geo-piece .geo-toggles legend {
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding: 0;
+  }
+  .geo-piece .geo-toggles label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--rule);
+    padding: 6px 10px;
+    font-size: 13.5px;
+    cursor: pointer;
+    background: var(--panel);
+  }
+  .geo-piece .geo-toggles input {
+    accent-color: var(--accent);
+    margin: 0;
+  }
+
+  /* Legend swatches use fixed map colors so they match the drawn symbols in both themes */
+  .geo-piece .geo-legend {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .geo-piece .geo-legend-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    font-size: 13.5px;
+  }
+  .geo-piece .sw {
+    position: relative;
+    display: block;
+    width: 40px;
+    height: 26px;
+  }
+  .geo-piece .sw::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+  }
+  .geo-piece .sw-placed::before {
+    left: 14px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #b4482c;
+    border: 1px solid #f4f5f2;
+  }
+  .geo-piece .sw-vessel::before {
+    left: 14px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #f4f5f2;
+    border: 2px solid #b4482c;
+  }
+  .geo-piece .sw-approx::before {
+    left: 8px;
+    top: 1px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(180, 72, 44, 0.12);
+    border: 1.5px dashed #b4482c;
+  }
+  .geo-piece .sw-cable::before {
+    left: 0;
+    top: 12px;
+    width: 40px;
+    height: 3px;
+    background: #3d5a6c;
+  }
+  .geo-piece .sw-gas::before {
+    left: 0;
+    top: 12px;
+    width: 40px;
+    height: 0;
+    border-top: 3px dashed #a07d2b;
+  }
+  .geo-piece .sw-place::before {
+    left: 16px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1b2225;
+  }
+  @media (prefers-color-scheme: dark) {
+    .geo-piece:not([data-theme="light"]) .sw-place::before {
+      background: #e3e8e8;
+    }
+  }
+  .geo-piece[data-theme="dark"] .sw-place::before {
+    background: #e3e8e8;
+  }
+
+  /* Map overlays, scoped */
+  .geo-piece .leaflet-container {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  .geo-piece .leaflet-control-attribution,
+  .geo-piece .leaflet-control-scale-line {
+    font-size: 10.5px;
+    background: rgba(244, 245, 242, 0.85);
+    color: #1b2225;
+  }
+  .geo-piece .leaflet-control-scale-line {
+    border: 2px solid #1b2225;
+    border-top: none;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .geo-piece .geo-tip {
+    background: #f4f5f2;
+    color: #1b2225;
+    border: 1px solid #b9c1bd;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+  .geo-piece .geo-tip::before {
+    display: none;
+  }
+  .geo-piece .leaflet-popup-content-wrapper {
+    border-radius: 0;
+    background: #f4f5f2;
+    color: #1b2225;
+  }
+  .geo-piece .leaflet-popup-tip {
+    background: #f4f5f2;
+  }
+  .geo-piece .leaflet-popup-content {
+    margin: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    width: min(300px, 70vw) !important;
+  }
+  .geo-piece .leaflet-popup-content p {
+    margin: 0 0 6px;
+  }
+  .geo-piece .geo-pop-title {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 6px !important;
+  }
+
+  /* Findings: one claim per row, confidence label in its own column */
+  .geo-piece .geo-claim {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .geo-piece .geo-claim:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .geo-piece .geo-claim p {
+    max-width: 68ch;
+  }
+  .geo-piece .geo-claim p + p {
+    margin-top: 8px;
+  }
+  @media (max-width: 640px) {
+    .geo-piece .geo-claim {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+  .geo-piece .geo-claim-head {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .geo-piece .conf {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 2px 8px;
+    border: 1px solid var(--fg);
+    white-space: nowrap;
+  }
+  /* Form carries the level as well as the word: solid, dashed, dotted */
+  .geo-piece .conf-high {
+    border-style: solid;
+  }
+  .geo-piece .conf-moderate {
+    border-style: dashed;
+  }
+  .geo-piece .conf-low {
+    border-style: dotted;
+  }
+  .geo-piece .conf-spec {
+    border-style: dotted;
+    color: var(--muted);
+    border-color: var(--muted);
+  }
+  .geo-piece .geo-conf-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .geo-piece .geo-conf-range {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Incident table. It scrolls inside its own container on phones. */
+  .geo-piece .geo-tbl {
+    overflow-x: auto;
+    margin-top: 8px;
+    border-top: 1px solid var(--fg);
+    min-width: 0;
+  }
+  .geo-piece .geo-tbl table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .geo-piece .geo-tbl th {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: bottom;
+  }
+  .geo-piece .geo-tbl td {
+    padding: 12px 14px 12px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .geo-piece .geo-tbl td.geo-date {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .geo-piece .geo-tbl tr.geo-ctx td {
+    color: var(--muted);
+  }
+  .geo-piece .geo-tbl .geo-tag {
+    display: block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Method & Sources */
+  .geo-piece .geo-method {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+  }
+  @media (max-width: 760px) {
+    .geo-piece .geo-method {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .geo-piece .geo-method > div {
+    min-width: 0;
+  }
+  .geo-piece .geo-method ol,
+  .geo-piece .geo-method ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .geo-piece .geo-method li {
+    margin-bottom: 6px;
+  }
+  .geo-piece .geo-method .geo-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .geo-piece .geo-method p + p {
+    margin-top: 8px;
+  }
+
+  .geo-piece .geo-btn {
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid var(--fg);
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  .geo-piece .geo-btn:hover {
+    background: var(--panel);
+  }
+  .geo-piece .geo-dl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 16px;
+  }
+  .geo-piece .geo-dl-msg {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .geo-piece .geo-foot {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
+
+<div class="geo-piece" data-theme-scope="geo-piece">
+  <main class="geo-wrap">
+    <header>
+      <p class="geo-kicker">
+        GEOINT / open-source analysis &middot; Baltic Sea &middot; Seabed
+        infrastructure
+      </p>
+      <h1>Anchor drag and seabed cable breaks, Baltic Sea, 2023 to 2026</h1>
+      <p class="geo-deck">
+        Six breaks between October 2023 and January 2026, plus two older context
+        cases. Each is placed from the most precise position a source publishes.
+      </p>
+      <p class="geo-question">
+        <strong>The question:</strong> where did the breaks happen, and how well
+        do open sources support an anchor as the cause?
+      </p>
+    </header>
+
+    <!-- ============================================================
+       MAP SECTION
+       Leaflet map. Layer toggles and legend sit below it.
+       ============================================================ -->
+    <section class="geo-section" aria-labelledby="map-h">
+      <h2 id="map-h">Positions</h2>
+      <p class="geo-note">
+        Extent 54.0 to 60.6 N, 11.0 to 30.5 E. Click a marker or line for the
+        source's wording on position and status. Places are labelled where space
+        allows.
+      </p>
+
+      <div
+        id="geo-map"
+        class="geo-map"
+        role="region"
+        aria-label="Map of Baltic seabed incidents, cables and pipelines"
+      ></div>
+      <p id="geo-map-fallback" class="geo-map-fallback">
+        The map library did not load, so the map cannot be drawn. The incident
+        table below carries the same records.
+      </p>
+
+      <div class="geo-controls">
+        <fieldset class="geo-toggles">
+          <legend>Layers</legend>
+          <label
+            ><input type="checkbox" id="t-placed" checked /> Placed
+            incidents</label
+          >
+          <label
+            ><input type="checkbox" id="t-vessel" checked /> Vessel
+            positions</label
+          >
+          <label
+            ><input type="checkbox" id="t-approx" checked /> Area markers</label
+          >
+          <label
+            ><input type="checkbox" id="t-cable" checked /> Telecom and power
+            cables</label
+          >
+          <label
+            ><input type="checkbox" id="t-gas" checked /> Gas pipeline</label
+          >
+          <label><input type="checkbox" id="t-place" checked /> Places</label>
+        </fieldset>
+
+        <div class="geo-legend" aria-label="Legend">
+          <div class="geo-legend-row">
+            <span class="sw sw-placed" aria-hidden="true"></span>
+            <p>
+              <strong>Placed incident.</strong> Position derived from a
+              published distance. Only the Balticconnector point is placed this
+              way.
+            </p>
+          </div>
+          <div class="geo-legend-row">
+            <span class="sw sw-vessel" aria-hidden="true"></span>
+            <p>
+              <strong>Vessel position.</strong> Where the ship was reported at
+              the time of the incident or boarding. This is not the damage site.
+            </p>
+          </div>
+          <div class="geo-legend-row">
+            <span class="sw sw-approx" aria-hidden="true"></span>
+            <p>
+              <strong>Area marker.</strong> A sea centroid or town point, used
+              where no damage position is published. Size is not to scale.
+            </p>
+          </div>
+          <div class="geo-legend-row">
+            <span class="sw sw-cable" aria-hidden="true"></span>
+            <p>
+              <strong>Telecom or power cable.</strong> Straight line between
+              published end points. Not an as-laid route.
+            </p>
+          </div>
+          <div class="geo-legend-row">
+            <span class="sw sw-gas" aria-hidden="true"></span>
+            <p>
+              <strong>Gas pipeline.</strong> Balticconnector offshore section
+              only, straight line between Ingå and Paldiski.
+            </p>
+          </div>
+          <div class="geo-legend-row">
+            <span class="sw sw-place" aria-hidden="true"></span>
+            <p>
+              <strong>Place.</strong> Coordinate from the English Wikipedia
+              infobox for the named town or port.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       FINDINGS
+       Each claim carries Eric's confidence scale.
+       ============================================================ -->
+    <section class="geo-section" aria-labelledby="find-h">
+      <h2 id="find-h">What the sources support</h2>
+
+      <article class="geo-claim">
+        <div class="geo-conf-col">
+          <span class="conf conf-high">High</span>
+          <span class="geo-conf-range">85 to 95%</span>
+        </div>
+        <div>
+          <p class="geo-claim-head">
+            Anchor contact broke three of the six cables or pipelines.
+          </p>
+          <p>
+            Balticconnector (Oct 2023): seabed gouges, and the ship's port
+            anchor had lost much of one fluke. Eagle S (Dec 2024): the court
+            found the port anchor dragged for more than three hours, about 90 km
+            by the court's figure. Fitburg (Dec 2025): an anchor drag track was
+            found and prosecutors charge that the drag cut two cables.
+          </p>
+        </div>
+      </article>
+
+      <article class="geo-claim">
+        <div class="geo-conf-col">
+          <span class="conf conf-moderate">Moderate</span>
+          <span class="geo-conf-range">60 to 85%</span>
+        </div>
+        <div>
+          <p class="geo-claim-head">
+            The Vezhen break (Jan 2025) was an accidental anchor strike.
+          </p>
+          <p>
+            The operator said the anchor dropped in high winds and may have
+            struck the cable. A Swedish prosecutor ruled the breach accidental
+            and released the vessel. No position is published.
+          </p>
+        </div>
+      </article>
+
+      <article class="geo-claim">
+        <div class="geo-conf-col">
+          <span class="conf conf-low">Low</span>
+          <span class="geo-conf-range">30 to 60%</span>
+        </div>
+        <div>
+          <p class="geo-claim-head">
+            The Yi Peng 3 breaks (Nov 2024) were caused by anchor drag.
+          </p>
+          <p>
+            Investigators reported suspicion of a drag of more than 160 km,
+            based on the ship's anchor and AIS record. Sweden's accident
+            investigator later found no conclusive evidence of a deliberate
+            drag. No court has ruled, and no damage position is published.
+          </p>
+        </div>
+      </article>
+
+      <article class="geo-claim">
+        <div class="geo-conf-col">
+          <span class="conf conf-spec">Speculative</span>
+          <span class="geo-conf-range">under 30%</span>
+        </div>
+        <div>
+          <p class="geo-claim-head">
+            Any of the six breaks was deliberate, as established by a court.
+          </p>
+          <p>
+            Eagle S and Fitburg are both charged with aggravated criminal
+            mischief, and both cases are unresolved. No verdict exists for any
+            case. Charges are allegations, not findings.
+          </p>
+        </div>
+      </article>
+
+      <article class="geo-claim">
+        <div class="geo-conf-col">
+          <span class="conf conf-high">High</span>
+          <span class="geo-conf-range">85 to 95%</span>
+        </div>
+        <div>
+          <p class="geo-claim-head">
+            Position decides jurisdiction in these cases, so the map matters
+            more than it looks.
+          </p>
+          <p>
+            The Eagle S District Court dismissed the case in October 2025 on
+            UNCLOS grounds. On 27 August 2026 the Helsinki Court of Appeal held
+            that Finland has jurisdiction and sent the case back for trial.
+            Fitburg's defence makes the same argument. No source says whether
+            the Eagle S ruling was taken further.
+          </p>
+        </div>
+      </article>
+
+      <article class="geo-claim">
+        <div class="geo-conf-col">
+          <span class="conf conf-high">High</span>
+          <span class="geo-conf-range">85 to 95%</span>
+        </div>
+        <div>
+          <p class="geo-claim-head">
+            No source published a damage coordinate for any of the six
+            incidents.
+          </p>
+          <p>
+            Every point on the map is a vessel position, an area marker, or a
+            point derived from a distance. This holds for the sources read. A
+            damage position may exist in investigation files that were not
+            reachable.
+          </p>
+        </div>
+      </article>
+
+      <article class="geo-claim">
+        <div class="geo-conf-col">
+          <span class="conf conf-spec">Speculative</span>
+          <span class="geo-conf-range">under 30%</span>
+        </div>
+        <div>
+          <p class="geo-claim-head">
+            The six breaks cluster in winter, and that clustering means
+            something.
+          </p>
+          <p>
+            All six fall between October and February. Six events cannot test
+            seasonality, and no weather or traffic data was tested against them.
+            The grouping is noted, not explained.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="geo-section" aria-labelledby="conf-h">
+      <h2 id="conf-h">Where sources disagree</h2>
+      <p class="geo-note">
+        Each conflict is shown as the sources state it. None has been resolved
+        by this analysis.
+      </p>
+      <article class="geo-claim">
+        <div><span class="conf conf-spec">Eagle S drag length</span></div>
+        <div>
+          <p>
+            Police gave "several tens of kilometres" in early reporting, as
+            cited on Wikipedia. The court figure, reported by The Record in
+            August 2026, is about 90 km. The court figure is used on the map and
+            in the table.
+          </p>
+        </div>
+      </article>
+      <article class="geo-claim">
+        <div><span class="conf conf-spec">Fitburg drag length</span></div>
+        <div>
+          <p>
+            Reports from January 2026 said "tens of kilometres". Prosecutors,
+            reported in June 2026, say at least 130 km. The later prosecution
+            figure is the one cited here, but the drag track was never measured
+            in the sources read.
+          </p>
+        </div>
+      </article>
+      <article class="geo-claim">
+        <div><span class="conf conf-spec">Fitburg damage location</span></div>
+        <div>
+          <p>
+            The ship was boarded in Finland's exclusive economic zone. The
+            National Bureau of Investigation said in March 2026 that the cable
+            was damaged by the anchor in Estonia's exclusive economic zone. The
+            two positions are not reconciled in any source read.
+          </p>
+        </div>
+      </article>
+      <article class="geo-claim">
+        <div><span class="conf conf-spec">Balticconnector location</span></div>
+        <div>
+          <p>
+            Wikipedia states the damage was in Finland's exclusive economic
+            zone. NORSAR's probable-explosion point is 40 km north of Paldiski,
+            which is in the Estonian port area. Whether these agree depends on
+            an economic zone boundary that no source read draws.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+       INCIDENT TABLE
+       ============================================================ -->
+    <section class="geo-section" aria-labelledby="tbl-h">
+      <h2 id="tbl-h">Incident record</h2>
+      <p class="geo-note">
+        Rows 1 to 6 are the analysis window. Rows 7 and 8 are context and sit
+        outside it. The table scrolls sideways on narrow screens.
+      </p>
+      <div class="geo-tbl">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Infrastructure</th>
+              <th scope="col">Vessel</th>
+              <th scope="col">Position</th>
+              <th scope="col">Status at 3 Nov 2026</th>
+              <th scope="col">Cause confidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="geo-date">7 to 8 Oct 2023</td>
+              <td>
+                Balticconnector gas pipeline. EE-S1 fibre, partly severed 7 Oct.
+              </td>
+              <td>
+                NewNew Polar Bear<span class="geo-tag">Hong Kong flag</span>
+              </td>
+              <td>
+                Placed 40 km north of Paldiski, from NORSAR's probable-explosion
+                point. Damage site not published.
+              </td>
+              <td>
+                Anchor recovered 24 Oct 2023. China acknowledged accidental
+                damage in Aug 2024. Captain reportedly remanded in Hong Kong
+                (May 2025). Hearing expected early 2027.
+              </td>
+              <td>
+                <span class="conf conf-high">High</span
+                ><span class="geo-tag">Anchor contact</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="geo-date">17 to 18 Nov 2024</td>
+              <td>
+                BCS East-West Interlink (218 km, stated). C-Lion1, Helsinki to
+                Rostock.
+              </td>
+              <td>Yi Peng 3<span class="geo-tag">China</span></td>
+              <td>
+                Vessel position: Kattegat anchorage from 20 Nov. C-Lion1 fault
+                reported off Öland. No damage coordinate.
+              </td>
+              <td>
+                No court outcome. Observers from four states boarded on 19 Dec
+                2024. Swedish accident investigator found no conclusive evidence
+                of deliberate drag (Apr 2025).
+              </td>
+              <td>
+                <span class="conf conf-low">Low</span
+                ><span class="geo-tag"
+                  >Anchor drag. Deliberate: speculative.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td class="geo-date">25 Dec 2024</td>
+              <td>
+                Estlink 2 power cable, Finland to Estonia. Four telecom cables.
+              </td>
+              <td>Eagle S<span class="geo-tag">Cook Islands flag</span></td>
+              <td>
+                Area marker, Gulf of Finland. Boarded in Finnish territorial
+                waters at 00:28 on 26 Dec. Damage point not published.
+              </td>
+              <td>
+                District Court dismissed the case on 3 Oct 2025 on UNCLOS
+                grounds. Court of Appeal ruled on 27 Aug 2026 that Finland has
+                jurisdiction and remitted for trial. No trial date in sources
+                read.
+              </td>
+              <td>
+                <span class="conf conf-high">High</span
+                ><span class="geo-tag">Drag per court. Intent untried.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="geo-date">26 Jan 2025</td>
+              <td>Latvia to Gotland fibre cable (TV and radio).</td>
+              <td>Vezhen<span class="geo-tag">Malta flag</span></td>
+              <td>No position published. Not drawn.</td>
+              <td>
+                Swedish prosecutor ruled the breach accidental. Vessel released.
+              </td>
+              <td>
+                <span class="conf conf-moderate">Moderate</span
+                ><span class="geo-tag">Accidental</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="geo-date">31 Dec 2025</td>
+              <td>Elisa and Arelion telecom cables, Finland to Estonia.</td>
+              <td>
+                Fitburg<span class="geo-tag"
+                  >St Vincent and the Grenadines flag</span
+                >
+              </td>
+              <td>
+                Vessel position at Kantvik, Kirkkonummi. Boarded in Finland's
+                zone; damage placed in Estonia's zone by NBI (Mar 2026).
+              </td>
+              <td>
+                Captain and bosun charged, reported 15 and 16 Jun 2026:
+                aggravated criminal mischief and aggravated interference with
+                telecommunications. No hearing date. Jurisdiction disputed.
+              </td>
+              <td>
+                <span class="conf conf-high">High</span
+                ><span class="geo-tag">Anchor contact. Intent untried.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="geo-date">2 Jan 2026</td>
+              <td>
+                Arelion cable, Šventoji to Liepāja. Towns 65 km apart; cable
+                length not stated.
+              </td>
+              <td>
+                Unnamed ship boarded at Liepāja<span class="geo-tag"
+                  >Name and flag not given</span
+                >
+              </td>
+              <td>Area marker at Liepāja. Damage site not published.</td>
+              <td>
+                Police found no evidence linking the boarded ship (5 Jan). No
+                later outcome in sources read.
+              </td>
+              <td><span class="conf conf-spec">Not established</span></td>
+            </tr>
+            <tr class="geo-ctx">
+              <td class="geo-date">28 Feb 2022</td>
+              <td>Bornholm power cable, Sweden to Denmark.</td>
+              <td>Samus Swan (tanker)</td>
+              <td>Not published. Not drawn.</td>
+              <td>
+                Anchor fouled the cable. Context only, outside the window.
+              </td>
+              <td><span class="geo-tag">Context</span></td>
+            </tr>
+            <tr class="geo-ctx">
+              <td class="geo-date">26 Sep 2022</td>
+              <td>Nord Stream 1 and 2 gas pipelines, off Bornholm.</td>
+              <td>None named</td>
+              <td>Explosions. Three of four pipelines ruptured. Not drawn.</td>
+              <td>
+                Sweden and Denmark closed their investigations in 2024 without
+                naming suspects. Context only.
+              </td>
+              <td>
+                <span class="geo-tag">Context. Explosive, not anchor.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       METHOD AND SOURCES
+       ============================================================ -->
+    <section class="geo-section" aria-labelledby="method-h">
+      <h2 id="method-h">Method and sources</h2>
+      <div class="geo-method">
+        <div>
+          <h3>Processing</h3>
+          <ol>
+            <li>
+              Incident records come from Wikipedia's incident table and four
+              incident articles. They are cross-checked against the Reuters
+              factbox, news reports, and the prosecution and court reports where
+              those were reachable.
+            </li>
+            <li>
+              Place coordinates are the infobox values on English Wikipedia for
+              Ust-Luga, Saint Petersburg, Helsinki, Rostock, Šventoji,
+              Katthammarsvik, Liepāja, Ingå and Paldiski. Precision is about
+              0.01 degree, roughly 1 km.
+            </li>
+            <li>
+              The Balticconnector point is Paldiski's latitude plus 40 km north
+              (0.360 degree), from NORSAR's reported position. It is labelled
+              derived.
+            </li>
+            <li>
+              Cable lines are straight segments between published end points.
+              They are not as-laid routes. Stated and straight-line lengths are
+              kept in the data: BCS East-West is 218 km stated and 207 km
+              straight. Balticconnector offshore is 77 km both ways.
+            </li>
+            <li>
+              Distances use the great-circle (haversine) formula with Earth
+              radius 6,371.0088 km.
+            </li>
+            <li>
+              Coordinate reference: WGS84 longitude and latitude (EPSG:4326).
+              The map view uses Web Mercator (EPSG:3857), which Leaflet handles
+              by default. No reprojection was needed.
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h3>Limitations</h3>
+          <ul>
+            <li>
+              The Finnish National Police release on the Fitburg case returned a
+              client error and was not read.
+            </li>
+            <li>
+              Wikipedia and the Reuters factbox are secondary compilations.
+              Their figures are treated as leads and cross-checked where a
+              primary report was reachable.
+            </li>
+            <li>
+              No AIS track data, bathymetry, or satellite imagery was pulled.
+              The NASA FIRMS, USGS and Overpass hosts were blocked from the
+              analysis environment.
+            </li>
+            <li>
+              Charges are not convictions. No verdict exists in any of the six
+              cases.
+            </li>
+            <li>
+              Six events cannot support a pattern claim. Seasonality and
+              regional trends are not tested.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Assumptions</h3>
+          <ul>
+            <li>
+              A court or prosecutor's stated drag length takes precedence over a
+              press estimate.
+            </li>
+            <li>
+              "Charged" means a formal charge. It does not mean a finding of
+              guilt.
+            </li>
+            <li>
+              A vessel position marks where the ship was reported, not where a
+              cable broke.
+            </li>
+            <li>
+              An area marker is a sea centroid or town point. It is not a damage
+              site.
+            </li>
+            <li>
+              Cable routes are drawn as straight lines between their stated
+              ends. Real alignments will differ.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Sources, accessed 3 Nov 2026</h3>
+          <ul>
+            <li>
+              <a
+                href="https://en.wikipedia.org/wiki/Baltic_Sea_underwater_infrastructure_incidents"
+                >Wikipedia: Baltic Sea underwater infrastructure incidents</a
+              >
+            </li>
+            <li>
+              <a href="https://en.wikipedia.org/wiki/Balticconnector"
+                >Wikipedia: Balticconnector</a
+              >
+            </li>
+            <li>
+              <a href="https://en.wikipedia.org/wiki/2024_Estlink_2_incident"
+                >Wikipedia: 2024 Estlink 2 incident</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://en.wikipedia.org/wiki/2024_Baltic_Sea_submarine_cable_disruptions"
+                >Wikipedia: 2024 Baltic Sea submarine cable disruptions</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://en.wikipedia.org/wiki/2025_Elisa_data_cable_incident"
+                >Wikipedia: 2025 Elisa data cable incident</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.bairdmaritime.com/marine-projects/marine-infrastructure/factbox-suspected-underwater-cable-sabotage-in-the-baltic-sea"
+                >Reuters factbox via Baird Maritime</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://gcaptain.com/latvia-police-board-vessel-after-baltic-sea-telecom-cable-breach/"
+                >gCaptain: Latvia police board vessel (4 Jan 2026)</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://therecord.media/finland-appeals-court-revives-case-against-eagle-s"
+                >The Record: Finland appeals court revives case against Eagle S
+                (27 Aug 2026)</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.syyttajalaitos.fi/en/news/news-archive/prosecutor-appeals-judgement-in-the-eagle-s-case/"
+                >National Prosecution Authority of Finland: prosecutor appeals
+                judgement (9 Oct 2025)</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.technologyslegaledge.com/2026/09/the-eagle-s-case-update/"
+                >Technology's Legal Edge: The Eagle S case update (4 Sep
+                2026)</a
+              >
+            </li>
+            <li>
+              <a href="https://en.portnews.ru/news/392930/"
+                >PortNews: Finland charges Fitburg captain and bosun (16 Jun
+                2026)</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://maritime-executive.com/article/finland-prosecutes-captain-and-bosun-in-anchor-dragging-incident"
+                >The Maritime Executive: Finland prosecutes captain and bosun
+                (15 Jun 2026)</a
+              >
+            </li>
+            <li>
+              Place coordinates: English Wikipedia infobox pages, for example
+              <a href="https://en.wikipedia.org/wiki/Paldiski"
+                >Paldiski</a
+              >
+              and <a href="https://en.wikipedia.org/wiki/Ust-Luga">Ust-Luga</a>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="geo-dl-row">
+        <button type="button" class="geo-btn" id="geo-dl">
+          Download GeoJSON
+        </button>
+        <span class="geo-dl-msg" id="geo-dl-msg"
+          >This is the same data the map draws, as one GeoJSON file.</span
+        >
+      </div>
+    </section>
+
+    <footer class="geo-foot">
+      Basemap: CARTO Positron on OpenStreetMap data. Map library: Leaflet 1.9.4.
+      Page built from open reporting only. Not an official record of any
+      investigation.
+    </footer>
+  </main>
+
+  <!-- ============================================================
+     DATA BLOCK: GeoJSON FeatureCollection
+     Every map layer and popup reads from this block. To update
+     the map, replace the JSON inside the script element below.
+     Coordinates are [longitude, latitude] in WGS84.
+     ============================================================ -->
+  <script type="application/json" id="geo-data">
+    {
+ "type": "FeatureCollection",
+ "name": "baltic_seabed_incidents_2026-11-03",
+ "crs_note": "WGS84 (EPSG:4326), lon/lat. Place coordinates are Wikipedia infobox values. Lines are schematic straight segments between those points, not as-laid routes.",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.27694,
+     59.66028
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Ust-Luga",
+    "role": "Port. Departure port of Yi Peng 3 (15 Nov 2024) and Eagle S (Dec 2024).",
+    "label": true,
+    "dir": "top",
+    "coord_src": "https://en.wikipedia.org/wiki/Ust-Luga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.30861,
+     59.9375
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Saint Petersburg",
+    "role": "Port. Reported origin of Fitburg's voyage to Haifa (Dec 2025).",
+    "label": true,
+    "dir": "right",
+    "coord_src": "https://en.wikipedia.org/wiki/Saint_Petersburg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.9375,
+     60.17083
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Helsinki",
+    "role": "C-Lion1 Finnish end (Helsinki to Rostock, about 1,200 km per Reuters). Route not drawn.",
+    "label": false,
+    "dir": "top",
+    "coord_src": "https://en.wikipedia.org/wiki/Helsinki"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.133,
+     54.083
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Rostock",
+    "role": "C-Lion1 German end. Route not drawn.",
+    "label": true,
+    "dir": "right",
+    "coord_src": "https://en.wikipedia.org/wiki/Rostock"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.0812,
+     56.0298
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Šventoji",
+    "role": "Landing area for BCS East-West (to Gotland) and the Arelion cable to Liepāja.",
+    "label": false,
+    "dir": "left",
+    "coord_src": "https://en.wikipedia.org/wiki/%C5%A0ventoji,_Lithuania"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.848033,
+     57.434233
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Katthammarsvik",
+    "role": "Gotland landing of BCS East-West.",
+    "label": false,
+    "dir": "left",
+    "coord_src": "https://en.wikipedia.org/wiki/Katthammarsvik"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.01389,
+     56.51167
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Liepāja",
+    "role": "Port. Ship boarded here 4 Jan 2026 after the Arelion cable fault.",
+    "label": false,
+    "dir": "left",
+    "coord_src": "https://en.wikipedia.org/wiki/Liep%C4%81ja"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.00472,
+     60.04556
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Ingå",
+    "role": "Finnish end of the Balticconnector offshore section.",
+    "label": false,
+    "dir": "left",
+    "coord_src": "https://en.wikipedia.org/wiki/Ing%C3%A5"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.05,
+     59.35
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Paldiski",
+    "role": "Estonian end of the Balticconnector offshore section.",
+    "label": false,
+    "dir": "left",
+    "coord_src": "https://en.wikipedia.org/wiki/Paldiski"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      21.0812,
+      56.0298
+     ],
+     [
+      18.848033,
+      57.434233
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "link",
+    "name": "BCS East-West Interlink",
+    "ltype": "data",
+    "from": "Šventoji",
+    "to": "Katthammarsvik",
+    "stated_km": 218,
+    "straight_km": 207.2,
+    "note": "Telecom. Depth 100 to 150 m per Wikipedia. Faulted 17 Nov 2024."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      24.00472,
+      60.04556
+     ],
+     [
+      24.05,
+      59.35
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "link",
+    "name": "Balticconnector (offshore section)",
+    "ltype": "gas",
+    "from": "Ingå",
+    "to": "Paldiski",
+    "stated_km": 77,
+    "straight_km": 77.4,
+    "note": "Gas pipeline, 500 mm, 80 bar. Damaged 8 Oct 2023."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      21.0812,
+      56.0298
+     ],
+     [
+      21.01389,
+      56.51167
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "link",
+    "name": "Arelion Šventoji-Liepāja",
+    "ltype": "data",
+    "from": "Šventoji",
+    "to": "Liepāja",
+    "stated_km": null,
+    "straight_km": 53.7,
+    "note": "Telecom. Towns 65 km apart per gCaptain; cable length not stated. Straight line drawn between town points, not a route. Damaged 2 Jan 2026."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.05,
+     59.7097
+    ]
+   },
+   "properties": {
+    "kind": "incident",
+    "id": "BC-2023",
+    "short": "Balticconnector",
+    "date_start": "2023-10-07",
+    "date_end": "2023-10-08",
+    "tier": "A",
+    "pos_class": "derived",
+    "pos_note": "Derived: NORSAR placed a probable explosion 40 km north of Paldiski at 01:20 local on 8 Oct 2023. Point is Paldiski plus 0.3597 deg latitude. Investigators later described the damage as mechanical. Uncertainty not published.",
+    "title": "Balticconnector gas pipeline and EE-S1 telecom cable",
+    "infra": "Balticconnector (Finland-Estonia gas); EE-S1 (Sweden-Estonia fibre, partly severed 7 Oct)",
+    "vessel": "NewNew Polar Bear",
+    "flag": "Hong Kong",
+    "origin": "Not stated in sources read",
+    "evidence": "Seabed gouges; port anchor missing much of one fluke; anchor recovered 24 Oct 2023; China acknowledged responsibility for accidental damage (12 Aug 2024). Sevmorput was nearby and not named as cause.",
+    "status": "Captain remanded in Hong Kong (May 2025). Hearing expected early 2027.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Balticconnector",
+     "https://en.wikipedia.org/wiki/Baltic_Sea_underwater_infrastructure_incidents"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.653553,
+     56.41165
+    ]
+   },
+   "properties": {
+    "kind": "incident",
+    "id": "YP3-2024",
+    "short": "Yi Peng 3",
+    "date_start": "2024-11-17",
+    "date_end": "2024-11-18",
+    "tier": "B",
+    "pos_class": "vessel",
+    "pos_note": "Vessel position, not a damage site. Where Yi Peng 3 was stationed in the Kattegat from 20 Nov 2024 (printed on Wikipedia). Damage positions were not published; the C-Lion1 fault is reported off Öland.",
+    "title": "BCS East-West and C-Lion1 telecom cables",
+    "infra": "BCS East-West (Šventoji-Gotland, 218 km); C-Lion1 (Helsinki-Rostock)",
+    "vessel": "Yi Peng 3",
+    "flag": "China (Chinese-registered per Wikipedia reference)",
+    "origin": "Ust-Luga, left 15 Nov 2024",
+    "evidence": "AIS off for 7.5 h; crossed BCS East-West off Gotland 17 Nov; AIS back on south of Öland 22:41 UTC. Anchor-drag of over 160 km is reported suspicion (WSJ via Wikipedia). Swedish accident authority found no conclusive evidence of deliberate drag (Apr 2025).",
+    "status": "No court outcome in sources read. Observers from four states boarded 19 Dec 2024.",
+    "src": [
+     "https://en.wikipedia.org/wiki/2024_Baltic_Sea_submarine_cable_disruptions",
+     "https://www.bairdmaritime.com/marine-projects/marine-infrastructure/factbox-suspected-underwater-cable-sabotage-in-the-baltic-sea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0,
+     59.833
+    ]
+   },
+   "properties": {
+    "kind": "incident",
+    "id": "ES-2024",
+    "short": "Eagle S",
+    "date_start": "2024-12-25",
+    "date_end": "2024-12-25",
+    "tier": "A",
+    "pos_class": "area",
+    "pos_note": "Area marker only: Gulf of Finland centroid (Wikipedia). The damage position is not published in any source read. Boarded in Finnish territorial waters at 00:28 on 26 Dec.",
+    "title": "Estlink 2 power cable and four telecom cables",
+    "infra": "Estlink 2 (Finland-Estonia power, capacity 1,016 to 358 MW); four telecom cables",
+    "vessel": "Eagle S",
+    "flag": "Cook Islands",
+    "origin": "Ust-Luga",
+    "evidence": "Port anchor dragged about 90 km for over 3 h (court, per The Record); anchor recovered from about 80 m near the end of the drag mark. Court found the crew's statement that both anchors were secured false. Earlier police figure: several tens of km.",
+    "status": "District Court dismissed charges 3 Oct 2025 (UNCLOS limits). Helsinki Court of Appeal held Finland has jurisdiction on 27 Aug 2026 and remitted for trial. Owners seek about EUR 105M civil damages.",
+    "src": [
+     "https://en.wikipedia.org/wiki/2024_Estlink_2_incident",
+     "https://therecord.media/finland-appeals-court-revives-case-against-eagle-s",
+     "https://www.syyttajalaitos.fi/en/news/news-archive/prosecutor-appeals-judgement-in-the-eagle-s-case/",
+     "https://www.technologyslegaledge.com/2026/09/the-eagle-s-case-update/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "kind": "incident",
+    "id": "VZ-2025",
+    "short": "Vezhen",
+    "date_start": "2025-01-26",
+    "date_end": "2025-01-26",
+    "tier": "C",
+    "pos_class": "none",
+    "pos_note": "No position published.",
+    "title": "Latvia-Gotland telecom cable",
+    "infra": "Latvia-Gotland fibre cable",
+    "vessel": "Vezhen",
+    "flag": "Malta",
+    "origin": "Not stated in sources read",
+    "evidence": "Operator said anchor dropped in high winds and may have struck the cable. Swedish prosecutor ruled the breach accidental.",
+    "status": "Closed as accidental; vessel released.",
+    "src": [
+     "https://www.bairdmaritime.com/marine-projects/marine-infrastructure/factbox-suspected-underwater-cable-sabotage-in-the-baltic-sea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.3973222,
+     60.092175
+    ]
+   },
+   "properties": {
+    "kind": "incident",
+    "id": "FB-2025",
+    "short": "Fitburg",
+    "date_start": "2025-12-31",
+    "date_end": "2025-12-31",
+    "tier": "A",
+    "pos_class": "vessel",
+    "pos_note": "Vessel position, not a damage site. Kantvik, Kirkkonummi, where Fitburg was taken. Damage position not published; the NBI said in March 2026 it was in Estonia's EEZ, while the boarding was in Finland's EEZ.",
+    "title": "Elisa and Arelion telecom cables",
+    "infra": "Two Finland-Estonia telecom cables (Elisa Oyj, Arelion Finland Oy); Arelion also reported an Estonia-Sweden cable stopped 30 Dec",
+    "vessel": "Fitburg",
+    "flag": "Saint Vincent and the Grenadines",
+    "origin": "Saint Petersburg, bound for Haifa",
+    "evidence": "Found with anchor down. Drag track first reported as tens of km (Jan 2026); prosecutors now state at least 130 km. NBI: cable clearly damaged by the anchor (Mar 2026).",
+    "status": "Captain and bosun charged June 2026 with aggravated criminal mischief and aggravated interference with telecommunications. Hearing date not set. Defence disputes Finnish jurisdiction. Two other officers under review.",
+    "src": [
+     "https://en.wikipedia.org/wiki/2025_Elisa_data_cable_incident",
+     "https://en.portnews.ru/news/392930/",
+     "https://maritime-executive.com/article/finland-prosecutes-captain-and-bosun-in-anchor-dragging-incident"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.01389,
+     56.51167
+    ]
+   },
+   "properties": {
+    "kind": "incident",
+    "id": "LP-2026",
+    "short": "Liepāja",
+    "date_start": "2026-01-02",
+    "date_end": "2026-01-02",
+    "tier": "B",
+    "pos_class": "area",
+    "pos_note": "Area marker only: Liepāja town point. Latvia's prime minister said damage occurred 'near Liepāja'. No coordinates published.",
+    "title": "Arelion Šventoji-Liepāja telecom cable",
+    "infra": "Arelion cable, Šventoji to Liepāja, 65 km between the towns",
+    "vessel": "Ship boarded at Liepāja (name not given in sources read)",
+    "flag": "Not stated",
+    "origin": "Not stated in sources read",
+    "evidence": "Cause not established. On 5 Jan police found no evidence linking the boarded ship to the damage.",
+    "status": "Investigation continued; no later outcome found in sources read.",
+    "src": [
+     "https://gcaptain.com/latvia-police-board-vessel-after-baltic-sea-telecom-cable-breach/",
+     "https://www.bairdmaritime.com/marine-projects/marine-infrastructure/factbox-suspected-underwater-cable-sabotage-in-the-baltic-sea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "kind": "incident",
+    "id": "BH-2022",
+    "short": "Bornholm",
+    "date_start": "2022-02-28",
+    "date_end": "2022-02-28",
+    "tier": "X",
+    "pos_class": "none",
+    "pos_note": "Context record, outside the analysis window.",
+    "title": "Bornholm power cable",
+    "infra": "Sweden-Denmark power cable",
+    "vessel": "Samus Swan",
+    "flag": "None listed",
+    "origin": "Not stated",
+    "evidence": "Tanker's anchor fouled the cable (Wikipedia table).",
+    "status": "Context only.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Baltic_Sea_underwater_infrastructure_incidents"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "kind": "incident",
+    "id": "NS-2022",
+    "short": "Nord Stream",
+    "date_start": "2022-09-26",
+    "date_end": "2022-09-26",
+    "tier": "X",
+    "pos_class": "none",
+    "pos_note": "Context record. Explosions off Bornholm; different mechanism from anchor drag.",
+    "title": "Nord Stream 1 and 2 gas pipelines",
+    "infra": "Nord Stream 1 and 2",
+    "vessel": "None named",
+    "flag": "Not applicable",
+    "origin": "Not applicable",
+    "evidence": "Several subsea blasts; three of four pipelines ruptured.",
+    "status": "Sweden and Denmark closed their investigations in 2024 without naming suspects; further proceedings in Germany and Italy (Reuters factbox).",
+    "src": [
+     "https://www.bairdmaritime.com/marine-projects/marine-infrastructure/factbox-suspected-underwater-cable-sabotage-in-the-baltic-sea"
+    ]
+   }
+  }
+ ]
+}
+  </script>
+
+  <!-- ============================================================
+     MAP SCRIPT
+     Leaflet 1.9.4 from cdnjs. Draws the layers listed in the
+     data block, wires the layer toggles, and sets up the scale bar.
+     ============================================================ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // Colors used on the map. They are fixed so the legend matches in both themes.
+      var ACC = "#b4482c"; // incidents
+      var CABLE = "#3d5a6c"; // telecom and power cables
+      var GAS = "#a07d2b"; // gas pipeline
+      var INK = "#1b2225"; // places
+
+      var mapEl = document.getElementById("geo-map");
+      var fallback = document.getElementById("geo-map-fallback");
+
+      // If the Leaflet script did not load, show the message and stop here.
+      // The table still carries the records.
+      if (typeof L === "undefined") {
+        mapEl.style.display = "none";
+        fallback.style.display = "block";
+        return;
+      }
+
+      // Read the data block. A parse error stops the map and shows the fallback.
+      var DATA;
+      try {
+        DATA = JSON.parse(document.getElementById("geo-data").textContent);
+      } catch (err) {
+        mapEl.style.display = "none";
+        fallback.style.display = "block";
+        return;
+      }
+
+      // Escape text before it goes into popup HTML.
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+
+      // Build the popup body for a feature from its properties.
+      function popupHtml(p) {
+        var out = [];
+        out.push(
+          '<p class="geo-pop-title">' +
+            esc(p.title || p.name || p.short) +
+            "</p>",
+        );
+        if (p.date_start) {
+          out.push(
+            "<p>" +
+              esc(p.date_start) +
+              (p.date_end && p.date_end !== p.date_start
+                ? " to " + esc(p.date_end)
+                : "") +
+              "</p>",
+          );
+        }
+        if (p.role) out.push("<p>" + esc(p.role) + "</p>");
+        if (p.from && p.to)
+          out.push(
+            "<p><strong>Ends</strong> " +
+              esc(p.from) +
+              " to " +
+              esc(p.to) +
+              "</p>",
+          );
+        if (p.infra)
+          out.push(
+            "<p><strong>Infrastructure</strong> " + esc(p.infra) + "</p>",
+          );
+        if (p.vessel)
+          out.push(
+            "<p><strong>Vessel</strong> " +
+              esc(p.vessel) +
+              (p.flag ? " (" + esc(p.flag) + ")" : "") +
+              "</p>",
+          );
+        if (p.pos_note)
+          out.push("<p><strong>Position</strong> " + esc(p.pos_note) + "</p>");
+        if (p.evidence)
+          out.push("<p><strong>Evidence</strong> " + esc(p.evidence) + "</p>");
+        if (p.status)
+          out.push("<p><strong>Status</strong> " + esc(p.status) + "</p>");
+        if (p.stated_km != null)
+          out.push(
+            "<p><strong>Stated length</strong> " + esc(p.stated_km) + " km</p>",
+          );
+        if (p.straight_km != null)
+          out.push(
+            "<p><strong>Straight line</strong> " +
+              esc(p.straight_km) +
+              " km</p>",
+          );
+        if (p.note) out.push("<p>" + esc(p.note) + "</p>");
+        return out.join("");
+      }
+
+      // Tooltip direction and offset for place labels.
+      function tipDir(d) {
+        return d === "top" || d === "left" || d === "right" ? d : "right";
+      }
+      function tipOff(d) {
+        if (d === "top") return [0, -8];
+        if (d === "left") return [-8, 0];
+        return [8, 0];
+      }
+
+      // Map with a light basemap that suits the subject. No zoom on scroll, so page scroll is not captured.
+      var map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
+      L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+        {
+          subdomains: "abcd",
+          maxZoom: 12,
+          detectRetina: true,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        },
+      ).addTo(map);
+
+      // One layer group per toggle. Order sets stacking: lines first, then markers.
+      var layers = {
+        cable: L.layerGroup(),
+        gas: L.layerGroup(),
+        approx: L.layerGroup(),
+        placed: L.layerGroup(),
+        vessel: L.layerGroup(),
+        place: L.layerGroup(),
+      };
+
+      // Walk the features and sort each into its layer by kind and position class.
+      DATA.features.forEach(function (f) {
+        var p = f.properties || {};
+        var g = f.geometry;
+        if (!g) return; // no coordinates: the table covers these records
+
+        if (p.kind === "link") {
+          // Lines: flip GeoJSON [lon, lat] to Leaflet [lat, lon].
+          var pts = g.coordinates.map(function (c) {
+            return [c[1], c[0]];
+          });
+          var isGas = p.ltype === "gas";
+          var line = L.polyline(
+            pts,
+            isGas
+              ? { color: GAS, weight: 3, dashArray: "6 5", opacity: 0.95 }
+              : { color: CABLE, weight: 2.2, opacity: 0.9 },
+          );
+          line.bindPopup(popupHtml(p));
+          (isGas ? layers.gas : layers.cable).addLayer(line);
+          return;
+        }
+
+        if (p.kind === "place") {
+          var pm = L.circleMarker([g.coordinates[1], g.coordinates[0]], {
+            radius: 3.5,
+            color: "#f4f5f2",
+            weight: 1.5,
+            fillColor: INK,
+            fillOpacity: 1,
+          });
+          pm.bindTooltip(p.name, {
+            permanent: !!p.label,
+            direction: tipDir(p.dir),
+            offset: tipOff(p.dir),
+            className: "geo-tip",
+          });
+          pm.bindPopup(popupHtml(p));
+          layers.place.addLayer(pm);
+          return;
+        }
+
+        if (p.kind === "incident") {
+          // Symbology: solid = placed by a published distance; ring = vessel position; dashed area = no damage point.
+          var target, opts;
+          if (p.pos_class === "derived") {
+            target = layers.placed;
+            opts = {
+              radius: 6,
+              color: "#f4f5f2",
+              weight: 1.5,
+              fillColor: ACC,
+              fillOpacity: 1,
+            };
+          } else if (p.pos_class === "vessel") {
+            target = layers.vessel;
+            opts = {
+              radius: 6,
+              color: ACC,
+              weight: 2,
+              fillColor: "#f4f5f2",
+              fillOpacity: 1,
+            };
+          } else if (p.pos_class === "area") {
+            target = layers.approx;
+            opts = {
+              radius: 11,
+              color: ACC,
+              weight: 1.5,
+              dashArray: "3 3",
+              fillColor: ACC,
+              fillOpacity: 0.12,
+            };
+          } else {
+            return;
+          }
+          var im = L.circleMarker([g.coordinates[1], g.coordinates[0]], opts);
+          im.bindTooltip(p.short, {
+            direction: "top",
+            offset: [0, -10],
+            className: "geo-tip",
+          });
+          im.bindPopup(popupHtml(p));
+          target.addLayer(im);
+        }
+      });
+
+      // Add layers in stacking order, then fit the view to the study extent.
+      ["cable", "gas", "approx", "placed", "vessel", "place"].forEach(
+        function (k) {
+          layers[k].addTo(map);
+        },
+      );
+      map.fitBounds([
+        [54.0, 11.0],
+        [60.6, 30.5],
+      ]);
+
+      // Scale bar in metric units, bottom left.
+      L.control
+        .scale({ metric: true, imperial: false, position: "bottomleft" })
+        .addTo(map);
+
+      // Layer toggles. Each checkbox adds or removes one layer group.
+      var toggles = {
+        "t-placed": "placed",
+        "t-vessel": "vessel",
+        "t-approx": "approx",
+        "t-cable": "cable",
+        "t-gas": "gas",
+        "t-place": "place",
+      };
+      Object.keys(toggles).forEach(function (id) {
+        var box = document.getElementById(id);
+        var key = toggles[id];
+        if (!box) return;
+        box.addEventListener("change", function () {
+          if (box.checked) map.addLayer(layers[key]);
+          else map.removeLayer(layers[key]);
+        });
+      });
+
+      // Download the embedded GeoJSON. Some viewers block downloads started by a page, so a message shows if it fails.
+      var dl = document.getElementById("geo-dl");
+      var dlMsg = document.getElementById("geo-dl-msg");
+      if (dl) {
+        dl.addEventListener("click", function () {
+          try {
+            var blob = new Blob([JSON.stringify(DATA, null, 2)], {
+              type: "application/geo+json",
+            });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "2026-11-03-geoint-baltic-seabed-cables.geojson";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 2000);
+          } catch (e) {
+            dlMsg.textContent =
+              "Download is blocked in this view. The GeoJSON is in the page source, in the script element with id geo-data.";
+          }
+        });
+      }
+    })();
+  </script>
+</div>
+
+</body></html>

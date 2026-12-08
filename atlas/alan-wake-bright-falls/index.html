@@ -1,0 +1,2167 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--
+  title:      Alan Wake's Bright Falls - Pacific Northwest
+  date:       2026-11-09
+  theme:      Game-location plausibility
+  summary:    Bright Falls, WA is a composite of nine documented real sites across Washington and Oregon; the Upper Skagit around Diablo Dam is the best single-place fit at 5.5 of 11 clues.
+  sources:    Dread Central (2010) location exclusive; Computer Graphics World (Feb 2010); Creative Bloq AW2 art interview; Wikipedia (Alan Wake + site articles);
+              Alan Wake Wiki (Cauldron Lake, Watery, Bright Falls Dam); USACE NID via geoconnex (WA00170); TopoQuest/USGS GNIS (Red Top);
+              US Census cartographic boundaries via us-atlas 3.0.1; Esri World Shaded Relief / World Imagery tiles.
+  confidence: Composite-not-single-place finding: High. Upper Skagit as best single fit: Moderate.
+  file:       2026-11-09-game-location-bright-falls.html
+  author:     Eric C. Atkinson (ehtkinsons.net)
+-->
+<title>Alan Wake's Bright Falls - Pacific Northwest</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<meta
+  name="description"
+  content="Where would Bright Falls, Washington be? A ranked, sourced placement of Alan Wake's town against nine documented real-world reference sites."
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+/>
+
+<!-- Leaflet 1.9.4 stylesheet, inlined verbatim (the artifact host only allows stylesheets from Google Fonts).
+     Every selector in it is prefixed .leaflet-*, so it does not restyle a host page. -->
+<style>
+  /* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+</style>
+
+<style>
+  /* Layout: one 80ch reading column (ehtkinsons.net convention), map breaks wider to 110ch with legend rail on the right; stacks on phones. */
+  /* All rules are scoped under .geo-piece so the piece can be pasted into another page or iframed. */
+  .geo-piece {
+    /* palette: site neutrals + four symbology hues, one per game layer */
+    --bg: #ffffff;
+    --fg: #1d1b1b;
+    --muted: #5b5f66;
+    --rule: #abafb6;
+    --panel: #f1efea;
+    --link: #60728d;
+    --chip-bg: #1d1b1b;
+    --chip-fg: #ffffff;
+    --c-infra: #a8481f; /* infrastructure: dam, powerhouse, lookout (rust / concrete) */
+    --c-water: #1f5f86; /* waterfront: harbor, lighthouse (sea blue) */
+    --c-town: #4f6b1f; /* town: diner (moss) */
+    --c-lake: #8a6a12; /* volcanic lake + lodge (pumice ochre) */
+    --c-zone: #1d1b1b;
+    --c-ctx: #7a7e86;
+    --font:
+      "Roboto Mono", Consolas, "Andale Mono", Monaco, "Courier New", monospace;
+
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 48px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .geo-piece {
+      --bg: #161515;
+      --fg: #e9e6e0;
+      --muted: #a3a6ad;
+      --rule: #4a4d53;
+      --panel: #211f1e;
+      --link: #9fb1cc;
+      --chip-bg: #e9e6e0;
+      --chip-fg: #161515;
+      --c-infra: #e07a4b;
+      --c-water: #5fa8d6;
+      --c-town: #9cbd5a;
+      --c-lake: #d6ad3e;
+      --c-zone: #e9e6e0;
+      --c-ctx: #8d9199;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] .geo-piece {
+    --bg: #161515;
+    --fg: #e9e6e0;
+    --muted: #a3a6ad;
+    --rule: #4a4d53;
+    --panel: #211f1e;
+    --link: #9fb1cc;
+    --chip-bg: #e9e6e0;
+    --chip-fg: #161515;
+    --c-infra: #e07a4b;
+    --c-water: #5fa8d6;
+    --c-town: #9cbd5a;
+    --c-lake: #d6ad3e;
+    --c-zone: #e9e6e0;
+    --c-ctx: #8d9199;
+    color-scheme: dark;
+  }
+  /* Paint the page ground only when the piece is the whole page (standalone file / artifact host). */
+  body:has(> .geo-piece) {
+    background: var(--bg, #ffffff);
+    margin: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body:has(> .geo-piece) {
+      background: #161515;
+    }
+  }
+  :root[data-theme="dark"] body:has(> .geo-piece) {
+    background: #161515;
+  }
+
+  .geo-piece *,
+  .geo-piece *::before,
+  .geo-piece *::after {
+    box-sizing: border-box;
+  }
+  .geo-piece .col {
+    max-width: 80ch;
+    margin-inline: auto;
+  }
+  .geo-piece .wide {
+    max-width: 118ch;
+    margin-inline: auto;
+  }
+  .geo-piece a {
+    color: var(--link);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 96%;
+    background-repeat: no-repeat;
+  }
+  .geo-piece a:focus-visible,
+  .geo-piece button:focus-visible,
+  .geo-piece input:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+  .geo-piece h1,
+  .geo-piece h2,
+  .geo-piece h3 {
+    font-family: var(--font);
+    text-wrap: balance;
+    margin: 0;
+  }
+  .geo-piece h1 {
+    font-size: 1.55rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .geo-piece h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 2.6em;
+    margin-bottom: 0.7em;
+  }
+  .geo-piece h2::before {
+    content: "## ";
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .geo-piece p {
+    margin: 0 0 0.9em;
+  }
+  .geo-piece hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2em 0;
+  }
+  .geo-piece .chip {
+    display: inline-block;
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .geo-piece .deck {
+    font-size: 1rem;
+    color: var(--fg);
+    margin-top: 0.8em;
+    max-width: 72ch;
+  }
+  .geo-piece .figs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 1.2em 0 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .geo-piece .figs b {
+    color: var(--fg);
+    font-weight: 700;
+  }
+
+  /* ---------- map block ---------- */
+  .geo-piece .mapgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30ch;
+    gap: 0;
+    border: 1px solid var(--rule);
+    margin-top: 1.6em;
+  }
+  .geo-piece #bf-map {
+    height: min(72vh, 680px);
+    min-height: 440px;
+    background: var(--panel);
+  }
+  .geo-piece .rail {
+    border-left: 1px solid var(--rule);
+    padding: 14px 14px 16px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    background: var(--bg);
+  }
+  .geo-piece .rail h3 {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .geo-piece .lg {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 5px;
+  }
+  .geo-piece .lg li {
+    display: block;
+  }
+  .geo-piece .lg label {
+    display: grid;
+    grid-template-columns: 16px 18px 1fr;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+  }
+  .geo-piece .lg input {
+    margin: 0;
+    accent-color: var(--fg);
+  }
+  .geo-piece .sw {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    justify-self: center;
+  }
+  .geo-piece .sw.pt {
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--fg);
+  }
+  .geo-piece .sw.ctx {
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid var(--c-ctx);
+  }
+  .geo-piece .sw.sq {
+    width: 12px;
+    height: 12px;
+    background: var(--fg);
+  }
+  .geo-piece .sw.zone {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--c-zone);
+  }
+  .geo-piece .sw.hull {
+    width: 16px;
+    height: 10px;
+    background: var(--rule);
+    opacity: 0.6;
+    border: 1px dashed var(--muted);
+  }
+  .geo-piece .sw.ring {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--fg);
+    background: transparent;
+  }
+  .geo-piece .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .geo-piece .seg button,
+  .geo-piece .btn {
+    font: inherit;
+    font-size: 0.76rem;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 3px 7px;
+    cursor: pointer;
+    border-radius: 0;
+  }
+  .geo-piece .seg button[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  .geo-piece .btn:hover,
+  .geo-piece .seg button:hover {
+    border-color: var(--fg);
+  }
+  .geo-piece .note {
+    color: var(--muted);
+    font-size: 0.74rem;
+  }
+
+  /* inset */
+  .geo-piece .inset-wrap {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-top: 1.4em;
+  }
+  .geo-piece #bf-inset {
+    height: 220px;
+    border: 1px solid var(--rule);
+    background: var(--panel);
+  }
+  .geo-piece .inset-wrap p {
+    font-size: 0.86rem;
+  }
+
+  /* tables */
+  .geo-piece .tbl {
+    overflow-x: auto;
+    border-top: 1px solid var(--fg);
+  }
+  .geo-piece table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .geo-piece th,
+  .geo-piece td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .geo-piece th {
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .geo-piece td.num {
+    white-space: nowrap;
+  }
+  .geo-piece tr.pick td {
+    cursor: pointer;
+  }
+  .geo-piece tr.pick:hover td {
+    background: var(--panel);
+  }
+  .geo-piece .bar {
+    display: inline-block;
+    height: 6px;
+    background: var(--fg);
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .geo-piece .mx td,
+  .geo-piece .mx th {
+    text-align: center;
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+  .geo-piece .mx td:first-child,
+  .geo-piece .mx th:first-child {
+    text-align: left;
+    padding-left: 0;
+  }
+  .geo-piece .dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid var(--fg);
+    vertical-align: middle;
+  }
+  .geo-piece .dot.y {
+    background: var(--fg);
+  }
+  .geo-piece .dot.p {
+    background: linear-gradient(90deg, var(--fg) 50%, transparent 50%);
+  }
+  .geo-piece .dot.n {
+    border-color: var(--rule);
+  }
+
+  .geo-piece ol.breaks {
+    padding-left: 2.6ch;
+    margin: 0;
+    display: grid;
+    gap: 0.7em;
+  }
+  .geo-piece ol.breaks li::marker {
+    color: var(--muted);
+  }
+  .geo-piece .method {
+    background: var(--panel);
+    padding: 16px 18px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+  .geo-piece .method h3 {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 1.2em 0 0.4em;
+  }
+  .geo-piece .method h3:first-child {
+    margin-top: 0;
+  }
+  .geo-piece .method ul,
+  .geo-piece .method ol {
+    margin: 0;
+    padding-left: 2.4ch;
+  }
+  .geo-piece .method li {
+    margin-bottom: 0.25em;
+  }
+  .geo-piece .dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .geo-piece .status {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .geo-piece footer {
+    margin-top: 3em;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  /* Leaflet overrides, scoped */
+  .geo-piece .leaflet-container {
+    font-family: var(--font);
+    font-size: 12px;
+  }
+  .geo-piece .leaflet-control-attribution {
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #333;
+  }
+  .geo-piece .leaflet-control-attribution a {
+    color: #2f3e55;
+    background-image: none;
+  }
+  .geo-piece .leaflet-control-scale-line {
+    border-color: #1d1b1b;
+    color: #1d1b1b;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 10px;
+  }
+  .geo-piece .leaflet-bar a {
+    border-radius: 0 !important;
+    color: #1d1b1b;
+    background-image: none;
+  }
+  .geo-piece .leaflet-popup-content-wrapper {
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 1px 0 var(--rule);
+    border: 1px solid var(--fg);
+  }
+  .geo-piece .leaflet-popup-tip {
+    background: var(--bg);
+    border: 1px solid var(--fg);
+  }
+  .geo-piece .leaflet-popup-content {
+    margin: 10px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .geo-piece .leaflet-popup-content b {
+    display: block;
+    font-size: 12.5px;
+    margin-bottom: 2px;
+  }
+  .geo-piece .leaflet-popup-content .k {
+    color: var(--muted);
+  }
+  .geo-piece .zlabel {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 13px;
+    color: #1d1b1b;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 2px #fff;
+    padding: 0;
+  }
+  .geo-piece .zlabel::before {
+    display: none;
+  }
+  .geo-piece .maperr {
+    padding: 18px;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 760px) {
+    .geo-piece .mapgrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .geo-piece .rail {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .geo-piece .rail > .full {
+      grid-column: 1 / -1;
+    }
+    .geo-piece #bf-map {
+      height: 62vh;
+      min-height: 360px;
+    }
+    .geo-piece .inset-wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .geo-piece h1 {
+      font-size: 1.3rem;
+    }
+  }
+  @media (max-width: 440px) {
+    .geo-piece .rail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .geo-piece * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="geo-piece" id="bf-piece">
+  <header class="col">
+    <span class="chip">user@ehtkinsons:~$ game_location / bright_falls</span>
+    <h1>Alan Wake's Bright Falls - Pacific Northwest</h1>
+    <p class="deck">
+      Remedy built Bright Falls, Washington, from at least nine real places it
+      photographed in Washington and Oregon. Those places span 650 km and a
+      79,000 km² footprint; the game packs them into a 10 km² play area. No
+      single real town can hold all of it. The Upper Skagit around Diablo Dam
+      fits the most clues, 5.5 of 11.
+    </p>
+    <div class="figs" aria-label="Key figures">
+      <span><b>9</b> documented reference sites</span>
+      <span><b>2</b> states</span>
+      <span><b>650 km</b> widest pair (Diablo Dam to Crater Lake Lodge)</span>
+      <span><b>~7,900 : 1</b> area compression</span>
+    </div>
+  </header>
+
+  <section class="wide" aria-label="Map">
+    <div class="mapgrid">
+      <div
+        id="bf-map"
+        role="region"
+        aria-label="Map of Bright Falls reference sites and candidate zones"
+      ></div>
+      <aside class="rail" aria-label="Legend and layers">
+        <div class="full">
+          <h3>Reference sites</h3>
+          <ul class="lg">
+            <li>
+              <label
+                ><input type="checkbox" id="t-infra" checked /><span
+                  class="sw pt"
+                  style="background: var(--c-infra)"
+                ></span
+                >Infrastructure: dam, powerhouse, lookout</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" id="t-water" checked /><span
+                  class="sw pt"
+                  style="background: var(--c-water)"
+                ></span
+                >Waterfront: harbor, lighthouse, Astoria</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" id="t-town" checked /><span
+                  class="sw pt"
+                  style="background: var(--c-town)"
+                ></span
+                >Town: diner</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" id="t-lake" checked /><span
+                  class="sw pt"
+                  style="background: var(--c-lake)"
+                ></span
+                >Cauldron Lake and lodge</label
+              >
+            </li>
+          </ul>
+          <p class="note" style="margin: 6px 0 0">
+            Solid dot: site-level coordinate. Hollow ring around a dot:
+            town-level coordinate only.
+          </p>
+        </div>
+        <div>
+          <h3>Analysis</h3>
+          <ul class="lg">
+            <li>
+              <label
+                ><input type="checkbox" id="t-zone" checked /><span
+                  class="sw zone"
+                ></span
+                >Candidate zone, 20 km radius, ranked</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" id="t-hull" checked /><span
+                  class="sw hull"
+                ></span
+                >Spread of all references (hull)</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" id="t-ctx" checked /><span
+                  class="sw ctx"
+                ></span
+                >Context site, not a game reference</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" id="t-foot" checked /><span
+                  class="sw sq"
+                ></span
+                >10 km² play area, to scale</label
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Basemap</h3>
+          <div class="seg" role="group" aria-label="Basemap">
+            <button type="button" data-bm="relief" aria-pressed="true">
+              Relief
+            </button>
+            <button type="button" data-bm="imagery" aria-pressed="false">
+              Imagery
+            </button>
+            <button type="button" data-bm="none" aria-pressed="false">
+              Outline
+            </button>
+          </div>
+          <p class="note" style="margin: 6px 0 0">
+            State outlines are embedded and draw even if tiles are blocked.
+          </p>
+        </div>
+        <div class="full">
+          <h3>Extent</h3>
+          <div class="seg">
+            <button type="button" class="btn" data-go="all">All sites</button>
+            <button type="button" class="btn" data-go="wa">Washington</button>
+            <button type="button" class="btn" data-go="zone_A">
+              Upper Skagit
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="inset-wrap">
+      <div
+        id="bf-inset"
+        role="region"
+        aria-label="Scale check: the 10 km² play area at Diablo Dam"
+      ></div>
+      <p>
+        <b>Scale check.</b> Computer Graphics World put the Bright Falls play
+        space at 10 km², with up to 10 km of view distance. The black square is
+        that area drawn on the ground at Diablo Dam: 3.16 km on a side. The dam
+        and the Gorge powerhouse reference, 9.6 km apart, do not fit inside it
+        together. Every other reference sits 143 to 650 km away.
+      </p>
+    </div>
+
+    <h2>ranked_analogs</h2>
+    <p>
+      Each zone is scored against the 11 clues in the matrix below: 1 for a clue
+      the zone holds, 0.5 for a partial match, 0 for none. Ties break toward
+      Washington, the state the game names. Select a row to zoom the map.
+    </p>
+    <div class="tbl">
+      <table id="bf-rank">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Zone</th>
+            <th>Score</th>
+            <th>Supports</th>
+            <th>Contradicts</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2>evidence_matrix</h2>
+    <div class="tbl">
+      <table class="mx" id="bf-matrix">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top: 8px">
+      <span class="dot y"></span> holds the clue &nbsp;
+      <span class="dot p"></span> partial &nbsp;
+      <span class="dot n"></span> absent or undocumented
+    </p>
+
+    <h2>where_the_game_breaks_geography</h2>
+    <ol class="breaks">
+      <li>
+        <b>The lake is in the wrong state.</b> Cauldron Lake and its lodge are
+        modeled on Crater Lake and Crater Lake Lodge in Oregon. The lake surface
+        there is 1,883 m above sea level, 645 km south of the Diablo Dam
+        reference. The game places it beside a Washington harbor town.
+      </li>
+      <li>
+        <b>A mountain dam and a ferry harbor share one small town.</b> The dam
+        reference sits in the North Cascades. The seafood warehouse and
+        lighthouse references sit at the Columbia River mouth, 345 km away by
+        straight line.
+      </li>
+      <li>
+        <b>About 7,900 : 1 compression by area.</b> The convex hull of the nine
+        reference sites covers about 79,000 km². The play space is 10 km².
+      </li>
+      <li>
+        <b>The game's own volcanic story disagrees with itself.</b> The sheriff
+        says the lake sank in an eruption. A volcanologist in the game says the
+        region has had no volcanic activity for millennia. Crater Lake formed
+        about 7,700 years ago, which fits the volcanologist. Mount St. Helens,
+        whose 1980 eruption reshaped Spirit Lake, fits the sheriff.
+      </li>
+      <li>
+        <b>The lookout comes from the dry side of the mountains.</b> Red Top
+        Lookout stands at about 1,630 m on Teanaway Ridge, east of the Cascade
+        crest near Cle Elum. The game sets it in west-side old growth of Douglas
+        fir, red cedar and vine maple.
+      </li>
+      <li>
+        <b>Watery has no documented anchor.</b> Alan Wake 2's coastal town is
+        described only as fictional. It is left off the map rather than guessed.
+      </li>
+    </ol>
+
+    <h2>method_sources</h2>
+    <div class="method">
+      <h3>Question</h3>
+      <p>
+        If Bright Falls had to sit at one real place, which place fits the
+        documented evidence best, and where does the game deliberately break
+        geography?
+      </p>
+      <h3>Data and sources (accessed 2026-11-09)</h3>
+      <ul>
+        <li>
+          Developer reference sites:
+          <a
+            href="https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"
+            target="_blank"
+            rel="noopener"
+            >Dread Central, "The Real World of Alan Wake"</a
+          >
+          (diner, warehouse, lookout, lighthouse, powerhouse, dam).
+        </li>
+        <li>
+          Cauldron Lake from Crater Lake, lodge, 10 km² play space, view
+          distance:
+          <a
+            href="https://www.cgw.com/Publications/CGW/2010/Volume-33-Issue-2-Feb-2010-/A-Nightmare-Wide-Awake.aspx"
+            target="_blank"
+            rel="noopener"
+            >Computer Graphics World, Feb 2010</a
+          >.
+        </li>
+        <li>
+          Research trip, Astoria and North Bend:
+          <a
+            href="https://en.wikipedia.org/wiki/Alan_Wake"
+            target="_blank"
+            rel="noopener"
+            >Wikipedia, Alan Wake</a
+          >. AW2 flora (Douglas fir, red cedar, vine maple):
+          <a
+            href="https://www.creativebloq.com/features/alan-wake-2-art-team-interview"
+            target="_blank"
+            rel="noopener"
+            >Creative Bloq art-team interview</a
+          >.
+        </li>
+        <li>
+          In-game text (wildlife sign, volcanologist, caldera):
+          <a
+            href="https://alanwake.fandom.com/wiki/Cauldron_Lake"
+            target="_blank"
+            rel="noopener"
+            >Alan Wake Wiki, Cauldron Lake</a
+          >;
+          <a
+            href="https://alanwake.fandom.com/wiki/Bright_Falls_Dam"
+            target="_blank"
+            rel="noopener"
+            >Bright Falls Dam</a
+          >;
+          <a
+            href="https://alanwake.fandom.com/wiki/Watery,_Washington"
+            target="_blank"
+            rel="noopener"
+            >Watery</a
+          >.
+        </li>
+        <li>
+          Coordinates: Diablo Dam from the
+          <a
+            href="https://reference.geoconnex.us/collections/dams/items/1077315"
+            target="_blank"
+            rel="noopener"
+            >USACE National Inventory of Dams reference feature WA00170</a
+          >; Red Top Lookout from
+          <a
+            href="https://topoquest.com/place-detail.php?id=1530239"
+            target="_blank"
+            rel="noopener"
+            >TopoQuest (USGS GNIS)</a
+          >; all others from the Wikipedia infobox of each site (links in each
+          feature's <code>coord_source</code>).
+        </li>
+        <li>
+          State outlines: US Census cartographic boundaries, 1:10M, via
+          <a
+            href="https://github.com/topojson/us-atlas"
+            target="_blank"
+            rel="noopener"
+            >us-atlas 3.0.1</a
+          >. Tiles: Esri World Shaded Relief and World Imagery.
+        </li>
+      </ul>
+      <h3>Processing</h3>
+      <ol>
+        <li>
+          Listed every real place the developers or press tie to a game feature.
+          Kept only places with a published coordinate. Twede's Cafe, the Ilwaco
+          warehouse and the Gorge powerhouse have no published site coordinate,
+          so they use their town's coordinate and are marked town-level.
+        </li>
+        <li>
+          Built 11 clues from the sources and scored five candidate zones
+          against them (1 / 0.5 / 0).
+        </li>
+        <li>
+          Distances are geodesic on the WGS84 ellipsoid (pyproj Geod). Hull area
+          is geodesic. Zone circles are 20 km geodesic buffers, 61 vertices.
+        </li>
+        <li>
+          States simplified to 0.004° (about 400 m) tolerance with topology
+          preserved; coordinates rounded to 3 decimals.
+        </li>
+      </ol>
+      <h3>Coordinate reference</h3>
+      <p style="margin: 0">
+        Data stored in WGS84 geographic, EPSG:4326, longitude-latitude order per
+        RFC 7946. Displayed in Web Mercator, EPSG:3857. The scale bar is true
+        only near the map center; use the stated geodesic distances for
+        measurement.
+      </p>
+      <h3>Download</h3>
+      <p style="margin: 0">
+        One GeoJSON FeatureCollection: reference sites, context sites, candidate
+        zones with scores, the 10 km² footprint and the hull.
+      </p>
+      <div class="dl">
+        <button type="button" class="btn" id="bf-dl">Download GeoJSON</button>
+        <button type="button" class="btn" id="bf-copy">Copy GeoJSON</button>
+        <span class="status" id="bf-status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <footer>
+      Eric C. Atkinson · ehtkinsons.net · 2026-11-09 · Alan Wake is a trademark
+      of Remedy Entertainment. This is an independent geographic analysis of
+      public sources.
+    </footer>
+  </section>
+</div>
+
+<!-- ============================================================
+     DATA LAYER: swap this block to reuse the page.
+     Format: GeoJSON FeatureCollection, EPSG:4326, [lon, lat].
+     feature.properties.kind is one of:
+       reference_site | context_site | candidate_zone | game_footprint | reference_hull
+     The top-level "evidence_rows" array labels candidate_zone.properties.evidence_scores.
+     ============================================================ -->
+<script type="application/geo+json" id="bf-data">
+  {"type":"FeatureCollection",
+"evidence_rows":["Hydroelectric dam above town", "Power plant", "Volcanic crater lake", "Lakeside lodge", "Ferry harbor, seafood warehouse, lighthouse", "Small-town diner", "Fire lookout", "Old-growth Douglas fir, red cedar, vine maple", "Wildlife sign: Cascades + Olympics, orca", "Winter snow, low light, fog", "Located in Washington (game text)"],
+"features":[
+{"type":"Feature","properties":{"id":"diablo","kind":"reference_site","name":"Diablo Dam, Skagit River","game_feature":"Bright Falls Dam","layer":"infrastructure","coord_precision":"site","state":"WA","coord_source":"https://reference.geoconnex.us/collections/dams/items/1077315","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-121.1318,48.7134]}},
+{"type":"Feature","properties":{"id":"gorge","kind":"reference_site","name":"Gorge Powerhouse, Newhalem","game_feature":"Bright Falls Light & Power plant","layer":"infrastructure","coord_precision":"town","state":"WA","coord_source":"https://en.wikipedia.org/wiki/Newhalem,_Washington","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-121.24722,48.67361]}},
+{"type":"Feature","properties":{"id":"redtop","kind":"reference_site","name":"Red Top Lookout, Teanaway Ridge","game_feature":"Park ranger lookout station","layer":"infrastructure","coord_precision":"site","state":"WA","coord_source":"https://topoquest.com/place-detail.php?id=1530239","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-120.760914,47.301788]}},
+{"type":"Feature","properties":{"id":"twedes","kind":"reference_site","name":"Twede's Cafe, North Bend","game_feature":"Town diner","layer":"town","coord_precision":"town","state":"WA","coord_source":"https://en.wikipedia.org/wiki/North_Bend,_Washington","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-121.77,47.49556]}},
+{"type":"Feature","properties":{"id":"northhead","kind":"reference_site","name":"North Head Light, Cape Disappointment","game_feature":"Lighthouse","layer":"waterfront","coord_precision":"site","state":"WA","coord_source":"https://en.wikipedia.org/wiki/North_Head_Light","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-124.0785,46.299]}},
+{"type":"Feature","properties":{"id":"ilwaco","kind":"reference_site","name":"Crab & seafood warehouse, Ilwaco","game_feature":"Seafood warehouse seen from the ferry","layer":"waterfront","coord_precision":"town","state":"WA","coord_source":"https://en.wikipedia.org/wiki/Ilwaco,_Washington","reference_source":"https://www.dreadcentral.com/news/17738/exclusive-the-real-world-of-alan-wake"},"geometry":{"type":"Point","coordinates":[-124.01861,46.29861]}},
+{"type":"Feature","properties":{"id":"astoria","kind":"reference_site","name":"Astoria","game_feature":"Named research location (town reference)","layer":"waterfront","coord_precision":"town","state":"OR","coord_source":"https://en.wikipedia.org/wiki/Astoria,_Oregon","reference_source":"https://en.wikipedia.org/wiki/Alan_Wake"},"geometry":{"type":"Point","coordinates":[-123.81,46.18833]}},
+{"type":"Feature","properties":{"id":"craterlake","kind":"reference_site","name":"Crater Lake","game_feature":"Cauldron Lake","layer":"lake","coord_precision":"site","state":"OR","coord_source":"https://en.wikipedia.org/wiki/Crater_Lake","reference_source":"https://www.cgw.com/Publications/CGW/2010/Volume-33-Issue-2-Feb-2010-/A-Nightmare-Wide-Awake.aspx"},"geometry":{"type":"Point","coordinates":[-122.1,42.95]}},
+{"type":"Feature","properties":{"id":"lodge","kind":"reference_site","name":"Crater Lake Lodge","game_feature":"Cauldron Lake Lodge","layer":"lake","coord_precision":"site","state":"OR","coord_source":"https://en.wikipedia.org/wiki/Crater_Lake_Lodge","reference_source":"https://www.cgw.com/Publications/CGW/2010/Volume-33-Issue-2-Feb-2010-/A-Nightmare-Wide-Awake.aspx"},"geometry":{"type":"Point","coordinates":[-122.14083,42.90972]}},
+{"type":"Feature","properties":{"id":"snoqualmie","kind":"context_site","name":"Snoqualmie Falls","note":"Context: Twin Peaks waterfall, 7.2 km from downtown North Bend","coord_source":"https://en.wikipedia.org/wiki/Snoqualmie_Falls","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-121.8373,47.5415]}},
+{"type":"Feature","properties":{"id":"spirit","kind":"context_site","name":"Spirit Lake","note":"Context: Washington lake reshaped by the 1980 Mount St. Helens eruption","coord_source":"https://en.wikipedia.org/wiki/Spirit_Lake_(Washington)","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-122.135,46.27306]}},
+{"type":"Feature","properties":{"id":"msh","kind":"context_site","name":"Mount St. Helens","note":"Context: active stratovolcano, summit 2,549 m","coord_source":"https://en.wikipedia.org/wiki/Mount_St._Helens","coord_precision":"site"},"geometry":{"type":"Point","coordinates":[-122.1944,46.1912]}},
+{"type":"Feature","properties":{"id":"footprint","kind":"game_footprint","name":"Bright Falls play area, 10 km² (CGW 2010), drawn to scale at Diablo Dam","area_km2":10},"geometry":{"type":"Polygon","coordinates":[[[-121.11031,48.72762],[-121.11032,48.69918],[-121.15328,48.69918],[-121.15329,48.72762],[-121.11031,48.72762]]]}},
+{"type":"Feature","properties":{"id":"spread","kind":"reference_hull","name":"Convex hull of all documented reference sites","area_km2":78988},"geometry":{"type":"Polygon","coordinates":[[[-122.1408,42.9097],[-124.0785,46.299],[-121.2472,48.6736],[-121.1318,48.7134],[-120.7609,47.3018],[-122.1,42.95],[-122.1408,42.9097]]]}},
+{"type":"Feature","properties":{"id":"zone_A","kind":"candidate_zone","zone":"A","name":"Upper Skagit: Diablo and Newhalem","score":5.5,"score_max":11,"evidence_scores":[1,1,0,0,0,0,0,1,0.5,1,1],"supports":"Holds both documented infrastructure references (dam and powerhouse 9.6 km apart). West-slope Cascade forest. Skagit drains to Puget Sound.","contradicts":"345 km from the lighthouse and seafood-warehouse references. No saltwater harbor or ferry. No volcanic lake.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-121.1895,48.8734],[-121.161,48.8724],[-121.1328,48.8694],[-121.1053,48.8645],[-121.0787,48.8578],[-121.0533,48.8492],[-121.0294,48.8389],[-121.0072,48.827],[-120.9871,48.8137],[-120.9693,48.799],[-120.9538,48.7832],[-120.941,48.7664],[-120.9309,48.7488],[-120.9236,48.7306],[-120.9192,48.712],[-120.9178,48.6932],[-120.9194,48.6744],[-120.924,48.6558],[-120.9314,48.6376],[-120.9417,48.6201],[-120.9547,48.6033],[-120.9702,48.5876],[-120.9881,48.573],[-121.0082,48.5597],[-121.0303,48.5479],[-121.0541,48.5377],[-121.0794,48.5291],[-121.1058,48.5224],[-121.1332,48.5176],[-121.1612,48.5146],[-121.1895,48.5137],[-121.2178,48.5146],[-121.2458,48.5176],[-121.2732,48.5224],[-121.2996,48.5291],[-121.3249,48.5377],[-121.3487,48.5479],[-121.3708,48.5597],[-121.3909,48.573],[-121.4088,48.5876],[-121.4244,48.6033],[-121.4373,48.6201],[-121.4476,48.6376],[-121.455,48.6558],[-121.4596,48.6744],[-121.4612,48.6932],[-121.4598,48.712],[-121.4554,48.7306],[-121.4482,48.7488],[-121.438,48.7664],[-121.4252,48.7832],[-121.4098,48.799],[-121.3919,48.8137],[-121.3718,48.827],[-121.3497,48.8389],[-121.3258,48.8492],[-121.3004,48.8578],[-121.2737,48.8645],[-121.2462,48.8694],[-121.218,48.8724],[-121.1895,48.8734]]]}},
+{"type":"Feature","properties":{"id":"zone_B","kind":"candidate_zone","zone":"B","name":"Columbia River mouth: Ilwaco, North Head, Astoria","score":4.0,"score_max":11,"evidence_scores":[0,0,0,0,1,0.5,0,0.5,0.5,0.5,1],"supports":"Lighthouse, seafood warehouse and a named research town sit within 20.2 km of each other. Marine setting matches the orca on the wildlife sign.","contradicts":"Low coastal relief. No dam, power plant or crater lake. Astoria, the strongest town reference here, is in Oregon.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-123.969,46.4419],[-123.9418,46.4409],[-123.9149,46.438],[-123.8886,46.4331],[-123.8632,46.4263],[-123.839,46.4177],[-123.8162,46.4074],[-123.795,46.3956],[-123.7758,46.3822],[-123.7588,46.3675],[-123.744,46.3517],[-123.7317,46.3349],[-123.7221,46.3173],[-123.7151,46.2991],[-123.711,46.2805],[-123.7096,46.2617],[-123.7111,46.2429],[-123.7155,46.2243],[-123.7226,46.2061],[-123.7324,46.1886],[-123.7447,46.1718],[-123.7596,46.156],[-123.7767,46.1414],[-123.7959,46.1281],[-123.817,46.1163],[-123.8397,46.1061],[-123.8638,46.0976],[-123.8891,46.0908],[-123.9153,46.086],[-123.942,46.083],[-123.969,46.0821],[-123.9961,46.083],[-124.0228,46.086],[-124.049,46.0908],[-124.0742,46.0976],[-124.0984,46.1061],[-124.1211,46.1163],[-124.1422,46.1281],[-124.1614,46.1414],[-124.1785,46.156],[-124.1933,46.1718],[-124.2057,46.1886],[-124.2155,46.2061],[-124.2226,46.2243],[-124.2269,46.2429],[-124.2284,46.2617],[-124.2271,46.2805],[-124.223,46.2991],[-124.216,46.3173],[-124.2063,46.3349],[-124.1941,46.3517],[-124.1793,46.3675],[-124.1622,46.3822],[-124.143,46.3956],[-124.1219,46.4074],[-124.0991,46.4177],[-124.0749,46.4263],[-124.0495,46.4331],[-124.0231,46.438],[-123.9962,46.4409],[-123.969,46.4419]]]}},
+{"type":"Feature","properties":{"id":"zone_C","kind":"candidate_zone","zone":"C","name":"Snoqualmie Valley: North Bend","score":4.5,"score_max":11,"evidence_scores":[0,0,0,0,0,1,0,1,0.5,1,1],"supports":"Documented diner reference. Same valley Twin Peaks used, which the developers cite as a direct influence.","contradicts":"Only one documented Alan Wake reference. No harbor, lighthouse, crater lake, or documented dam reference.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-121.8037,47.6984],[-121.7758,47.6974],[-121.7483,47.6945],[-121.7213,47.6896],[-121.6953,47.6828],[-121.6705,47.6742],[-121.6471,47.664],[-121.6255,47.6521],[-121.6059,47.6387],[-121.5884,47.6241],[-121.5733,47.6082],[-121.5607,47.5914],[-121.5508,47.5738],[-121.5437,47.5556],[-121.5395,47.537],[-121.5381,47.5182],[-121.5397,47.4994],[-121.5441,47.4808],[-121.5514,47.4627],[-121.5614,47.4451],[-121.5741,47.4284],[-121.5893,47.4126],[-121.6068,47.398],[-121.6264,47.3847],[-121.648,47.3729],[-121.6713,47.3627],[-121.696,47.3541],[-121.7219,47.3474],[-121.7486,47.3426],[-121.776,47.3396],[-121.8037,47.3386],[-121.8313,47.3396],[-121.8587,47.3426],[-121.8854,47.3474],[-121.9113,47.3541],[-121.936,47.3627],[-121.9593,47.3729],[-121.9809,47.3847],[-122.0005,47.398],[-122.018,47.4126],[-122.0332,47.4284],[-122.0459,47.4451],[-122.0559,47.4627],[-122.0632,47.4808],[-122.0676,47.4994],[-122.0692,47.5182],[-122.0678,47.537],[-122.0636,47.5556],[-122.0565,47.5738],[-122.0466,47.5914],[-122.034,47.6082],[-122.0189,47.6241],[-122.0014,47.6387],[-121.9818,47.6521],[-121.9602,47.664],[-121.9368,47.6742],[-121.912,47.6828],[-121.886,47.6896],[-121.859,47.6945],[-121.8315,47.6974],[-121.8037,47.6984]]]}},
+{"type":"Feature","properties":{"id":"zone_D","kind":"candidate_zone","zone":"D","name":"Crater Lake, Oregon","score":4.0,"score_max":11,"evidence_scores":[0,0,1,1,0,0,0,0.5,0.5,1,0],"supports":"Documented source for Cauldron Lake and Cauldron Lake Lodge. Caldera lake, 594 m deep.","contradicts":"In Oregon, 645 km from Diablo Dam. Lake surface at 1,883 m, far above any harbor town.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-122.1,43.13],[-122.0743,43.129],[-122.0489,43.1261],[-122.0241,43.1212],[-122.0001,43.1144],[-121.9772,43.1058],[-121.9556,43.0956],[-121.9357,43.0837],[-121.9175,43.0703],[-121.9014,43.0556],[-121.8874,43.0398],[-121.8758,43.023],[-121.8667,43.0054],[-121.8601,42.9872],[-121.8562,42.9686],[-121.8549,42.9497],[-121.8563,42.9309],[-121.8604,42.9123],[-121.8671,42.8941],[-121.8764,42.8766],[-121.8881,42.8598],[-121.9021,42.844],[-121.9182,42.8294],[-121.9364,42.8161],[-121.9563,42.8043],[-121.9778,42.794],[-122.0006,42.7855],[-122.0245,42.7788],[-122.0492,42.7739],[-122.0745,42.7709],[-122.1,42.77],[-122.1255,42.7709],[-122.1508,42.7739],[-122.1755,42.7788],[-122.1994,42.7855],[-122.2222,42.794],[-122.2437,42.8043],[-122.2636,42.8161],[-122.2818,42.8294],[-122.2979,42.844],[-122.3119,42.8598],[-122.3236,42.8766],[-122.3329,42.8941],[-122.3396,42.9123],[-122.3437,42.9309],[-122.3451,42.9497],[-122.3438,42.9686],[-122.3399,42.9872],[-122.3333,43.0054],[-122.3242,43.023],[-122.3126,43.0398],[-122.2986,43.0556],[-122.2825,43.0703],[-122.2643,43.0837],[-122.2444,43.0956],[-122.2228,43.1058],[-122.1999,43.1144],[-122.1759,43.1212],[-122.1511,43.1261],[-122.1257,43.129],[-122.1,43.13]]]}},
+{"type":"Feature","properties":{"id":"zone_E","kind":"candidate_zone","zone":"E","name":"Spirit Lake and Mount St. Helens","score":3.5,"score_max":11,"evidence_scores":[0,0,0.5,0,0,0,0,0.5,0.5,1,1],"supports":"Only Washington lake in this set shaped by a documented eruption. Fits the sheriff's line that the lake formed in an eruption.","contradicts":"Not a caldera. Contradicts the in-game volcanologist: Mount St. Helens erupted in 1980, not millennia ago. No documented developer reference.","radius_km":20},"geometry":{"type":"Polygon","coordinates":[[[-122.1647,46.4121],[-122.1375,46.4111],[-122.1106,46.4081],[-122.0843,46.4032],[-122.0589,46.3965],[-122.0347,46.3879],[-122.0119,46.3776],[-121.9908,46.3657],[-121.9716,46.3524],[-121.9545,46.3377],[-121.9398,46.3219],[-121.9275,46.3051],[-121.9179,46.2875],[-121.9109,46.2693],[-121.9068,46.2506],[-121.9054,46.2318],[-121.9069,46.213],[-121.9113,46.1944],[-121.9184,46.1763],[-121.9282,46.1587],[-121.9405,46.1419],[-121.9553,46.1262],[-121.9724,46.1116],[-121.9916,46.0983],[-122.0127,46.0865],[-122.0354,46.0762],[-122.0596,46.0677],[-122.0848,46.061],[-122.111,46.0561],[-122.1377,46.0532],[-122.1647,46.0522],[-122.1917,46.0532],[-122.2184,46.0561],[-122.2446,46.061],[-122.2698,46.0677],[-122.294,46.0762],[-122.3167,46.0865],[-122.3378,46.0983],[-122.357,46.1116],[-122.3741,46.1262],[-122.3889,46.1419],[-122.4012,46.1587],[-122.411,46.1763],[-122.4181,46.1944],[-122.4225,46.213],[-122.424,46.2318],[-122.4226,46.2506],[-122.4185,46.2693],[-122.4115,46.2875],[-122.4019,46.3051],[-122.3896,46.3219],[-122.3749,46.3377],[-122.3578,46.3524],[-122.3386,46.3657],[-122.3175,46.3776],[-122.2947,46.3879],[-122.2705,46.3965],[-122.2451,46.4032],[-122.2188,46.4081],[-122.1919,46.4111],[-122.1647,46.4121]]]}}
+]}
+</script>
+
+<!-- Embedded state outlines (WA, OR, ID), so the map still reads if tile servers are blocked. -->
+<script type="application/geo+json" id="bf-states">
+  {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Oregon","fips":"41"},"geometry":{"type":"Polygon","coordinates":[[[-123.549,46.259],[-123.474,46.268],[-123.427,46.229],[-123.431,46.182],[-123.37,46.146],[-123.28,46.145],[-123.165,46.189],[-123.115,46.186],[-122.903,46.083],[-122.878,46.031],[-122.813,45.961],[-122.81,45.912],[-122.785,45.868],[-122.795,45.81],[-122.76,45.735],[-122.774,45.699],[-122.763,45.656],[-122.645,45.61],[-122.48,45.58],[-122.44,45.564],[-122.379,45.576],[-122.332,45.548],[-122.268,45.544],[-122.185,45.577],[-122.103,45.583],[-121.909,45.655],[-121.866,45.693],[-121.812,45.707],[-121.737,45.694],[-121.632,45.704],[-121.532,45.727],[-121.464,45.701],[-121.403,45.693],[-121.338,45.705],[-121.216,45.671],[-121.184,45.607],[-121.134,45.61],[-121.065,45.653],[-120.943,45.656],[-120.897,45.643],[-120.857,45.672],[-120.689,45.716],[-120.635,45.746],[-120.559,45.738],[-120.484,45.694],[-120.405,45.699],[-120.283,45.722],[-120.211,45.726],[-120.172,45.762],[-120.071,45.785],[-119.967,45.825],[-119.802,45.848],[-119.669,45.857],[-119.622,45.905],[-119.572,45.925],[-119.486,45.906],[-119.256,45.94],[-119.195,45.928],[-119.127,45.933],[-119.027,45.969],[-118.987,46.0],[-116.916,45.996],[-116.859,45.904],[-116.819,45.881],[-116.762,45.816],[-116.697,45.82],[-116.661,45.78],[-116.593,45.778],[-116.536,45.737],[-116.536,45.692],[-116.489,45.649],[-116.464,45.603],[-116.55,45.51],[-116.554,45.463],[-116.59,45.443],[-116.676,45.314],[-116.672,45.284],[-116.704,45.24],[-116.73,45.14],[-116.776,45.106],[-116.798,45.06],[-116.848,45.022],[-116.859,44.979],[-116.834,44.929],[-116.866,44.87],[-116.931,44.805],[-116.931,44.787],[-117.045,44.745],[-117.096,44.665],[-117.124,44.582],[-117.16,44.525],[-117.225,44.484],[-117.214,44.427],[-117.243,44.396],[-117.189,44.337],[-117.218,44.289],[-117.171,44.259],[-117.103,44.28],[-117.045,44.229],[-116.974,44.24],[-116.966,44.194],[-116.902,44.18],[-116.898,44.153],[-116.934,44.1],[-116.977,44.085],[-116.974,44.049],[-116.934,44.022],[-116.938,43.985],[-116.981,43.915],[-116.981,43.869],[-117.02,43.859],[-117.027,43.809],[-117.027,42.0],[-118.696,41.992],[-121.037,41.993],[-122.16,42.008],[-123.047,42.003],[-123.147,42.01],[-123.348,41.999],[-123.625,42.0],[-123.657,41.995],[-124.213,41.998],[-124.289,42.046],[-124.342,42.093],[-124.368,42.152],[-124.36,42.181],[-124.411,42.25],[-124.403,42.278],[-124.429,42.332],[-124.436,42.44],[-124.389,42.566],[-124.414,42.658],[-124.475,42.733],[-124.515,42.735],[-124.554,42.84],[-124.5,42.918],[-124.457,43.0],[-124.436,43.071],[-124.436,43.116],[-124.403,43.185],[-124.382,43.27],[-124.403,43.306],[-124.342,43.352],[-124.314,43.388],[-124.256,43.502],[-124.202,43.668],[-124.149,43.911],[-124.123,44.104],[-124.109,44.266],[-124.116,44.272],[-124.08,44.442],[-124.084,44.501],[-124.059,44.659],[-124.059,44.738],[-124.077,44.772],[-124.048,44.85],[-124.005,45.045],[-123.976,45.145],[-123.962,45.28],[-123.973,45.337],[-123.962,45.43],[-123.976,45.49],[-123.958,45.51],[-123.94,45.662],[-123.944,45.727],[-123.983,45.762],[-123.962,45.837],[-123.969,45.908],[-123.994,45.947],[-123.937,45.978],[-123.933,46.071],[-124.001,46.237],[-123.905,46.169],[-123.854,46.157],[-123.865,46.19],[-123.782,46.198],[-123.757,46.213],[-123.718,46.189],[-123.675,46.216],[-123.621,46.216],[-123.549,46.259]]]}},{"type":"Feature","properties":{"name":"Washington","fips":"53"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-122.526,47.359],[-122.512,47.449],[-122.476,47.511],[-122.433,47.466],[-122.44,47.417],[-122.372,47.389],[-122.436,47.366],[-122.454,47.344],[-122.519,47.333],[-122.526,47.359]]],[[[-122.652,48.549],[-122.652,48.583],[-122.58,48.548],[-122.641,48.526],[-122.652,48.549]]],[[[-122.724,48.732],[-122.702,48.744],[-122.609,48.645],[-122.673,48.681],[-122.724,48.732]]],[[[-122.742,48.584],[-122.713,48.609],[-122.67,48.569],[-122.724,48.54],[-122.742,48.584]]],[[[-122.77,48.228],[-122.724,48.304],[-122.673,48.355],[-122.666,48.402],[-122.609,48.411],[-122.584,48.395],[-122.584,48.353],[-122.515,48.32],[-122.505,48.298],[-122.559,48.282],[-122.62,48.295],[-122.623,48.27],[-122.67,48.24],[-122.72,48.234],[-122.709,48.214],[-122.627,48.222],[-122.587,48.186],[-122.559,48.114],[-122.573,48.102],[-122.537,48.016],[-122.508,48.039],[-122.526,48.097],[-122.49,48.094],[-122.433,48.045],[-122.375,48.034],[-122.35,47.953],[-122.379,47.904],[-122.429,47.915],[-122.472,47.989],[-122.548,47.967],[-122.541,47.993],[-122.609,48.031],[-122.598,48.111],[-122.616,48.159],[-122.681,48.155],[-122.691,48.181],[-122.77,48.228]]],[[[-122.978,48.794],[-122.939,48.79],[-122.817,48.745],[-122.846,48.738],[-122.925,48.755],[-122.978,48.794]]],[[[-123.072,48.7],[-123.011,48.722],[-123.004,48.694],[-123.072,48.7]]],[[[-123.09,49.002],[-123.036,49.002],[-123.022,48.977],[-123.083,48.976],[-123.09,49.002]]],[[[-123.205,48.596],[-123.179,48.622],[-123.108,48.623],[-123.101,48.598],[-123.047,48.569],[-122.986,48.562],[-123.05,48.621],[-122.917,48.714],[-122.874,48.712],[-122.742,48.662],[-122.81,48.619],[-122.77,48.563],[-122.777,48.509],[-122.817,48.488],[-122.803,48.429],[-122.874,48.418],[-122.928,48.461],[-122.961,48.451],[-123.039,48.46],[-123.151,48.514],[-123.172,48.579],[-123.205,48.596]]],[[[-123.237,48.689],[-123.172,48.68],[-123.108,48.634],[-123.215,48.669],[-123.237,48.689]]],[[[-117.031,48.999],[-117.035,48.371],[-117.042,48.125],[-117.038,46.406],[-117.063,46.365],[-116.992,46.3],[-116.963,46.253],[-116.963,46.199],[-116.92,46.165],[-116.981,46.085],[-116.956,46.076],[-116.916,45.996],[-118.987,46.0],[-119.027,45.969],[-119.127,45.933],[-119.195,45.928],[-119.256,45.94],[-119.486,45.906],[-119.572,45.925],[-119.622,45.905],[-119.669,45.857],[-119.802,45.848],[-119.967,45.825],[-120.071,45.785],[-120.172,45.762],[-120.211,45.726],[-120.283,45.722],[-120.405,45.699],[-120.484,45.694],[-120.559,45.738],[-120.635,45.746],[-120.689,45.716],[-120.857,45.672],[-120.897,45.643],[-120.943,45.656],[-121.065,45.653],[-121.134,45.61],[-121.184,45.607],[-121.216,45.671],[-121.338,45.705],[-121.403,45.693],[-121.464,45.701],[-121.532,45.727],[-121.632,45.704],[-121.737,45.694],[-121.812,45.707],[-121.866,45.693],[-121.909,45.655],[-122.103,45.583],[-122.185,45.577],[-122.268,45.544],[-122.332,45.548],[-122.379,45.576],[-122.44,45.564],[-122.48,45.58],[-122.645,45.61],[-122.763,45.656],[-122.774,45.699],[-122.76,45.735],[-122.795,45.81],[-122.785,45.868],[-122.81,45.912],[-122.813,45.961],[-122.878,46.031],[-122.903,46.083],[-123.115,46.186],[-123.165,46.189],[-123.28,46.145],[-123.37,46.146],[-123.431,46.182],[-123.427,46.229],[-123.474,46.268],[-123.549,46.259],[-123.671,46.267],[-123.682,46.296],[-123.725,46.302],[-123.761,46.275],[-123.808,46.283],[-123.876,46.24],[-123.908,46.246],[-123.983,46.309],[-124.019,46.316],[-124.044,46.276],[-124.08,46.267],[-124.059,46.387],[-124.055,46.493],[-124.07,46.635],[-124.023,46.582],[-124.03,46.497],[-124.016,46.379],[-123.955,46.379],[-123.951,46.411],[-123.987,46.445],[-123.987,46.497],[-123.944,46.466],[-123.894,46.537],[-123.962,46.637],[-123.922,46.673],[-123.833,46.718],[-123.894,46.75],[-123.915,46.727],[-123.98,46.725],[-123.966,46.705],[-124.023,46.709],[-124.095,46.747],[-124.098,46.794],[-124.138,46.905],[-124.109,46.912],[-124.088,46.868],[-124.048,46.894],[-123.861,46.948],[-123.897,46.972],[-124.019,46.991],[-124.027,47.03],[-124.123,47.042],[-124.152,47.021],[-124.123,46.944],[-124.181,46.926],[-124.17,46.959],[-124.184,47.136],[-124.235,47.287],[-124.321,47.356],[-124.353,47.533],[-124.371,47.6],[-124.425,47.739],[-124.475,47.77],[-124.49,47.817],[-124.54,47.837],[-124.558,47.863],[-124.626,47.888],[-124.669,47.983],[-124.698,48.069],[-124.694,48.115],[-124.734,48.163],[-124.691,48.213],[-124.658,48.331],[-124.726,48.371],[-124.716,48.39],[-124.655,48.391],[-124.511,48.344],[-124.396,48.289],[-124.36,48.288],[-124.271,48.254],[-124.249,48.264],[-124.102,48.217],[-124.106,48.2],[-123.98,48.165],[-123.779,48.155],[-123.704,48.167],[-123.592,48.135],[-123.56,48.151],[-123.524,48.136],[-123.438,48.142],[-123.395,48.114],[-123.248,48.116],[-123.133,48.177],[-123.144,48.156],[-123.065,48.12],[-123.039,48.081],[-122.978,48.096],[-122.917,48.092],[-122.928,48.064],[-122.878,48.047],[-122.874,47.996],[-122.838,48.002],[-122.828,48.047],[-122.878,48.076],[-122.878,48.111],[-122.835,48.135],[-122.76,48.143],[-122.749,48.117],[-122.803,48.088],[-122.767,48.045],[-122.742,48.05],[-122.734,48.091],[-122.699,48.103],[-122.67,48.017],[-122.724,48.008],[-122.684,47.972],[-122.655,47.905],[-122.609,47.887],[-122.637,47.866],[-122.695,47.868],[-122.688,47.832],[-122.749,47.801],[-122.781,47.704],[-122.831,47.696],[-122.792,47.793],[-122.813,47.807],[-122.882,47.721],[-122.896,47.675],[-122.971,47.615],[-123.108,47.458],[-123.154,47.356],[-123.111,47.362],[-123.029,47.351],[-122.986,47.374],[-122.91,47.389],[-122.9,47.422],[-123.057,47.368],[-123.118,47.392],[-122.968,47.586],[-122.856,47.649],[-122.752,47.673],[-122.742,47.736],[-122.684,47.799],[-122.573,47.857],[-122.605,47.941],[-122.526,47.906],[-122.476,47.746],[-122.555,47.746],[-122.544,47.711],[-122.505,47.699],[-122.519,47.651],[-122.494,47.635],[-122.494,47.589],[-122.544,47.557],[-122.548,47.524],[-122.494,47.51],[-122.53,47.469],[-122.551,47.394],[-122.537,47.376],[-122.573,47.327],[-122.548,47.285],[-122.602,47.217],[-122.699,47.284],[-122.67,47.367],[-122.727,47.331],[-122.749,47.277],[-122.641,47.205],[-122.677,47.192],[-122.673,47.15],[-122.713,47.128],[-122.77,47.167],[-122.842,47.258],[-122.799,47.289],[-122.795,47.342],[-122.821,47.363],[-122.821,47.32],[-122.864,47.271],[-122.838,47.209],[-122.86,47.167],[-122.813,47.179],[-122.774,47.123],[-122.677,47.104],[-122.637,47.136],[-122.637,47.164],[-122.591,47.178],[-122.562,47.246],[-122.526,47.291],[-122.533,47.317],[-122.444,47.267],[-122.408,47.289],[-122.422,47.32],[-122.325,47.349],[-122.325,47.392],[-122.354,47.441],[-122.383,47.451],[-122.361,47.481],[-122.397,47.515],[-122.422,47.576],[-122.343,47.609],[-122.429,47.659],[-122.372,47.729],[-122.393,47.807],[-122.34,47.847],[-122.307,47.949],[-122.228,47.971],[-122.232,48.03],[-122.282,48.05],[-122.365,48.124],[-122.361,48.187],[-122.397,48.229],[-122.451,48.233],[-122.44,48.212],[-122.48,48.188],[-122.444,48.13],[-122.379,48.088],[-122.375,48.057],[-122.469,48.13],[-122.512,48.134],[-122.537,48.184],[-122.53,48.25],[-122.465,48.27],[-122.408,48.252],[-122.372,48.288],[-122.408,48.326],[-122.508,48.365],[-122.555,48.406],[-122.551,48.44],[-122.655,48.411],[-122.681,48.44],[-122.666,48.478],[-122.713,48.464],[-122.702,48.497],[-122.616,48.521],[-122.569,48.508],[-122.537,48.466],[-122.469,48.472],[-122.505,48.565],[-122.444,48.57],[-122.426,48.6],[-122.501,48.656],[-122.519,48.713],[-122.49,48.751],[-122.537,48.776],[-122.598,48.771],[-122.637,48.736],[-122.605,48.698],[-122.673,48.733],[-122.645,48.782],[-122.681,48.803],[-122.713,48.791],[-122.716,48.847],[-122.792,48.893],[-122.752,48.911],[-122.77,48.942],[-122.817,48.956],[-122.76,49.002],[-121.751,48.997],[-121.23,49.002],[-117.031,48.999]]]]}},{"type":"Feature","properties":{"name":"Idaho","fips":"16"},"geometry":{"type":"Polygon","coordinates":[[[-116.916,45.996],[-116.956,46.076],[-116.981,46.085],[-116.92,46.165],[-116.963,46.199],[-116.963,46.253],[-116.992,46.3],[-117.063,46.365],[-117.038,46.406],[-117.042,48.125],[-117.035,48.371],[-117.031,48.999],[-116.048,49.001],[-116.048,47.977],[-115.908,47.846],[-115.854,47.828],[-115.825,47.752],[-115.796,47.758],[-115.771,47.717],[-115.725,47.697],[-115.732,47.643],[-115.689,47.595],[-115.735,47.568],[-115.742,47.539],[-115.703,47.534],[-115.685,47.485],[-115.628,47.479],[-115.638,47.46],[-115.717,47.454],[-115.76,47.423],[-115.721,47.424],[-115.552,47.35],[-115.527,47.303],[-115.412,47.265],[-115.326,47.256],[-115.294,47.221],[-115.301,47.188],[-115.261,47.182],[-115.244,47.15],[-115.2,47.139],[-115.139,47.093],[-115.071,47.022],[-115.05,46.971],[-115.003,46.972],[-114.931,46.92],[-114.946,46.859],[-114.888,46.808],[-114.766,46.759],[-114.788,46.711],[-114.766,46.697],[-114.712,46.715],[-114.698,46.741],[-114.648,46.733],[-114.623,46.707],[-114.644,46.673],[-114.615,46.64],[-114.547,46.644],[-114.468,46.631],[-114.454,46.649],[-114.361,46.669],[-114.332,46.661],[-114.321,46.611],[-114.357,46.505],[-114.4,46.503],[-114.375,46.443],[-114.422,46.387],[-114.425,46.288],[-114.472,46.267],[-114.45,46.241],[-114.447,46.174],[-114.515,46.168],[-114.522,46.125],[-114.461,46.097],[-114.493,46.047],[-114.479,46.001],[-114.411,45.978],[-114.432,45.936],[-114.386,45.889],[-114.411,45.851],[-114.501,45.851],[-114.565,45.774],[-114.497,45.71],[-114.501,45.669],[-114.565,45.637],[-114.536,45.607],[-114.551,45.561],[-114.461,45.561],[-114.414,45.509],[-114.364,45.491],[-114.346,45.46],[-114.26,45.496],[-114.249,45.546],[-114.203,45.535],[-114.134,45.558],[-114.066,45.628],[-114.012,45.658],[-114.02,45.693],[-113.987,45.704],[-113.933,45.682],[-113.898,45.644],[-113.905,45.622],[-113.862,45.624],[-113.808,45.602],[-113.833,45.521],[-113.765,45.521],[-113.761,45.481],[-113.783,45.455],[-113.761,45.406],[-113.732,45.39],[-113.74,45.33],[-113.689,45.284],[-113.686,45.253],[-113.6,45.191],[-113.575,45.128],[-113.514,45.115],[-113.521,45.093],[-113.452,45.059],[-113.438,45.007],[-113.445,44.96],[-113.496,44.949],[-113.456,44.865],[-113.356,44.82],[-113.341,44.785],[-113.248,44.823],[-113.133,44.773],[-113.068,44.68],[-113.05,44.637],[-113.083,44.595],[-113.007,44.526],[-113.025,44.497],[-113.004,44.451],[-112.95,44.417],[-112.885,44.396],[-112.846,44.358],[-112.814,44.377],[-112.835,44.423],[-112.781,44.485],[-112.72,44.504],[-112.659,44.485],[-112.541,44.484],[-112.501,44.463],[-112.473,44.48],[-112.386,44.448],[-112.358,44.486],[-112.351,44.539],[-112.318,44.539],[-112.286,44.569],[-112.229,44.563],[-112.185,44.533],[-112.135,44.54],[-112.107,44.521],[-112.031,44.546],[-111.995,44.535],[-111.949,44.557],[-111.87,44.564],[-111.823,44.51],[-111.715,44.544],[-111.705,44.56],[-111.618,44.549],[-111.586,44.563],[-111.471,44.54],[-111.525,44.595],[-111.468,44.68],[-111.486,44.708],[-111.414,44.711],[-111.385,44.755],[-111.324,44.724],[-111.224,44.624],[-111.231,44.587],[-111.145,44.536],[-111.123,44.494],[-111.048,44.474],[-111.048,42.002],[-112.882,41.999],[-113.822,41.988],[-114.597,41.994],[-114.806,42.002],[-115.032,41.996],[-117.027,42.0],[-117.027,43.809],[-117.02,43.859],[-116.981,43.869],[-116.981,43.915],[-116.938,43.985],[-116.934,44.022],[-116.974,44.049],[-116.977,44.085],[-116.934,44.1],[-116.898,44.153],[-116.902,44.18],[-116.966,44.194],[-116.974,44.24],[-117.045,44.229],[-117.103,44.28],[-117.171,44.259],[-117.218,44.289],[-117.189,44.337],[-117.243,44.396],[-117.214,44.427],[-117.225,44.484],[-117.16,44.525],[-117.124,44.582],[-117.096,44.665],[-117.045,44.745],[-116.931,44.787],[-116.931,44.805],[-116.866,44.87],[-116.834,44.929],[-116.859,44.979],[-116.848,45.022],[-116.798,45.06],[-116.776,45.106],[-116.73,45.14],[-116.704,45.24],[-116.672,45.284],[-116.676,45.314],[-116.59,45.443],[-116.554,45.463],[-116.55,45.51],[-116.464,45.603],[-116.489,45.649],[-116.536,45.692],[-116.536,45.737],[-116.593,45.778],[-116.661,45.78],[-116.697,45.82],[-116.762,45.816],[-116.819,45.881],[-116.859,45.904],[-116.916,45.996]]]}}]}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+  (function () {
+    "use strict";
+    var root = document.getElementById("bf-piece");
+    var mapEl = document.getElementById("bf-map");
+
+    // Stop here with a readable message if Leaflet or the data did not load.
+    if (typeof L === "undefined") {
+      mapEl.innerHTML =
+        '<p class="maperr">The map library did not load. Check the network connection; the tables below still hold every finding.</p>';
+      return;
+    }
+    var data, states;
+    try {
+      data = JSON.parse(document.getElementById("bf-data").textContent);
+      states = JSON.parse(document.getElementById("bf-states").textContent);
+    } catch (e) {
+      mapEl.innerHTML =
+        '<p class="maperr">The embedded GeoJSON could not be read: ' +
+        e.message +
+        "</p>";
+      return;
+    }
+
+    // Read a CSS custom property so map colors follow the page theme.
+    function tok(name) {
+      return getComputedStyle(root).getPropertyValue(name).trim();
+    }
+    var LAYER_TOKEN = {
+      infrastructure: "--c-infra",
+      waterfront: "--c-water",
+      town: "--c-town",
+      lake: "--c-lake",
+    };
+
+    var feats = data.features;
+    var byKind = function (k) {
+      return feats.filter(function (f) {
+        return f.properties.kind === k;
+      });
+    };
+    var zones = byKind("candidate_zone");
+
+    // Rank zones: score first, then Washington clue (last evidence row) as the tie-break.
+    zones.sort(function (a, b) {
+      var pa = a.properties,
+        pb = b.properties;
+      if (pb.score !== pa.score) return pb.score - pa.score;
+      return (
+        pb.evidence_scores[pb.evidence_scores.length - 1] -
+        pa.evidence_scores[pa.evidence_scores.length - 1]
+      );
+    });
+    zones.forEach(function (z, i) {
+      z.properties.rank = i + 1;
+    });
+
+    // ---------- main map ----------
+    var map = L.map(mapEl, {
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true,
+      minZoom: 4,
+      maxZoom: 13,
+    });
+    map.attributionControl.setPrefix(
+      '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>',
+    );
+    L.control
+      .scale({
+        imperial: true,
+        metric: true,
+        maxWidth: 140,
+        position: "topright",
+      })
+      .addTo(map);
+
+    var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+    var basemaps = {
+      relief: L.tileLayer(
+        ESRI + "World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxNativeZoom: 13,
+          maxZoom: 13,
+          attribution: "Relief: Esri, USGS, NOAA",
+        },
+      ),
+      imagery: L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 13,
+        attribution: "Imagery: Esri, Maxar, Earthstar Geographics, USDA, USGS",
+      }),
+      none: null,
+    };
+    var currentBm = basemaps.relief.addTo(map);
+
+    // State outlines: always drawn, thin, under everything else.
+    var stateLayer = L.geoJSON(states, {
+      interactive: false,
+      style: function () {
+        return { color: tok("--fg"), weight: 0.8, opacity: 0.55, fill: false };
+      },
+    }).addTo(map);
+    map.attributionControl.addAttribution("States: US Census via us-atlas");
+
+    // Hull of all reference sites.
+    var hull = L.geoJSON(byKind("reference_hull"), {
+      style: function () {
+        return {
+          color: tok("--muted"),
+          weight: 1,
+          dashArray: "3 4",
+          fillColor: tok("--muted"),
+          fillOpacity: 0.07,
+        };
+      },
+      onEachFeature: function (f, l) {
+        l.bindPopup(
+          "<b>Spread of documented references</b>Convex hull of 9 sites: about " +
+            f.properties.area_km2.toLocaleString() +
+            " km².<br>Game play area: 10 km².",
+        );
+      },
+    }).addTo(map);
+
+    // Candidate zones, dashed rings with rank labels.
+    var zoneLayer = L.geoJSON(zones, {
+      style: function () {
+        return {
+          color: tok("--c-zone"),
+          weight: 1.6,
+          dashArray: "6 5",
+          fillOpacity: 0.04,
+          fillColor: tok("--c-zone"),
+        };
+      },
+      onEachFeature: function (f, l) {
+        var p = f.properties;
+        l.bindTooltip(String(p.rank), {
+          permanent: true,
+          direction: "left", offset: [-10, 0],
+          className: "zlabel",
+        });
+        l.bindPopup(
+          "<b>" +
+            p.rank +
+            ". " +
+            p.name +
+            '</b><span class="k">Score</span> ' +
+            p.score +
+            " of " +
+            p.score_max +
+            '<br><span class="k">Supports:</span> ' +
+            p.supports +
+            '<br><span class="k">Contradicts:</span> ' +
+            p.contradicts,
+        );
+      },
+    }).addTo(map);
+
+    // Context sites: hollow grey circles.
+    var ctxLayer = L.geoJSON(byKind("context_site"), {
+      pointToLayer: function (f, ll) {
+        return L.circleMarker(ll, {
+          radius: 5,
+          color: tok("--c-ctx"),
+          weight: 2,
+          fill: false,
+        });
+      },
+      onEachFeature: function (f, l) {
+        l.bindPopup(
+          "<b>" +
+            f.properties.name +
+            "</b>" +
+            f.properties.note +
+            '<br><a href="' +
+            f.properties.coord_source +
+            '" target="_blank" rel="noopener">coordinate source</a>',
+        );
+      },
+    }).addTo(map);
+
+    // Reference sites, one sub-layer per game layer so each can be toggled.
+    var refGroups = {};
+    ["infrastructure", "waterfront", "town", "lake"].forEach(function (key) {
+      refGroups[key] = L.geoJSON(
+        byKind("reference_site").filter(function (f) {
+          return f.properties.layer === key;
+        }),
+        {
+          pointToLayer: function (f, ll) {
+            var c = tok(LAYER_TOKEN[key]);
+            var dot = L.circleMarker(ll, {
+              radius: 6.5,
+              color: "#ffffff",
+              weight: 1.5,
+              fillColor: c,
+              fillOpacity: 1,
+            });
+            if (f.properties.coord_precision === "town") {
+              // hollow ring = coordinate is the town centroid, not the building
+              return L.featureGroup([
+                L.circleMarker(ll, {
+                  radius: 11,
+                  color: c,
+                  weight: 1.5,
+                  fill: false,
+                  interactive: false,
+                }),
+                dot,
+              ]);
+            }
+            return dot;
+          },
+          onEachFeature: function (f, l) {
+            var p = f.properties;
+            l.bindPopup(
+              "<b>" +
+                p.name +
+                '</b><span class="k">In game:</span> ' +
+                p.game_feature +
+                '<br><span class="k">State:</span> ' +
+                p.state +
+                ' &middot; <span class="k">Coordinate:</span> ' +
+                (p.coord_precision === "town" ? "town-level" : "site-level") +
+                '<br><a href="' +
+                p.reference_source +
+                '" target="_blank" rel="noopener">reference source</a> &middot; <a href="' +
+                p.coord_source +
+                '" target="_blank" rel="noopener">coordinate source</a>',
+            );
+          },
+        },
+      ).addTo(map);
+    });
+
+    // 10 km² footprint, solid black square.
+    var footStyle = function () {
+      return {
+        color: tok("--fg"),
+        weight: 1,
+        fillColor: tok("--fg"),
+        fillOpacity: 0.85,
+      };
+    };
+    var foot = L.geoJSON(byKind("game_footprint"), {
+      style: footStyle,
+      onEachFeature: function (f, l) {
+        l.bindPopup(
+          "<b>10 km² play area, to scale</b>3.16 km square centered on Diablo Dam.",
+        );
+      },
+    }).addTo(map);
+
+    // ---------- extents ----------
+    var allBounds = L.geoJSON(
+      byKind("reference_site").concat(byKind("context_site")),
+    )
+      .getBounds()
+      .pad(0.08);
+    var waBounds = L.geoJSON(
+      states.features.filter(function (f) {
+        return f.properties.name === "Washington";
+      }),
+    )
+      .getBounds()
+      .pad(0.02);
+    map.fitBounds(allBounds);
+    function goTo(key) {
+      if (key === "all") return map.fitBounds(allBounds);
+      if (key === "wa") return map.fitBounds(waBounds);
+      var z = zones.filter(function (f) {
+        return f.properties.id === key;
+      })[0];
+      if (z) map.fitBounds(L.geoJSON(z).getBounds().pad(0.15));
+    }
+    root.querySelectorAll("[data-go]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        goTo(b.getAttribute("data-go"));
+      });
+    });
+
+    // ---------- toggles ----------
+    function bindToggle(id, layer) {
+      var cb = document.getElementById(id);
+      cb.addEventListener("change", function () {
+        if (cb.checked) layer.addTo(map);
+        else map.removeLayer(layer);
+      });
+    }
+    bindToggle("t-infra", refGroups.infrastructure);
+    bindToggle("t-water", refGroups.waterfront);
+    bindToggle("t-town", refGroups.town);
+    bindToggle("t-lake", refGroups.lake);
+    bindToggle("t-zone", zoneLayer);
+    bindToggle("t-hull", hull);
+    bindToggle("t-ctx", ctxLayer);
+    bindToggle("t-foot", foot);
+
+    root.querySelectorAll("[data-bm]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (currentBm) map.removeLayer(currentBm);
+        currentBm = basemaps[b.getAttribute("data-bm")];
+        if (currentBm) currentBm.addTo(map).bringToBack();
+        root.querySelectorAll("[data-bm]").forEach(function (o) {
+          o.setAttribute("aria-pressed", String(o === b));
+        });
+      });
+    });
+
+    // ---------- inset: footprint at Diablo Dam ----------
+    var inset = L.map("bf-inset", {
+      zoomControl: false,
+      attributionControl: true,
+      scrollWheelZoom: false,
+      dragging: true,
+    });
+    inset.attributionControl.setPrefix(false);
+    L.tileLayer(ESRI + "World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}", {
+      maxNativeZoom: 13,
+      maxZoom: 15,
+      attribution: "Esri",
+    }).addTo(inset);
+    L.control
+      .scale({ imperial: false, maxWidth: 90, position: "bottomleft" })
+      .addTo(inset);
+    var insetFoot = L.geoJSON(byKind("game_footprint"), {
+      style: function () {
+        return {
+          color: tok("--fg"),
+          weight: 1.5,
+          fillColor: tok("--fg"),
+          fillOpacity: 0.25,
+        };
+      },
+    }).addTo(inset);
+    L.geoJSON(
+      byKind("reference_site").filter(function (f) {
+        return f.properties.id === "diablo" || f.properties.id === "gorge";
+      }),
+      {
+        pointToLayer: function (f, ll) {
+          return L.circleMarker(ll, {
+            radius: 5,
+            color: "#fff",
+            weight: 1.5,
+            fillColor: tok("--c-infra"),
+            fillOpacity: 1,
+          });
+        },
+        onEachFeature: function (f, l) {
+          l.bindTooltip(
+            f.properties.id === "diablo"
+              ? "Diablo Dam"
+              : "Newhalem (Gorge powerhouse)",
+            { direction: "top" },
+          );
+        },
+      },
+    ).addTo(inset);
+    inset.fitBounds(
+      L.latLngBounds([
+        [48.66, -121.27],
+        [48.73, -121.1],
+      ]),
+    );
+
+    // ---------- tables ----------
+    var rows = data.evidence_rows;
+    var rankBody = document.querySelector("#bf-rank tbody");
+    zones.forEach(function (z) {
+      var p = z.properties,
+        tr = document.createElement("tr");
+      tr.className = "pick";
+      tr.tabIndex = 0;
+      tr.innerHTML =
+        '<td class="num">' +
+        p.rank +
+        "</td><td>" +
+        p.name +
+        '</td><td class="num">' +
+        p.score.toFixed(1) +
+        " / " +
+        p.score_max +
+        '<span class="bar" style="width:' +
+        Math.round((p.score / p.score_max) * 60) +
+        'px"></span></td><td>' +
+        p.supports +
+        "</td><td>" +
+        p.contradicts +
+        "</td>";
+      var go = function () {
+        goTo(p.id);
+        mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      tr.addEventListener("click", go);
+      tr.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") go();
+      });
+      rankBody.appendChild(tr);
+    });
+
+    var mx = document.getElementById("bf-matrix");
+    mx.querySelector("thead").innerHTML =
+      "<tr><th>Clue</th>" +
+      zones
+        .map(function (z) {
+          return (
+            '<th title="' +
+            z.properties.name +
+            '">' +
+            z.properties.rank +
+            "</th>"
+          );
+        })
+        .join("") +
+      "</tr>";
+    mx.querySelector("tbody").innerHTML =
+      rows
+        .map(function (r, i) {
+          return (
+            "<tr><td>" +
+            r +
+            "</td>" +
+            zones
+              .map(function (z) {
+                var v = z.properties.evidence_scores[i];
+                var cls = v === 1 ? "y" : v === 0.5 ? "p" : "n";
+                var lbl = v === 1 ? "holds" : v === 0.5 ? "partial" : "absent";
+                return (
+                  '<td><span class="dot ' +
+                  cls +
+                  '" role="img" aria-label="' +
+                  lbl +
+                  '"></span></td>'
+                );
+              })
+              .join("") +
+            "</tr>"
+          );
+        })
+        .join("") +
+      "<tr><td><b>Total</b></td>" +
+      zones
+        .map(function (z) {
+          return "<td><b>" + z.properties.score + "</b></td>";
+        })
+        .join("") +
+      "</tr>";
+
+    // ---------- re-color on theme change ----------
+    function restyle() {
+      stateLayer.setStyle({ color: tok("--fg") });
+      hull.setStyle({ color: tok("--muted"), fillColor: tok("--muted") });
+      zoneLayer.setStyle({
+        color: tok("--c-zone"),
+        fillColor: tok("--c-zone"),
+      });
+      foot.setStyle(footStyle());
+      Object.keys(refGroups).forEach(function (k) {
+        var c = tok(LAYER_TOKEN[k]);
+        refGroups[k].eachLayer(function (l) {
+          (l.eachLayer ? l.getLayers() : [l]).forEach(function (m) {
+            if (m.options.fill === false) m.setStyle({ color: c });
+            else m.setStyle({ fillColor: c });
+          });
+        });
+      });
+    }
+    try {
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", restyle);
+      new MutationObserver(restyle).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+    } catch (e) {
+      /* older browsers: colors stay as first drawn */
+    }
+
+    // ---------- download / copy ----------
+    var status = document.getElementById("bf-status");
+    var text = JSON.stringify(data, null, 2);
+    document.getElementById("bf-dl").addEventListener("click", function () {
+      try {
+        var url = URL.createObjectURL(
+          new Blob([text], { type: "application/geo+json" }),
+        );
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "2026-11-09-bright-falls-analogs.geojson";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 2000);
+        status.textContent =
+          "Download started. If nothing saved, this viewer blocks downloads; use Copy.";
+      } catch (e) {
+        status.textContent = "Download failed here. Use Copy instead.";
+      }
+    });
+    document.getElementById("bf-copy").addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () {
+            status.textContent =
+              "Copied " + text.length.toLocaleString() + " characters.";
+          },
+          function () {
+            status.textContent =
+              "Clipboard blocked. Open the page source and copy the bf-data block.";
+          },
+        );
+      } else {
+        status.textContent =
+          "Clipboard unavailable. Copy the bf-data block from the page source.";
+      }
+    });
+  })();
+</script>
+
+</body></html>

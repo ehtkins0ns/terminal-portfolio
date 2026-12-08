@@ -100,6 +100,9 @@ th, td { text-align: left; padding: .4em 1ch; border-bottom: 1px solid var(--pan
 .tablewrap { overflow-x: auto; }
 article.post p { white-space: normal; }
 .backlinks { margin-top: 3em; }
+.atlas-actions { margin-top: .4em; font-size: .9em; }
+.atlas-actions a { margin-right: 2ch; }
+.status.planned { color: var(--muted); border-style: dashed; }
 
 /* ===== footer badges: 88x31 energy, no images ===== */
 footer.badges { max-width: 80ch; margin: 0 auto; padding: 0 2ch 3rem; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -155,6 +158,7 @@ footer.badges { max-width: 80ch; margin: 0 auto; padding: 0 2ch 3rem; display: f
 <nav class="topbar" aria-label="site">
   <a href="#/">[ home ]</a>
   <a href="#/projects">[ projects ]</a>
+  <a href="#/atlas">[ atlas ]</a>
   <a href="#/blog">[ blog ]</a>
   <a href="#/misc">[ misc ]</a>
   <a href="#/start">[ start ]</a>
@@ -417,8 +421,8 @@ const PROJECTS = [
     desc: "Live marine and air tracker on a self-hosted relay, open data first. Nordic/Baltic proof of concept, built to become a layer of the event map." },
   { id: 5, title: "Walkability map", status: "building", href: null,
     desc: "Scores pedestrian access in Charlotte, NC across seven layers (roads, sidewalks, bike lanes, walkways, passenger rail, commuter rail, streetcar) from Mapillary imagery, open data and census data." },
-  { id: 6, title: "UC Political Atlas", status: "built", href: null,
-    desc: "2D/3D map and wiki of Gundam's Universal Century, built with MapLibre GL JS and three.js, plus a colony economy model." },
+  { id: 6, title: "Atlases", status: "live", href: "#/atlas",
+    desc: "Sixteen interactive maps with writeups: fictional worlds (Gundam UC, Battlefield, Fallout), game towns traced to real places, and GEOINT and network QA on open data." },
   { id: 7, title: "Rapture city map", status: "building", href: null,
     desc: "Building-level Leaflet map of BioShock's Rapture covering BioShock 1, 2 and Burial at Sea, with drill-down level guides." },
   { id: 8, title: "Warriors in Perihelion", status: "prototype", href: null,
@@ -469,6 +473,435 @@ const POSTS = [
   },
 ];
 
+/* ===== atlases: hosted copies live at atlas/<slug>/ next to this page ===== */
+const ATLAS_GROUPS = [
+  {
+    key: "worlds",
+    title: "Fictional worlds",
+    blurb:
+      "Settings that never existed, mapped as if they did. Confidence labels on anything the source material doesn't pin down.",
+  },
+  {
+    key: "places",
+    title: "Game locations, real places",
+    blurb:
+      "Which real place a game's town is built from, scored clue by clue against public sources.",
+  },
+  {
+    key: "geoint",
+    title: "GEOINT and infrastructure",
+    blurb:
+      "Open-source analysis and network QA on real data. Each page states its question, sources, confidence and limits.",
+  },
+];
+
+const ATLASES = [
+  {
+    slug: "uc-political-atlas",
+    group: "worlds",
+    title: "UC Political Atlas",
+    date: "2026-10-30",
+    desc: "Gundam's Universal Century power map: seats, bases, battles and colony drops on Earth, Sides at the Lagrange points, UC 0079 to 0093.",
+  },
+  {
+    slug: "uc-cislunar-plot",
+    group: "worlds",
+    title: "UC Cislunar Plot",
+    date: "2026-12-01",
+    desc: "3D Earth sphere and Luna with Side hulls, colony cylinders and routes across the Universal Century. Fan and dubious-canon placements tagged.",
+  },
+  {
+    slug: "battlefield-war-atlas",
+    group: "worlds",
+    title: "Battlefield War Atlas",
+    date: "2026-12-08",
+    desc: "Every Battlefield map on the real world, 1942 to 2142: campaign routes, alliances by era, contested cities, and an overlay for your own map images.",
+  },
+  {
+    slug: "fallout-atlas",
+    group: "worlds",
+    title: "Fallout Atlas",
+    date: "2026-11-03",
+    desc: "Wasteland reference map, 2051 to 2296, across 14 regions. Year scrubber, movement trails, and a switch to hide speculative placements.",
+  },
+  {
+    slug: "engineered-ground",
+    group: "worlds",
+    title: "Engineered Ground Habitat Atlas",
+    date: "2026-10-14",
+    desc: "Five interactive figures on mapping the floor of a rotating space habitat: spin gravity, direction-dependent weight, coordinates, spin limits, shielding.",
+  },
+  {
+    slug: "pentiment-tassing",
+    group: "places",
+    title: "Pentiment's Tassing - Upper Bavaria",
+    date: "2026-12-07",
+    desc: "Eight clues, five real places, 1518. The best fit splits the abbey and the town between Ettal and Partenkirchen, 7.7 km apart.",
+  },
+  {
+    slug: "night-in-the-woods",
+    group: "places",
+    title: "Night in the Woods' Possum Springs - Western Pennsylvania",
+    date: "2026-12-01",
+    desc: "Eight places the developers named, scored on coal, disaster, flood and rail. The Conemaugh valley around Johnstown carries the most.",
+  },
+  {
+    slug: "kentucky-route-zero",
+    group: "places",
+    title: "Kentucky Route Zero - Mammoth Cave Corridor",
+    date: "2026-11-17",
+    desc: "The drivable world fits the I-65 cave strip between Park City and Horse Cave, exits 48 to 58. The coal is borrowed from farther away.",
+  },
+  {
+    slug: "alan-wake-bright-falls",
+    group: "places",
+    title: "Alan Wake's Bright Falls - Pacific Northwest",
+    date: "2026-11-09",
+    desc: "Nine real reference sites across 650 km, packed into a 10 km² play area. The Upper Skagit around Diablo Dam fits 5.5 of 11 clues.",
+  },
+  {
+    slug: "crystal-coast-sea-level",
+    group: "geoint",
+    title: "Relative Sea Level Trend - Crystal Coast",
+    date: "2026-10-28",
+    desc: "Beaufort, NC rises 3.63 ± 0.18 mm a year since 1953, in line with the Carolina and Georgia open-coast gauges.",
+  },
+  {
+    slug: "havelock-transmission-qa",
+    group: "geoint",
+    title: "Transmission Network QA - Havelock to New Bern NC",
+    date: "2026-10-29",
+    desc: "55 of 58 HIFLD segments connect; 23 segments, 102 km, carry no voltage. Verdict: no-go as delivered.",
+  },
+  {
+    slug: "panama-lock-water",
+    group: "geoint",
+    title: "Lock Water Constraint - Panama Canal",
+    date: "2026-10-30",
+    desc: "Both sides lift ships 85 ft with lake water every time. The September 2026 draft increase, set against a continuing water deficit.",
+  },
+  {
+    slug: "red-sea-shipping",
+    group: "geoint",
+    title: "Red Sea Shipping Return - Suez to Bab el-Mandeb",
+    date: "2026-11-03",
+    desc: "Container lines are back on the Suez route at about half of 2023 capacity. The two main traffic counts disagree on direction.",
+  },
+  {
+    slug: "baltic-anchor-drag",
+    group: "geoint",
+    title: "Anchor Drag Incidents - Baltic Sea",
+    date: "2026-11-03",
+    desc: "Six seabed cable and pipeline breaks, Oct 2023 to Jan 2026. Open sources support anchor contact for three of them.",
+  },
+  {
+    slug: "new-hanover-port-rail-qa",
+    group: "geoint",
+    title: "Port Rail Network QA - New Hanover County NC",
+    date: "2026-11-05",
+    desc: "153 FRA rail segments, one network, one way out. Every route to the port interchange runs over the same 14.7 km of track.",
+  },
+  {
+    slug: "singapore-strait-robbery",
+    group: "geoint",
+    title: "Ship Robbery Hotspots - Singapore Strait",
+    date: "2026-11-24",
+    desc: "28 boardings in 2026, about a quarter of 2025's rate. After June the deep-draft hotspot moved 18 km west.",
+  },
+];
+const ATLAS_PLANNED = [
+  {
+    title: "BioShock Atlas (Rapture)",
+    desc: "City, district, level and interior navigation for Rapture. Planned; nothing built yet.",
+  },
+];
+
+const atlasLink = (slug) =>
+  `<p><a href="atlas/${slug}/">[ open the atlas ]</a></p>`;
+const ATLAS_POSTS = [
+  {
+    slug: "uc-political-atlas",
+    atlas: true,
+    title: "UC Political Atlas",
+    date: "2026-10-30",
+    summary: "Gundam's power map, which Sunrise never drew.",
+    html:
+      atlasLink("uc-political-atlas") +
+      `
+<p>The Universal Century has a political map. Sunrise just never drew it. It's implied across decades of shows, novels and reference books, and those sources don't always agree.</p>
+<p>So I drew it. Earth gets seats of government, bases, battles and colony drops. The Earth sphere gets the Sides at their Lagrange points. Drag the timeline from UC 0079 to 0093 and impact sites stay where they hit.</p>
+<p>Every site carries a confidence label, and a warning where the sources disagree. That's the point of the thing.</p>
+<h2>what it isn't</h2>
+<p>It isn't a reference yet. Version 1 is compiled from the anime and common reference material without per-claim citations. Jaburo, Torrington and Kasarelia are fictional, so their coordinates are my placements, not canon. The Side-to-Lagrange-point assignments follow the common reference-book mapping, which later works don't always respect.</p>
+<p>Open it, drag to 0079, and find the placement you'd argue with.</p>`,
+  },
+
+  {
+    slug: "uc-cislunar-plot",
+    atlas: true,
+    title: "UC Cislunar Plot",
+    date: "2026-12-01",
+    summary:
+      "The Universal Century in 3D: Earth, Luna, and everything parked between them.",
+    html:
+      atlasLink("uc-cislunar-plot") +
+      `
+<p>The Political Atlas is flat. Space isn't. The Cislunar Plot puts the Earth sphere and Luna in 3D: Side hulls, colony cylinders, derelict bunches, named colonies and AirUNA routes, with an epoch picker across the Universal Century.</p>
+<p>The rule is simple. Official material comes first. Where it's silent, the map uses fan sources and my own placements, tags them as fan or dubious canon, and shows them by default. Treat it as one reading of the lore, not a reference.</p>
+<p>Earth imagery is NASA Blue Marble, tiled for the globe.</p>
+<h2>what's missing from this copy</h2>
+<p>My working version uses official setting sheets and faction emblems as reference. Those are Sunrise's art, so this public copy leaves them out. Those slots show a "not hosted" tile. The source credit stays in each entry's notes.</p>
+<p>Turn off "Dubious canon and fan" and see how much of the map survives on official material alone.</p>`,
+  },
+
+  {
+    slug: "battlefield-war-atlas",
+    atlas: true,
+    title: "Battlefield War Atlas",
+    date: "2026-12-08",
+    summary:
+      "Every Battlefield map on the real world, from Tehran to 2142's frozen Europe.",
+    html:
+      atlasLink("battlefield-war-atlas") +
+      `
+<p>Battlefield has been placing its maps on the real world since 1942. Grand Bazaar, Tehran Highway, Caspian Border, Kharg Island, Wake Island, Strike at Karkand. This puts them all on one map.</p>
+<p>Pick an era. Campaign stops are numbered squares, with arrows in story order. The dotted line is the USS Valkyrie's voyage in Battlefield 4. Shaded regions are the states and provinces each era's maps sit in, and red hatching marks the cities fought over. Alliances colour whole countries by bloc, and the 2042 blocs follow the game's own world map down to state and province lines.</p>
+<p>Maps with no real-world spot get their own list instead of a made-up pin.</p>
+<h2>bring your own map</h2>
+<p>You can drop an image of an in-game map onto the real one, then scale it, rotate it and fade it to line them up. The image stays in your browser. Nothing uploads.</p>
+<p>Pick your favourite map and see how close DICE got to the real terrain.</p>`,
+  },
+
+  {
+    slug: "fallout-atlas",
+    atlas: true,
+    title: "Fallout Atlas",
+    date: "2026-11-03",
+    summary: "The wasteland from 2051 to 2296, one map.",
+    html:
+      atlasLink("fallout-atlas") +
+      `
+<p>Fallout spans about 250 years of fictional history across the US. The games treat each region as its own island. This map puts them back on one continent.</p>
+<p>It covers 14 regions: the West Coast, Mojave, Capital Wasteland, Commonwealth, Appalachia, Pittsburgh, Utah, the Midwest, Texas, Colorado, Arizona, Maine, Atlantic City, and pre-war sites. A year scrubber runs from 2051 to 2296. Movement trails show who went where over the last 10, 25 or 60 years, or across all of it.</p>
+<p>Some placements are guesses. There's a switch to hide every speculative one, so you can see what the games actually pin down.</p>
+<p>Scrub to 2281, the year of New Vegas, and turn on movement trails.</p>`,
+  },
+
+  {
+    slug: "engineered-ground",
+    atlas: true,
+    title: "Engineered Ground: mapping the floor of a rotating habitat",
+    date: "2026-10-14",
+    summary: "What a map means when the ground is spinning.",
+    html:
+      atlasLink("engineered-ground") +
+      `
+<p>On a rotating habitat, the ground is the inside of a spinning hull. That breaks things a map normally takes for granted. Your weight changes depending on which way you walk. "Down" is a direction away from the axis.</p>
+<p>These are five interactive figures for the habitat half of a research design. Each shows one quantity the argument depends on: spin gravity, direction-dependent weight, the habitat coordinate system, the limits on radius and spin rate, and shielding mass.</p>
+<p>The geometry comes from published designs. Kalpana One is a cylinder with a 250 m radius and 325 m length. The Stanford torus is 1,790 m across, with a 130 m tube, at 1 rpm. Island One is a sphere about 500 m across. Spin for the cylinder and sphere is set to give 1 g at the floor and computed in the page.</p>
+<p>Tap point A, then B, and pick walk (1.4 m/s), bike (5 m/s) or tram (10 m/s). Every figure updates. Land use is an illustrative scenario and is labelled that way.</p>
+<p>Walk spinward on Kalpana One and watch your weight change.</p>`,
+  },
+
+  {
+    slug: "pentiment-tassing",
+    atlas: true,
+    title: "Where is Pentiment's Tassing?",
+    date: "2026-12-07",
+    summary: "Eight clues, five real places, one split verdict.",
+    html:
+      atlasLink("pentiment-tassing") +
+      `
+<p>Pentiment sets its story in Tassing, a market town under Kiersau Abbey in Upper Bavaria, starting in 1518. Neither exists. The question is where they would sit on a real map of 1518.</p>
+<p>I pulled eight geographic clues from published game summaries and scored five real places against them: 2 for a documented match, 1 for a partial or nearby match, 0 for nothing or a contradiction, out of 16 per place. Distance to Salzburg is scored by distance: 2 under 50 km, 1 under 200 km.</p>
+<h2>the answer is two places</h2>
+<p>No single place carries every clue. The closest fit splits them: Ettal matches the abbey, Partenkirchen matches the town, 7.7 km apart. The Roman road is drawn as straight segments between its station towns, because that's the honest precision.</p>
+<p>Everything on the map downloads as GeoJSON. Check my scoring against your own read of the game.</p>`,
+  },
+
+  {
+    slug: "night-in-the-woods",
+    atlas: true,
+    title: "Possum Springs is a Cambria County coal town",
+    date: "2026-12-01",
+    summary:
+      "Night in the Woods, scored against eight real Pennsylvania places.",
+    html:
+      atlasLink("night-in-the-woods") +
+      `
+<p>Night in the Woods' developers named eight Pennsylvania places as influences: Lewistown, Altoona, Pittsburgh, Johnstown, Nanty Glo, Bolivar, Vandergrift and the Indiana area. I only scored places they named.</p>
+<p>Each place is scored against the clues the game gives about Possum Springs: coal, a closed mine, a disaster, floods, a trolley, rail and scale. A match is 1, a partial match 0.5, silence 0, and a contradiction -1.</p>
+<h2>what it found</h2>
+<p>The Conemaugh valley around Johnstown and Nanty Glo carries the mine, the disaster and the floods. Lewistown carries the memory but none of the coal. The game's mine disaster kills 112. So did Johnstown's 1902 Rolling Mill explosion.</p>
+<h2>where the sources fight</h2>
+<p>The fan wiki calls the mine copper. Press coverage and Wikipedia say coal, and the western Pennsylvania analogs are all bituminous coal country. The wiki dates the disaster to 1888. The real 112-death event is 1902, and the nearest real 1880s-90s event, Mammoth No. 1 in 1891, killed 107 to 109. The wiki also claims a mine 10 miles deep; the map flags that too.</p>
+<p>Look at the evidence ledger and tell me which score you'd change.</p>`,
+  },
+
+  {
+    slug: "kentucky-route-zero",
+    atlas: true,
+    title: "Kentucky Route Zero runs along I-65",
+    date: "2026-11-17",
+    summary: "The surface world fits a ten-exit stretch of cave country.",
+    html:
+      atlasLink("kentucky-route-zero") +
+      `
+<p>Kentucky Route Zero's road trip runs along I-65 past Mammoth Cave. This map tests which real stretch of Kentucky the game's surface world fits.</p>
+<p>The answer: the I-65 cave strip between Park City and Horse Cave, exits 48 to 58. That's where the karst evidence and the exit towns line up.</p>
+<p>The coal doesn't. The game moves its mine and its power company onto cave country, so the map traces where they're borrowed from: the Eastern Coal Field around Harlan, Letcher and Pike, and the Western Coal Field around Paradise, Drakesboro and Central City.</p>
+<h2>where the game breaks geography on purpose</h2>
+<p>Route Zero itself is a circular highway inside Mammoth Cave. No surveyed passage carries a road; the park's 426+ miles of mapped cave are foot and boat passages. Echo River boat tours stopped in the early 1990s, and the game keeps a ferry running. As the developers put it, there are a lot of different time periods happening at once.</p>
+<p>Counties and points are embedded in the page, so it still reads if map tiles are blocked. Drive the strip on the map, then go back and play Act I.</p>`,
+  },
+
+  {
+    slug: "alan-wake-bright-falls",
+    atlas: true,
+    title: "Bright Falls doesn't fit in one town",
+    date: "2026-11-09",
+    summary: "Nine real places, 650 km apart, packed into 10 km².",
+    html:
+      atlasLink("alan-wake-bright-falls") +
+      `
+<p>Remedy built Bright Falls, Washington, from at least nine real places it photographed in Washington and Oregon: a dam, a powerhouse, a lookout, a harbor, a lighthouse, Astoria's waterfront, a diner, and Crater Lake for Cauldron Lake.</p>
+<p>Those places span 650 km, from Diablo Dam to Crater Lake Lodge, and a 79,000 km² footprint. The game packs them into a 10 km² play area. That's about 7,900 to 1 compression. No single real town can hold all of it.</p>
+<p>If Bright Falls had to sit somewhere, the Upper Skagit around Diablo Dam fits the most clues: 5.5 of 11.</p>
+<p>Solid dots on the map are site-level coordinates; hollow rings are town-level only. Sources are Remedy's own reference trips as reported by Dread Central and Computer Graphics World.</p>
+<p>Open the evidence matrix and see which clues the Skagit misses.</p>`,
+  },
+
+  {
+    slug: "crystal-coast-sea-level",
+    atlas: true,
+    title: "How fast is the Crystal Coast's sea rising?",
+    date: "2026-10-28",
+    summary:
+      "Beaufort's tide gauge against nine others from the Potomac to Florida.",
+    html:
+      atlasLink("crystal-coast-sea-level") +
+      `
+<p>The Beaufort, NC tide gauge (NOAA 8656483) records 3.63 ± 0.18 mm of relative sea level rise a year since 1953. That's 1.43 inches a decade, roughly 262 mm (10.3 in) over 72 years. The number comes straight from NOAA's published trend.</p>
+<p>The question was whether that's fast or slow for the coast. I compared it with nine other NOAA gauges between the Potomac and northeast Florida.</p>
+<h2>finding</h2>
+<p>Beaufort sits right with the Carolina and Georgia open-coast gauges: Springmaid Pier 3.35, Charleston 3.51, Fort Pulaski 3.66 mm/yr. Beaufort's interval, 3.45 to 3.81, overlaps all three.</p>
+<h2>limits</h2>
+<p>Several records are spliced. Beaufort joins an older station for 1953 to 1962 with a -0.497 m datum adjustment. Springmaid Pier carries a questionable-data flag for part of 1971. A splice error would shift a trend by a fraction of a mm/yr, so small gauge-to-gauge differences shouldn't be over-read.</p>
+<p>If you live on the coast, find your nearest gauge in the table.</p>`,
+  },
+
+  {
+    slug: "havelock-transmission-qa",
+    atlas: true,
+    title: "QA on the Havelock transmission network",
+    date: "2026-10-29",
+    summary:
+      "Could this HIFLD extract load as a utility network? Not as delivered.",
+    html:
+      atlasLink("havelock-transmission-qa") +
+      `
+<p>This is the check I'd run before loading a layer into a utility network: is it connected, does it carry the attributes you need, and which rules does it fail?</p>
+<p>The data is the HIFLD transmission layer around Havelock and New Bern, NC (34.50 to 35.10 N, 77.20 to 76.40 W). The service metadata shows its last edit on 1 Dec 2021.</p>
+<h2>results</h2>
+<p>55 of 58 segments join into one network, and line counts match on all 48 connected substation points. But 23 segments, 102 km, have no voltage. Verdict: no-go as delivered. Each rule in the table lights its failing features on the map. Fixes are proposed, not applied.</p>
+<h2>why the passes are softer than they look</h2>
+<p>"Recorded" is not "verified." 50 of 58 segments are flagged INFERRED, including every one with a recorded 115 or 230 kV. The voltage class is a range: 100 to 161 kV admits 115, 138 and 161. The proposed 115 kV fill rests on 28 of 28 neighbours in this box agreeing, not on the class.</p>
+<p>Run the rules yourself; the buttons show the evidence for each.</p>`,
+  },
+
+  {
+    slug: "panama-lock-water",
+    atlas: true,
+    title: "Panama's locks run on lake water",
+    date: "2026-10-30",
+    summary: "The lock arithmetic behind the canal's draft limits.",
+    html:
+      atlasLink("panama-lock-water") +
+      `
+<p>The Panama Canal's old locks lift every ship 85 ft on each side, and every lift spends fresh water from the lake. Gatun does it in three steps. Miraflores (54 ft, two steps) and Pedro Miguel (31 ft, one step) add up to the same 85 ft on the Pacific side.</p>
+<p>That's the link between drought and draft limits. In September 2026 the canal authority raised the draft limit to 49 ft and added a transit slot, while saying the water deficit continues.</p>
+<p>The locks sit about 3 km apart from Pedro Miguel to Miraflores, and 44 km from Gatun to Pedro Miguel, in a straight line.</p>
+<h2>limits</h2>
+<p>I couldn't get a current Gatun Lake elevation; the authority's operations page didn't load. The Neopanamax locks, Agua Clara and Cocoli, aren't mapped. Their effects are in the findings only. Lock coordinates came from an automated read of a Wikipedia table, so check them before reuse.</p>
+<p>Download the GeoJSON and add the Neopanamax locks yourself.</p>`,
+  },
+
+  {
+    slug: "red-sea-shipping",
+    atlas: true,
+    title: "Is shipping back in the Red Sea?",
+    date: "2026-11-03",
+    summary:
+      "Containers are back at about half. The counts disagree on the rest.",
+    html:
+      atlasLink("red-sea-shipping") +
+      `
+<p>Container lines are back on the Suez route at about half of their 2023 capacity. Data runs through the week ending 25 Oct 2026.</p>
+<p>Lloyd's counts 281 containerships (3.0m teu) through Suez in the four weeks to 25 Oct, against 474 (5.5m teu) in October 2023. Clarksons puts the first two weeks of October at 753,000 teu against 1.457m in the same weeks of 2023. More than 100 ultra-large and megamax ships have transited since 1 Sep. That's more than in all of 2025 plus January to August 2026.</p>
+<h2>where it gets murky</h2>
+<p>Total traffic counts from the two main open sources point in opposite directions year on year. And the security picture that drove the 2024 diversion hasn't cleared; the map plots security events from open reporting, July to October 2026.</p>
+<p>The bar chart shows each measure against its own pre-crisis benchmark. Read the table before quoting any single number.</p>`,
+  },
+
+  {
+    slug: "baltic-anchor-drag",
+    atlas: true,
+    title: "Anchors and broken cables in the Baltic",
+    date: "2026-11-03",
+    summary:
+      "Six breaks since 2023. How many can open sources pin on an anchor?",
+    html:
+      atlasLink("baltic-anchor-drag") +
+      `
+<p>Between October 2023 and January 2026, six seabed cables and pipelines broke in the Baltic. I placed each one at the most precise position any source publishes, plus two older cases for context.</p>
+<p>The question has two parts: where did the breaks happen, and how well do open sources support an anchor as the cause?</p>
+<h2>what the sources support</h2>
+<p>High confidence (85 to 95%), anchor contact broke three of the six. Balticconnector, October 2023: seabed gouges, and the ship's port anchor had lost much of one fluke. Eagle S, December 2024: the court found the port anchor dragged for more than three hours, about 90 km by its figure. Fitburg, December 2025: an anchor drag track was found, and prosecutors charge that it cut two cables.</p>
+<h2>limits</h2>
+<p>No AIS tracks, bathymetry or satellite imagery went into this. Wikipedia and the Reuters factbox are treated as leads and cross-checked against primary reports where those loaded. Charges are not convictions.</p>
+<p>Click any marker to read the source's own wording on position and status.</p>`,
+  },
+
+  {
+    slug: "new-hanover-port-rail-qa",
+    atlas: true,
+    title: "Wilmington's port rail has one way out",
+    date: "2026-11-05",
+    summary: "Network QA on New Hanover County's rail layer.",
+    html:
+      atlasLink("new-hanover-port-rail-qa") +
+      `
+<p>Is the federal rail layer for New Hanover County, NC sound enough to route on? And where does the network have no alternate path?</p>
+<p>The data is FRA's North American Rail Network, queried for the county (FIPS 37129): 153 segments and 140 nodes.</p>
+<h2>results</h2>
+<p>Topologically it's clean. All 153 segments form one connected graph with exactly one link to the rest of the country, at node 471978. That's also the finding that matters: every route in the data from the county line to the port railroad's interchange runs over the same 14.7 km of track. In this data, cut that stretch and the port loses its rail link.</p>
+<h2>limits</h2>
+<p>Geometry is rounded to about 1 m. The network-code list wasn't retrievable, so I used the codes as found without asserting what they mean. The layer carries no structure attributes, so river bridges and grade crossings aren't identified. The review stops at the county line.</p>
+<p>Use the Show buttons to see each rule's offending features on the map.</p>`,
+  },
+
+  {
+    slug: "singapore-strait-robbery",
+    atlas: true,
+    title: "Ship robbery in the Singapore Strait moved west",
+    date: "2026-11-24",
+    summary:
+      "28 boardings in 2026, a quarter of last year's rate, and a hotspot that shifted.",
+    html:
+      atlasLink("singapore-strait-robbery") +
+      `
+<p>ReCAAP reported 28 boardings in the Singapore Strait from 1 January to 10 November 2026. I placed each at the position ReCAAP published.</p>
+<h2>the rate fell hard</h2>
+<p>2025 had 108 incidents in the Straits of Malacca and Singapore, the highest annual figure since ReCAAP's series began in 2007. The first half of 2026 had 21 against 80 a year earlier, a 74% fall. The drop follows arrests by Indonesian authorities in July and August 2025.</p>
+<h2>the hotspot moved</h2>
+<p>There are two patterns, separated by ship type, time of night and place. After June, night boardings of bulk carriers and tankers moved about 18 km west, from off Pulau Cula to off Pulau Iyu Kecil. 26 of the 28 boardings happened in the eastbound lane of the traffic separation scheme. Then there were three boardings in nine days in early November.</p>
+<p>Turn on the seamarks layer to see the shipping lanes the boardings sit in.</p>`,
+  },
+];
+
+POSTS.push(...ATLAS_POSTS);
+POSTS.sort((a, b) => b.date.localeCompare(a.date));
+
 const BUILT = [
   { title: "Terminal + geo toolkit", status: "live", href: "#/terminal",
     desc: "This site's terminal. DMS, UTM, MGRS, geohash, great-circle distance and bearing, antipodes, all client-side. MGRS checked against GEOTRANS on 4,019 test points." },
@@ -476,7 +909,7 @@ const BUILT = [
     desc: "Sea turtle hatching simulator, ported from my 2023 Python/SimPy version. Run it in the terminal: turtles." },
   { title: "bbox finder", status: "repo", href: null,
     desc: "Self-hosted fork of aaronr/bboxfinder.com. Draw or paste a box, get bounds in any EPSG code, formatted for GDAL. Ships with the repo build at /tools/bbox/." },
-  { title: "UC Political Atlas", status: "built", href: null,
+  { title: "UC Political Atlas", status: "live", href: "atlas/uc-political-atlas/",
     desc: "2D/3D map and wiki of Gundam's Universal Century, built with MapLibre GL JS and three.js. UC 0079, 0087 and 0093 in depth, plus a colony economy model." },
   { title: "Nine Lives Duel", status: "built", href: null,
     desc: "Browser fighting game starring my cats Walter and Coraline, plus Buzz. Version 1.0 is playable." },
@@ -540,7 +973,7 @@ function pageHome() {
 </div>
 <h2>about</h2>
 ${SITE.about.map(p => `<p>${esc(p)}</p>`).join("")}
-<p>Try the <a href="#/terminal">terminal</a>: <code>geo 51.5 -0.12</code> or <code>mgrs 17S NB 93856 25461</code>.</p>
+<p>Browse the <a href="#/atlas">atlas</a>: sixteen maps, from Gundam's Universal Century to anchor-drag cable breaks in the Baltic. Or try the <a href="#/terminal">terminal</a>: <code>geo 51.5 -0.12</code>, <code>mgrs 17S NB 93856 25461</code>, <code>atlas</code>.</p>
 <h2>recent_posts</h2>
 <ul class="entries">${recent}</ul>
 <h2>contact</h2>
@@ -560,8 +993,24 @@ function pageProjects() {
 <ul class="entries">${items}</ul></main>${badges}`;
 }
 
+function pageAtlas() {
+  const groups = ATLAS_GROUPS.map(g => {
+    const items = ATLASES.filter(a => a.group === g.key).map(a =>
+      `<li><strong>[ <a href="atlas/${a.slug}/">${esc(a.title)}</a> ]</strong> <span class="meta">${fmtDate(a.date)}</span>
+<p style="margin:.4em 0 0">${esc(a.desc)}</p>
+<div class="atlas-actions"><a href="atlas/${a.slug}/">open the atlas</a><a href="#/blog/${a.slug}">read the writeup</a></div></li>`).join("");
+    return `<h2>${esc(g.title)}</h2><p class="muted">${esc(g.blurb)}</p><ul class="entries">${items}</ul>`;
+  }).join("");
+  const planned = ATLAS_PLANNED.map(a => `<li><strong>[ ${esc(a.title)} ]</strong><span class="status planned">planned</span><p style="margin:.4em 0 0">${esc(a.desc)}</p></li>`).join("");
+  return `<main class="page">${prompt("ls atlas/")}
+<h1>atlas</h1>
+<p>Interactive maps, each with a writeup. Every one states its sources, its confidence, and where the evidence runs out.</p>
+${groups}
+<h2>Next</h2><ul class="entries">${planned}</ul></main>${badges}`;
+}
+
 function pageBlog() {
-  const items = POSTS.map(p => `<li><a href="#/blog/${p.slug}">[ ${esc(p.title)} ]</a> <span class="meta">${fmtDate(p.date)}</span><div class="meta">${esc(p.summary)}</div></li>`).join("");
+  const items = POSTS.map(p => `<li><a href="#/blog/${p.slug}">[ ${esc(p.title)} ]</a> <span class="meta">${fmtDate(p.date)}</span>${p.atlas ? '<span class="status live">atlas</span>' : ""}<div class="meta">${esc(p.summary)}</div></li>`).join("");
   return `<main class="page">${prompt("ls blog/")}
 <h1>blog</h1>
 <ul class="entries">${items}</ul></main>${badges}`;
@@ -696,13 +1145,14 @@ const COMMANDS = {
   geo: "convert a point: geo 37.27 -79.94 | geo A to B",
   mgrs: "lat/lon <-> MGRS: mgrs 37.27 -79.94",
   turtles: "run the turtle hatching sim: turtles [seed]",
+  atlas: "list the maps: atlas open 1",
   themes: "themes set light|dark",
   history: "command history",
   echo: "print text",
   date: "current date and time",
   clear: "clear the screen",
 };
-const PAGES = { "~": "#/", home: "#/", projects: "#/projects", blog: "#/blog", misc: "#/misc", start: "#/start" };
+const PAGES = { "~": "#/", home: "#/", projects: "#/projects", atlas: "#/atlas", blog: "#/blog", misc: "#/misc", start: "#/start" };
 
 function line(html, cls = "line") { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; }
 function ps1() { return `<span class="ps1"><span class="u">visitor</span>@<span class="h">${SITE.domain}</span>:~$</span>`; }
@@ -751,7 +1201,7 @@ function run(raw) {
         const p = PROJECTS.find(x => x.id === Number(args[1]));
         if (!p) return `<span class="err">usage: projects go &lt;1-${PROJECTS.length}&gt;</span>`;
         if (!p.href) return `<span class="dim">${esc(p.title)} has no public link${p.note ? ` (${esc(p.note)})` : ""}.</span>`;
-        setTimeout(() => { location.hash = p.href; }, 150);
+        setTimeout(() => { if (p.href.startsWith("#")) location.hash = p.href; else location.href = p.href; }, 150);
         return `<span class="dim">opening ${esc(p.title)}...</span>`;
       }
       return PROJECTS.map(p => `<div><span class="hl">${p.id}. ${esc(p.title)}</span> <span class="dim">[${p.status}]</span><br>${esc(p.desc)}</div>`).join("<br>") +
@@ -807,6 +1257,18 @@ function run(raw) {
         return kv([["lat, lon", `${f6(p.lat)}, ${f6(p.lon)}`], ["dms", `${GEO.dms(p.lat, "N", "S")} ${GEO.dms(p.lon, "E", "W")}`],
           ["cell", `${p.precisionMeters} m (point is the cell center)`]]);
       } catch (e) { return `<span class="err">mgrs: ${esc(e.message)}</span>`; }
+    }
+    case "atlas": {
+      if (args[0] === "open" || args[0] === "read") {
+        const a = ATLASES[Number(args[1]) - 1];
+        if (!a) return `<span class="err">usage: atlas ${args[0]} &lt;1-${ATLASES.length}&gt;</span>`;
+        if (args[0] === "read") { setTimeout(() => { location.hash = `#/blog/${a.slug}`; }, 150); return `<span class="dim">opening the ${esc(a.title)} writeup...</span>`; }
+        setTimeout(() => { location.href = `atlas/${a.slug}/`; }, 150);
+        return `<span class="dim">opening ${esc(a.title)}...</span>`;
+      }
+      return ATLAS_GROUPS.map(g => `<div class="dim" style="margin-top:.4em">${esc(g.title)}</div>` +
+        ATLASES.map((a, i) => a.group === g.key ? `<div><span class="hl">${i + 1}. ${esc(a.title)}</span></div>` : "").join("")).join("") +
+        `<div class="dim" style="margin-top:.6em">usage: atlas open &lt;n&gt; | atlas read &lt;n&gt;</div>`;
     }
     case "turtles": {
       if (args[0] === "help" || args[0] === "about") {
@@ -885,7 +1347,8 @@ function mountTerminal() {
         pool = base === "cd" ? [...Object.keys(PAGES).filter(k => k !== "~"), "~"]
           : base === "themes" ? (parts.length === 2 ? ["set"] : ["light", "dark"])
           : ["projects", "socials"].includes(base) && parts.length === 2 ? ["go"]
-          : base === "blog" && parts.length === 2 ? ["read"] : [];
+          : base === "blog" && parts.length === 2 ? ["read"]
+          : base === "atlas" && parts.length === 2 ? ["open", "read"] : [];
       }
       const m = pool.filter(c => c.startsWith(last));
       if (m.length === 1) { input.value = prefix + m[0] + " "; hints.innerHTML = ""; }
@@ -908,10 +1371,11 @@ function mountTerminal() {
 function route() {
   const path = (location.hash || "#/").replace(/^#\/?/, "").replace(/\/$/, "");
   const [section, sub] = path.split("/");
-  const titles = { "": "home", projects: "projects", blog: "blog", misc: "misc", start: "start", terminal: "terminal" };
+  const titles = { "": "home", projects: "projects", atlas: "atlas", blog: "blog", misc: "misc", start: "start", terminal: "terminal" };
   let html;
   if (section === "") html = pageHome();
   else if (section === "projects") html = pageProjects();
+  else if (section === "atlas") html = pageAtlas();
   else if (section === "blog") html = sub ? pagePost(sub) : pageBlog();
   else if (section === "misc") html = pageMisc();
   else if (section === "start") html = pageStart();

@@ -1,0 +1,2637 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--
+  PIECE METADATA (for site index)
+  title:       Port Rail Network QA - New Hanover County NC
+  date:        2026-11-05
+  theme:       Utility / infrastructure network (Thursday)
+  file:        2026-11-05-utility-rail-qa-new-hanover.html
+  summary:     QA/QC of 153 FRA/BTS NARN rail segments and 140 nodes in New Hanover County: one connected network, one link to the national system, 14.7 km of single-path track between the county line and the port railroad interchange.
+  sources:     FRA / USDOT BTS NTAD North American Rail Network Lines and Nodes (hosted layers, data updated 19 Oct 2026, accessed 6 Nov 2026 UTC); FRA Wilmington NC Rail Realignment project page (updated 19 Dec 2024); CARTO / OpenStreetMap / Esri basemaps; Leaflet 1.9.4
+  confidence:  High on connectivity and the single external link; Moderate on the 472064/472067 gap being a digitizing undershoot; Low on what the NET codes mean
+  portable:    plain static file; Leaflet 1.9.4 from cdnjs; Google Fonts; no host APIs
+-->
+<title>Port Rail Network QA - New Hanover County NC</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+<style>
+  /* ---- Leaflet 1.9.4 core CSS (BSD-2, inlined because the artifact host only allows Google Fonts stylesheets; no sprite images used) ---- */
+    /* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image:none;
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image:none;
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image:none;
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+
+</style>
+<style>
+  /* ---- Piece styles. Everything is scoped under .nr-piece so it can be pasted into another page. ----
+   Layout concept: a railroad track-chart sheet. Map and verdict side by side, then the rule register
+   with a button per rule that lights the offending features, then findings, passes and method.
+   Deliberately single (light) theme: the map symbology is tuned for a light basemap. */
+  .nr-piece {
+    --paper: #eceeec; /* sheet ground, a cool ballast grey */
+    --panel: #f7f8f6; /* panels and map furniture */
+    --ink: #16191b; /* text and outlines */
+    --muted: #586064; /* secondary text */
+    --rule: #c5cbca; /* hairlines */
+    --csx: #1d4f73; /* CSXT track */
+    --wtry: #b0601c; /* Wilmington Terminal RR track */
+    --cut: #c22a2a; /* single-path trunk, the one thing the page is about */
+    --flag: #e0a400; /* review flag and rule highlight */
+    --pass: #2d6a4f; /* passed rule */
+    --f-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    --f-body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    --f-data: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.5;
+    color-scheme: light;
+  }
+  .nr-piece *,
+  .nr-piece *::before,
+  .nr-piece *::after {
+    box-sizing: border-box;
+  }
+  .nr-piece a {
+    color: var(--csx);
+    text-underline-offset: 2px;
+  }
+  .nr-piece .nr-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-block: 28px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .nr-piece .nr-eyebrow {
+    font-family: var(--f-data);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .nr-piece h1 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(34px, 5.6vw, 58px);
+    line-height: 1;
+    letter-spacing: 0.005em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+  .nr-piece .nr-deck {
+    font-size: clamp(18px, 2.2vw, 21px);
+    line-height: 1.4;
+    max-width: 46em;
+    margin: 0 0 10px;
+  }
+  .nr-piece .nr-question {
+    font-size: 14.5px;
+    color: var(--muted);
+    max-width: 64em;
+    margin: 0 0 22px;
+    border-top: 2px solid var(--ink);
+    padding-top: 8px;
+  }
+  .nr-piece .nr-question b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .nr-piece h2 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  .nr-piece h3 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .nr-piece p {
+    margin: 0 0 10px;
+  }
+  .nr-piece .nr-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .nr-piece .nr-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .nr-piece .nr-mapcol,
+  .nr-piece .nr-side {
+    min-width: 0;
+  }
+  .nr-piece .nr-mapbox {
+    position: relative;
+    border: 1px solid var(--ink);
+  }
+  .nr-piece #nr-map {
+    height: 680px;
+    background: #dfe4e4;
+  }
+  @media (max-width: 920px) {
+    .nr-piece #nr-map {
+      height: 520px;
+    }
+  }
+  .nr-piece .nr-maptag {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 500;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    padding: 3px 8px;
+    font-family: var(--f-data);
+    font-size: 11px;
+    pointer-events: none;
+    max-width: calc(100% - 70px);
+  }
+  .nr-piece .nr-notile {
+    position: absolute;
+    right: 10px;
+    top: 40px;
+    z-index: 500;
+    background: var(--panel);
+    border: 1px solid var(--cut);
+    padding: 3px 8px;
+    font-size: 12px;
+    max-width: 230px;
+  }
+  .nr-piece .nr-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    padding: 12px 14px;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    border-top: 0;
+    font-size: 13.5px;
+  }
+  .nr-piece .nr-legend dl {
+    margin: 0;
+  }
+  .nr-piece .nr-legend dt {
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .nr-piece .nr-legend dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: center;
+  }
+  .nr-piece .nr-sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .nr-piece .nr-sw i {
+    display: inline-block;
+    flex: none;
+  }
+  .nr-piece .nr-sw i.csx {
+    width: 26px;
+    border-top: 3.5px solid var(--csx);
+  }
+  .nr-piece .nr-sw i.wtry {
+    width: 26px;
+    border-top: 3.5px solid var(--wtry);
+  }
+  .nr-piece .nr-sw i.oth {
+    width: 26px;
+    border-top: 1.5px solid var(--muted);
+  }
+  .nr-piece .nr-sw i.cut {
+    width: 26px;
+    height: 9px;
+    background: var(--cut);
+    opacity: 0.45;
+    border-radius: 4px;
+  }
+  .nr-piece .nr-sw i.ext {
+    width: 26px;
+    height: 11px;
+    background: var(--cut);
+    opacity: 0.8;
+    border-radius: 5px;
+  }
+  .nr-piece .nr-sw i.dead {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+  }
+  .nr-piece .nr-sw i.xchg {
+    width: 11px;
+    height: 11px;
+    background: var(--ink);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--ink);
+    transform: rotate(45deg);
+  }
+  .nr-piece .nr-sw i.extn {
+    width: 11px;
+    height: 11px;
+    background: var(--cut);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .nr-piece .nr-sw i.rev {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2.5px solid var(--flag);
+  }
+  .nr-piece .nr-sw i.hl {
+    width: 26px;
+    height: 9px;
+    background: var(--flag);
+    opacity: 0.75;
+    border-radius: 4px;
+  }
+
+  .nr-piece .nr-panel {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .nr-piece .nr-verdict {
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .nr-piece .nr-vword {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .nr-piece .nr-verdict p {
+    font-size: 14.5px;
+  }
+  .nr-piece .nr-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+  }
+  .nr-piece .nr-stats div {
+    padding: 9px 8px 6px 0;
+    min-width: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .nr-piece .nr-stats b {
+    display: block;
+    font-family: var(--f-data);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .nr-piece .nr-stats b.cutc {
+    color: var(--cut);
+  }
+  .nr-piece .nr-stats > div > span {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.3;
+    display: block;
+  }
+  .nr-piece .nr-toggles fieldset {
+    border: 0;
+    margin: 0 0 10px;
+    padding: 0;
+  }
+  .nr-piece .nr-toggles legend {
+    padding: 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .nr-piece .nr-toggles label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 14.5px;
+    padding: 3px 0;
+    cursor: pointer;
+  }
+  .nr-piece input[type="checkbox"],
+  .nr-piece input[type="radio"] {
+    accent-color: var(--csx);
+    margin: 0;
+  }
+  .nr-piece :focus-visible {
+    outline: 2px solid var(--cut);
+    outline-offset: 2px;
+  }
+  .nr-piece .nr-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nr-piece button.nr-btn {
+    font: 600 14px var(--f-body);
+    background: var(--ink);
+    color: var(--panel);
+    border: 1px solid var(--ink);
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .nr-piece button.nr-btn.alt {
+    background: transparent;
+    color: var(--ink);
+  }
+  .nr-piece button.nr-btn.sm {
+    padding: 3px 9px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .nr-piece button.nr-btn.alt[aria-pressed="true"] {
+    background: var(--flag);
+  }
+  .nr-piece .nr-status {
+    font-size: 12.5px;
+    color: var(--muted);
+    min-height: 1.4em;
+    margin-top: 6px;
+  }
+
+  /* Strip diagram: the single-path trunk drawn as a straight-line track chart */
+  .nr-piece .nr-strip svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .nr-piece .nr-strip text {
+    font-family: var(--f-data);
+    font-size: 10px;
+    fill: var(--ink);
+  }
+  .nr-piece .nr-strip text.m {
+    fill: var(--muted);
+  }
+  .nr-piece .nr-strip .note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  .nr-piece section.nr-sec {
+    margin-top: 44px;
+  }
+  .nr-piece .nr-sec > p.lede {
+    max-width: 64em;
+    font-size: 15px;
+  }
+  .nr-piece .nr-tablewrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--panel);
+  }
+  .nr-piece table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+  }
+  .nr-piece table.rules {
+    min-width: 900px;
+  }
+  .nr-piece th,
+  .nr-piece td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .nr-piece th {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    background: var(--panel);
+  }
+  .nr-piece td.n,
+  .nr-piece th.n {
+    text-align: right;
+    font-family: var(--f-data);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .nr-piece td.code {
+    font-family: var(--f-data);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .nr-piece .sev {
+    display: inline-block;
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .nr-piece .sev.blocks {
+    background: var(--cut);
+    border-color: var(--cut);
+    color: #fff;
+  }
+  .nr-piece .sev.review {
+    color: #8a6400;
+    background: #fbf1d0;
+  }
+  .nr-piece .sev.cosmetic {
+    color: var(--muted);
+  }
+  .nr-piece .sev.info {
+    color: var(--csx);
+  }
+  .nr-piece .sev.pass {
+    color: var(--pass);
+  }
+  .nr-piece .fix {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .nr-piece .nr-find {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 30px;
+  }
+  @media (max-width: 760px) {
+    .nr-piece .nr-find {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .nr-piece .nr-find li {
+    padding: 14px 0;
+    border-top: 2px solid var(--ink);
+    min-width: 0;
+  }
+  .nr-piece .nr-find h4 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.15;
+    margin: 0 0 6px;
+  }
+  .nr-piece .nr-find p {
+    font-size: 14.5px;
+    margin: 0 0 6px;
+  }
+  .nr-piece .nr-pass {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 30px;
+  }
+  @media (max-width: 760px) {
+    .nr-piece .nr-pass {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .nr-piece .nr-pass li {
+    padding: 9px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 14.5px;
+    min-width: 0;
+  }
+  .nr-piece .nr-pass b {
+    font-family: var(--f-data);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .nr-piece .nr-method {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+  }
+  @media (max-width: 760px) {
+    .nr-piece .nr-method {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .nr-piece .nr-method > div {
+    min-width: 0;
+  }
+  .nr-piece .nr-method ul,
+  .nr-piece .nr-method ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+  .nr-piece .nr-method li {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+  }
+  .nr-piece code,
+  .nr-piece pre {
+    font-family: var(--f-data);
+    font-size: 12px;
+  }
+  .nr-piece pre {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 10px;
+    max-height: 240px;
+    overflow: auto;
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .nr-piece details summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .nr-piece .nr-foot {
+    margin-top: 36px;
+    padding-top: 10px;
+    border-top: 2px solid var(--ink);
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 64em;
+  }
+
+  /* Leaflet overrides, scoped */
+  .nr-piece .leaflet-container {
+    font-family: var(--f-body);
+    background: #dfe4e4;
+  }
+  .nr-piece .leaflet-control-attribution {
+    font-size: 10px;
+    background: rgba(247, 248, 246, 0.9);
+  }
+  .nr-piece .leaflet-control-scale-line {
+    font-family: var(--f-data);
+    font-size: 10px;
+    color: var(--ink);
+    background: rgba(247, 248, 246, 0.9);
+    border-color: var(--ink);
+  }
+  .nr-piece .leaflet-bar {
+    border: 1px solid var(--ink);
+    box-shadow: none;
+  }
+  .nr-piece .leaflet-bar a {
+    color: var(--ink);
+    background: var(--panel);
+    border-bottom-color: var(--ink);
+  }
+  .nr-piece .leaflet-popup-content-wrapper {
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .nr-piece .leaflet-popup-tip {
+    background: var(--panel);
+  }
+  .nr-piece .leaflet-popup-content {
+    margin: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .nr-piece .nr-pop h5 {
+    font-family: var(--f-display);
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    line-height: 1.1;
+  }
+  .nr-piece .nr-pop dl {
+    margin: 6px 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+  }
+  .nr-piece .nr-pop dt {
+    color: var(--muted);
+  }
+  .nr-piece .nr-pop dd {
+    margin: 0;
+    font-family: var(--f-data);
+    font-size: 12px;
+  }
+  .nr-piece .nr-pop .qa {
+    margin: 6px 0 0;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+  }
+  .nr-piece .nr-grat.leaflet-tooltip {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    font: 400 10px var(--f-data);
+    color: var(--muted);
+  }
+  .nr-piece .nr-grat.leaflet-tooltip::before {
+    display: none;
+  }
+  .nr-piece .nr-lbl.leaflet-tooltip {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0 2px;
+    font: 600 12px var(--f-body);
+    color: var(--ink);
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 2px #fff;
+  }
+  .nr-piece .nr-lbl.leaflet-tooltip::before {
+    display: none;
+  }
+  .nr-piece #nr-map[data-base="imagery"] .nr-lbl.leaflet-tooltip {
+    color: #fff;
+    text-shadow:
+      0 0 3px #000,
+      0 0 3px #000;
+  }
+  .nr-piece .nr-xchg-ico {
+    width: 13px;
+    height: 13px;
+    background: var(--ink);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--ink);
+    transform: rotate(45deg);
+  }
+  .nr-piece .nr-ext-ico {
+    width: 13px;
+    height: 13px;
+    background: var(--cut);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nr-piece * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+<style>
+  /* host-page only: drop this block when embedding the piece in another page */
+  body {
+    margin: 0;
+    background: #eceeec;
+  }
+</style>
+
+<div class="nr-piece" id="nr-rail-qa">
+  <div class="nr-wrap">
+    <header>
+      <p class="nr-eyebrow">
+        Utility / infrastructure network &middot; QA/QC review &middot; 5 Nov
+        2026
+      </p>
+      <h1>Port Rail Network QA - New Hanover County NC</h1>
+      <p class="nr-deck">
+        All 153 FRA rail segments in New Hanover County join into one network
+        with one connection to the rest of the country. Every route in the data
+        from the county line to the port railroad's interchange runs over the
+        same 14.7 km of track.
+      </p>
+      <p class="nr-question">
+        <b>Question.</b> Is the NARN rail layer for New Hanover County
+        (STCNTYFIPS 37129) topologically sound enough to route on, and where
+        does the network have no alternate path?
+      </p>
+    </header>
+
+    <div class="nr-main">
+      <div class="nr-mapcol">
+        <div class="nr-mapbox">
+          <div
+            id="nr-map"
+            role="application"
+            aria-label="Map of FRA North American Rail Network segments in New Hanover County, North Carolina, coloured by owning railroad, with the single-path trunk in red"
+          ></div>
+          <div class="nr-maptag" id="nr-maptag">All segments</div>
+          <div class="nr-notile" id="nr-notile" hidden>
+            Basemap tiles did not load here. The rail layers are drawn from the
+            data in this page.
+          </div>
+        </div>
+        <div class="nr-legend" aria-label="Legend">
+          <dl>
+            <dt>Track (RROWNER1, NET)</dt>
+            <dd>
+              <span class="nr-sw"><i class="csx"></i>CSXT, NET M or I</span>
+              <span class="nr-sw"><i class="wtry"></i>WTRY, NET M or I</span>
+              <span class="nr-sw"><i class="oth"></i>NET O, either owner</span>
+            </dd>
+          </dl>
+          <dl>
+            <dt>Network role</dt>
+            <dd>
+              <span class="nr-sw"><i class="ext"></i>Sole external link</span>
+              <span class="nr-sw"
+                ><i class="cut"></i>Single path, cut isolates 10+ nodes</span
+              >
+            </dd>
+          </dl>
+          <dl>
+            <dt>Nodes</dt>
+            <dd>
+              <span class="nr-sw"><i class="dead"></i>Dead end (degree 1)</span>
+              <span class="nr-sw"
+                ><i class="xchg"></i>CSXT / WTRY interchange</span
+              >
+              <span class="nr-sw"><i class="extn"></i>Node outside county</span>
+              <span class="nr-sw"><i class="rev"></i>Review flag</span>
+              <span class="nr-sw"><i class="hl"></i>Rule selected below</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <aside class="nr-side">
+        <div class="nr-verdict">
+          <span class="nr-vword">Go, with 4 review items</span>
+          <p>
+            Geometry and node topology pass every hard check: all 305 in-county line
+            ends sit on their recorded node (largest offset 0.71 m), with no orphans,
+            overlaps or crossings without a node. Nothing blocks loading.
+          </p>
+          <p>
+            Review before sign-off: one probable 9 m undershoot, one siding pair
+            drawn 3.4 m apart, 7 classed segments with no subdivision, and a
+            division split on the CSXT Wilmington Sub.
+          </p>
+          <div class="nr-stats">
+            <div>
+              <b id="st-seg">153</b
+              ><span>segments, <span id="st-km">89.2</span> km</span>
+            </div>
+            <div>
+              <b id="st-node">140</b
+              ><span>nodes (139 in county, 1 outside)</span>
+            </div>
+            <div>
+              <b class="cutc" id="st-ext">1</b
+              ><span>link to the national network</span>
+            </div>
+            <div>
+              <b class="cutc" id="st-trunk">36.0 km</b
+              ><span
+                >single-path track,
+                <span id="st-trunkn">32</span> segments</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="nr-panel nr-strip">
+          <h3>County line to interchange, straight-line chart</h3>
+          <div id="nr-strip"></div>
+          <p class="note">
+            Shortest path through the node graph, drawn to a common km scale.
+            Red ticks are segments whose loss would cut the port off; grey ticks
+            sit on a local loop.
+          </p>
+        </div>
+
+        <div class="nr-panel nr-toggles">
+          <h3>Layers</h3>
+          <fieldset>
+            <legend>Basemap</legend>
+            <label
+              ><input
+                type="radio"
+                name="nr-base"
+                id="nr-b-pos"
+                value="positron"
+                checked
+              />
+              CARTO Positron</label
+            >
+            <label
+              ><input type="radio" name="nr-base" id="nr-b-topo" value="topo" />
+              Esri World Topographic</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="nr-base"
+                id="nr-b-img"
+                value="imagery"
+              />
+              Esri World Imagery</label
+            >
+            <label
+              ><input type="radio" name="nr-base" id="nr-b-none" value="none" />
+              None</label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>Data</legend>
+            <label
+              ><input type="checkbox" id="nr-t-track" checked /> Track
+              segments</label
+            >
+            <label
+              ><input type="checkbox" id="nr-t-trunk" checked /> Single-path
+              trunk</label
+            >
+            <label
+              ><input type="checkbox" id="nr-t-nodes" checked /> Dead ends and
+              key nodes</label
+            >
+            <label
+              ><input type="checkbox" id="nr-t-flags" checked /> Review
+              flags</label
+            >
+            <label
+              ><input type="checkbox" id="nr-t-grat" checked /> 0.05&deg;
+              graticule and labels</label
+            >
+          </fieldset>
+        </div>
+
+        <div class="nr-panel">
+          <h3>Data product</h3>
+          <div class="nr-btns">
+            <button type="button" class="nr-btn" id="nr-dl">
+              Download GeoJSON
+            </button>
+            <button type="button" class="nr-btn alt" id="nr-copy">
+              Copy GeoJSON
+            </button>
+          </div>
+          <div class="nr-status" id="nr-status" role="status"></div>
+          <details>
+            <summary>View the GeoJSON in the page</summary>
+            <pre id="nr-pre"></pre>
+          </details>
+        </div>
+      </aside>
+    </div>
+
+    <section class="nr-sec">
+      <h2>Findings by rule</h2>
+      <p class="lede">
+        One row per check from a utility-network style delivery review. Counts
+        and kilometres are computed from the GeoJSON in this page when it loads.
+        The Show button lights the offending features. Fixes are proposed, not
+        applied.
+      </p>
+      <div class="nr-tablewrap">
+        <table class="rules" id="nr-rules">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Check</th>
+              <th>Severity</th>
+              <th class="n">Count</th>
+              <th class="n">km</th>
+              <th>Proposed fix (not applied)</th>
+              <th>Map</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="nr-sec">
+      <h2>Findings</h2>
+      <ul class="nr-find">
+        <li>
+          <h4>One component, one way out.</h4>
+          <p>
+            All 153 segments and 140 nodes form a single connected graph. Only
+            one node, 471978, lies outside the county, at the west end of CSXT
+            segment 479941 (0.81 km, Castle Hayne Sub) toward Navassa.
+          </p>
+          <p>
+            All 52 in-county dead ends were queried against the whole national
+            layer. None is used by a line in any other county, so they are true
+            ends of track and not clipping artefacts.
+          </p>
+        </li>
+        <li>
+          <h4>The data agrees with FRA's own description.</h4>
+          <p>
+            FRA's Wilmington Rail Realignment page calls the CSXT Beltline "the
+            sole freight rail route connecting southeastern North Carolina with
+            the Port of Wilmington." The node graph reaches the same result from
+            the geometry alone.
+          </p>
+          <p>
+            The realignment would add a new alignment with two new Cape Fear
+            River crossings. FRA signed a FONSI on 18 Dec 2024 and listed the
+            project as unfunded on that date.
+          </p>
+        </li>
+        <li>
+          <h4>14.7 km of track carries every route in.</h4>
+          <p>
+            The shortest path from node 471978 to the CSXT / WTRY interchange is
+            14 segments and 14.68 km, all of it STRACNET-designated. 32 segments
+            (35.98 km) are graph bridges whose removal cuts 10 or more nodes off
+            the county-line node. Removing 479941 cuts all 139.
+          </p>
+        </li>
+        <li>
+          <h4>The port railroad meets CSXT at a single node.</h4>
+          <p>
+            All 52 WTRY segments (20.97 km) connect to CSXT track only through
+            node 472403 (34.2190 N, 77.9457 W), where WTRY segments 474755 and
+            474756 meet CSXT 474757.
+          </p>
+        </li>
+        <li>
+          <h4>Probable gap between two yard tracks.</h4>
+          <p>
+            Dead ends 472064 and 472067 sit 9.3 m apart at about 34.3105 N,
+            77.9800 W, each within 9.4 m of the other's segment. Two unconnected
+            ends that close usually mean an undershoot. A bumping post beside an
+            adjacent track would look the same, so it needs a look at imagery or
+            the owner's track chart.
+          </p>
+        </li>
+        <li>
+          <h4>Attribute debt, not topology debt.</h4>
+          <p>
+            37 segments carry the literal string <code>#N\A</code> in BRANCH, a
+            spreadsheet error value. CSXT's Wilmington Sub is split between
+            FLORENCE (14) and CAROLINAS (12) divisions. 7 NET M or I segments, 5
+            of them STRACNET, have no subdivision or division.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="nr-sec">
+      <h2>What passed</h2>
+      <ul class="nr-pass">
+        <li>
+          <b>Line ends on nodes.</b> 305 of 305 in-county line ends lie within
+          0.71 m of the node named in FRFRANODE or TOFRANODE. 0.71 m is the
+          rounding at 5 decimal places.
+        </li>
+        <li>
+          <b>No orphan nodes.</b> All 139 in-county nodes are used by at least
+          one segment.
+        </li>
+        <li>
+          <b>Lengths agree.</b> KM matches the geodesic length of the geometry
+          within 3% on 153 of 153 segments, and MILES &times; 1.609344 matches
+          KM within 0.00002 km.
+        </li>
+        <li>
+          <b>No overlaps, loops or hidden crossings.</b> 0 segments share more
+          than 1 m of geometry, 0 cross without a node, 0 self-intersect, 0
+          start and end at one node.
+        </li>
+        <li>
+          <b>Track count follows NET.</b> TRACKS is 0 on all 96 NET O segments
+          and 1 on all 57 NET M or I segments.
+        </li>
+        <li>
+          <b>STRACNET is continuous.</b> The 20 STRACNET segments (17.62 km)
+          form one chain from the county-line node to the WTRY terminal track.
+        </li>
+      </ul>
+    </section>
+
+    <section class="nr-sec">
+      <h2>Method and sources</h2>
+      <div class="nr-method">
+        <div>
+          <h3>Data</h3>
+          <ul>
+            <li>
+              <a
+                href="https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0"
+                target="_blank"
+                rel="noopener"
+                >NTAD North American Rail Network Lines</a
+              >, FRA / USDOT BTS. Layer description: updated 19 Oct 2026. Query
+              <code>STCNTYFIPS='37129'</code>, 153 features. Accessed 6 Nov
+              2026, 00:43 to 01:07 UTC.
+            </li>
+            <li>
+              <a
+                href="https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_North_American_Rail_Network_Nodes/FeatureServer/0"
+                target="_blank"
+                rel="noopener"
+                >NTAD North American Rail Network Nodes</a
+              >, same release. Query <code>STCYFIPS='37129'</code>, 139
+              features. Same access window.
+            </li>
+            <li>
+              <a
+                href="https://railroads.dot.gov/sites/fra.dot.gov/files/2025-03/North%20American%20Rail%20Network%20-%20Lines%20Attribute%20List.pdf"
+                target="_blank"
+                rel="noopener"
+                >NARN Lines Attribute List</a
+              >, FRA, dated 20 Sep 2024. Field definitions only; no code lists.
+            </li>
+            <li>
+              <a
+                href="https://railroads.fra.dot.gov/rail-network-development/environment/environmental-reviews/wilmington-nc-rail-realignment-project"
+                target="_blank"
+                rel="noopener"
+                >Wilmington, NC, Rail Realignment Project</a
+              >, FRA, page updated 19 Dec 2024. Accessed 6 Nov 2026.
+            </li>
+            <li>
+              Basemaps: CARTO Positron (OpenStreetMap contributors), Esri World
+              Topographic Map and World Imagery.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Processing</h3>
+          <ol>
+            <li>
+              Pulled line attributes, line geometry (FRAARCID and KM only,
+              <code>geometryPrecision=5</code>) and node points in pages of 8 to
+              20 through the ArcGIS REST query endpoint; joined on FRAARCID.
+            </li>
+            <li>
+              Built an undirected multigraph from FRFRANODE / TOFRANODE.
+              Components, graph bridges and shortest path by KM computed with
+              NetworkX.
+            </li>
+            <li>
+              Projected to NAD83 / North Carolina (EPSG:32119, metres) for
+              distances, near-miss search (50 m) and overlap tests in Shapely.
+              The WGS84 to NAD83 shift, about 1 m here, was ignored.
+            </li>
+            <li>
+              Queried the national layer for any line outside 37129 using each
+              of the 52 dead-end nodes.
+            </li>
+            <li>
+              Embedded the result as one GeoJSON FeatureCollection in WGS84
+              (EPSG:4326), lon / lat, 5 decimals.
+            </li>
+          </ol>
+          <h3 style="margin-top: 14px">Limits</h3>
+          <ul>
+            <li>
+              Geometry is rounded to about 1 m; offsets under 1 m are not
+              reported as errors.
+            </li>
+            <li>
+              The NET code list was not retrievable. M, I and O are used as
+              found; their meanings are not asserted.
+            </li>
+            <li>
+              NARN carries no structure attributes, so river bridges and grade
+              crossings are not identified as such.
+            </li>
+            <li>
+              The extract stops at the county line; resilience west of node
+              471978 is outside this review.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="nr-foot">
+      Eric C. Atkinson, ehtkinsons.net. Rail data is US Government work, public
+      domain. Basemap tiles remain under their providers' terms. This review
+      uses public data only and describes network structure, not operations or
+      security.
+    </p>
+  </div>
+</div>
+
+<!-- ======================================================================
+     DATA BLOCK. One GeoJSON FeatureCollection, WGS84 lon/lat.
+     properties.layer = "line" (NARN segment) or "node" (NARN node).
+     properties.qa_flags lists the QA rules each feature trips.
+     Swap this block to rerun the page on another extract with the same fields.
+     ====================================================================== -->
+<script type="application/geo+json" id="nr-data">
+  {"type":"FeatureCollection","name":"narn_new_hanover_qa","crs_note":"WGS84 / EPSG:4326, lon-lat, 5 decimals (~1 m)","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.93237,34.24997],[-77.93153,34.2499],[-77.93057,34.24972],[-77.92912,34.24945],[-77.92674,34.24898],[-77.92535,34.24872]]},"properties":{"layer":"line","FRAARCID":474751,"FRFRANODE":472424,"TOFRANODE":472442,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"WILMINGTON BELT LINE","STRACNET":"S","KM":0.6625,"nodes_cut_off_if_removed":59,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89135,34.23847],[-77.88945,34.2392]]},"properties":{"layer":"line","FRAARCID":474752,"FRFRANODE":472561,"TOFRANODE":472569,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1929,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.8918,34.2383],[-77.89135,34.23847]]},"properties":{"layer":"line","FRAARCID":474753,"FRFRANODE":472556,"TOFRANODE":472561,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0455,"nodes_cut_off_if_removed":7,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89623,34.23644],[-77.8949,34.23707],[-77.89349,34.23763],[-77.8918,34.2383]]},"properties":{"layer":"line","FRAARCID":474754,"FRFRANODE":472537,"TOFRANODE":472556,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.4572,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94568,34.21901],[-77.94588,34.21909],[-77.94619,34.21926],[-77.94638,34.21941],[-77.9465,34.21954],[-77.94662,34.21968],[-77.94678,34.21991],[-77.94711,34.22115],[-77.94733,34.22143],[-77.94769,34.22159],[-77.94806,34.22159],[-77.94859,34.22148],[-77.94963,34.22139]]},"properties":{"layer":"line","FRAARCID":474755,"FRFRANODE":472403,"TOFRANODE":472384,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5417,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95009,34.20823],[-77.94928,34.20933],[-77.9477,34.21157],[-77.94754,34.21183],[-77.94742,34.21216],[-77.94735,34.21271],[-77.94761,34.21517],[-77.94779,34.21628],[-77.94789,34.21725],[-77.94785,34.21755],[-77.94774,34.21785],[-77.94748,34.21826],[-77.94713,34.21859],[-77.94661,34.21897],[-77.94623,34.21905],[-77.94594,34.21904],[-77.94568,34.21901]]},"properties":{"layer":"line","FRAARCID":474756,"FRFRANODE":472380,"TOFRANODE":472403,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":"S","KM":1.3882,"nodes_cut_off_if_removed":45,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94568,34.21901],[-77.94515,34.21883],[-77.94411,34.21853],[-77.94335,34.21833],[-77.94275,34.21818],[-77.94225,34.21809],[-77.94183,34.21805],[-77.94104,34.21804],[-77.94054,34.21806],[-77.94007,34.21812],[-77.9395,34.21825],[-77.9388,34.21846],[-77.93737,34.21899],[-77.93611,34.21947],[-77.93471,34.21997],[-77.93423,34.22015],[-77.93231,34.22087],[-77.93091,34.22137],[-77.93036,34.22157],[-77.92919,34.222],[-77.92777,34.22253],[-77.92711,34.22277],[-77.9259,34.22321],[-77.92239,34.2245],[-77.91986,34.22547],[-77.91861,34.22606],[-77.9167,34.22696],[-77.91349,34.22847],[-77.91261,34.22888],[-77.91172,34.22924],[-77.91071,34.22957],[-77.9101,34.22978],[-77.90932,34.22998],[-77.90721,34.23045],[-77.90515,34.23089],[-77.9046,34.23106],[-77.90391,34.2313],[-77.90344,34.23151],[-77.90293,34.23177],[-77.90222,34.23218],[-77.9016,34.2326],[-77.90034,34.23362],[-77.89943,34.23433],[-77.89738,34.2358],[-77.89623,34.23644]]},"properties":{"layer":"line","FRAARCID":474757,"FRFRANODE":472403,"TOFRANODE":472537,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"WILMINGTON BELT LINE","STRACNET":"S","KM":5.0954,"nodes_cut_off_if_removed":47,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97983,34.26229],[-77.96161,34.26017],[-77.96032,34.26002]]},"properties":{"layer":"line","FRAARCID":478465,"FRFRANODE":472070,"TOFRANODE":472288,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":1.8149,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89699,34.35567],[-77.89786,34.34968],[-77.8986,34.34467],[-77.89903,34.34183],[-77.89933,34.33994],[-77.89969,34.33728],[-77.90009,34.33452],[-77.9006,34.33118],[-77.90119,34.32691],[-77.90171,34.32345],[-77.9028,34.31588],[-77.90355,34.31089],[-77.90358,34.31069],[-77.90395,34.30823],[-77.90493,34.30143],[-77.90542,34.29916],[-77.90586,34.29766],[-77.90597,34.29732],[-77.90609,34.29698],[-77.90698,34.29492],[-77.90726,34.29439],[-77.90783,34.29339],[-77.90945,34.29071],[-77.91032,34.28932],[-77.91142,34.28754],[-77.91222,34.28624],[-77.91372,34.28383],[-77.91498,34.2818],[-77.91594,34.28022],[-77.91706,34.27845],[-77.91909,34.27515],[-77.92115,34.27185]]},"properties":{"layer":"line","FRAARCID":479281,"FRFRANODE":472531,"TOFRANODE":472457,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":null,"KM":9.6817,"nodes_cut_off_if_removed":22,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.92535,34.24872],[-77.9202,34.24774],[-77.91345,34.24646],[-77.90728,34.24527],[-77.90622,34.24503],[-77.90592,34.24494],[-77.90551,34.24477],[-77.9051,34.24458],[-77.90477,34.24441],[-77.90445,34.24421],[-77.90401,34.24392],[-77.90324,34.24342],[-77.90201,34.24261],[-77.89964,34.24106],[-77.89616,34.23881]]},"properties":{"layer":"line","FRAARCID":479282,"FRFRANODE":472442,"TOFRANODE":472538,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"WILMINGTON BELT LINE","STRACNET":"S","KM":2.9676,"nodes_cut_off_if_removed":57,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94041,34.25318],[-77.93961,34.25264],[-77.93911,34.25231]]},"properties":{"layer":"line","FRAARCID":479687,"FRFRANODE":472415,"TOFRANODE":472416,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.1541,"nodes_cut_off_if_removed":88,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.9427,34.25544],[-77.94251,34.25511],[-77.94229,34.25478],[-77.94197,34.25441],[-77.94173,34.25415],[-77.94136,34.25383],[-77.94086,34.25349],[-77.94041,34.25318]]},"properties":{"layer":"line","FRAARCID":479688,"FRFRANODE":472412,"TOFRANODE":472415,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.3317,"nodes_cut_off_if_removed":89,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95372,34.25927],[-77.95295,34.2592],[-77.9502,34.25895],[-77.94884,34.25879],[-77.94781,34.2587],[-77.94693,34.2586],[-77.94639,34.25848],[-77.94551,34.25825],[-77.94504,34.25806]]},"properties":{"layer":"line","FRAARCID":479689,"FRFRANODE":472342,"TOFRANODE":472405,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.8143,"nodes_cut_off_if_removed":96,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.96032,34.26002],[-77.95715,34.25968],[-77.95652,34.2596],[-77.95372,34.25927]]},"properties":{"layer":"line","FRAARCID":479692,"FRFRANODE":472288,"TOFRANODE":472342,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.6133,"nodes_cut_off_if_removed":103,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.96741,34.28197],[-77.96632,34.28035],[-77.96593,34.27956],[-77.96563,34.27864],[-77.9653,34.27714],[-77.96443,34.27269],[-77.96395,34.27039],[-77.96212,34.26133],[-77.9617,34.26072],[-77.96111,34.2603],[-77.96032,34.26002]]},"properties":{"layer":"line","FRAARCID":479935,"FRFRANODE":472257,"TOFRANODE":472288,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":2.5815,"nodes_cut_off_if_removed":0,"qa_flags":["DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.96777,34.28251],[-77.96741,34.28197]]},"properties":{"layer":"line","FRAARCID":479936,"FRFRANODE":472252,"TOFRANODE":472257,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":0.0692,"nodes_cut_off_if_removed":24,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98027,34.30124],[-77.97557,34.29422],[-77.97243,34.2895]]},"properties":{"layer":"line","FRAARCID":479937,"FRFRANODE":472059,"TOFRANODE":472194,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":1.488,"nodes_cut_off_if_removed":14,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98778,34.26007],[-77.98773,34.26011],[-77.98747,34.2603],[-77.98734,34.26039],[-77.9872,34.26049],[-77.9858,34.26145],[-77.98531,34.26173],[-77.98486,34.26193],[-77.98443,34.26209],[-77.98411,34.26219],[-77.98382,34.26228],[-77.98338,34.26237],[-77.98294,34.26244],[-77.98237,34.26249],[-77.98172,34.26249],[-77.98123,34.26244],[-77.98047,34.26236],[-77.97983,34.26229]]},"properties":{"layer":"line","FRAARCID":479941,"FRFRANODE":471978,"TOFRANODE":472070,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.8146,"nodes_cut_off_if_removed":139,"qa_flags":["SOLE_EXTERNAL_LINK","TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89616,34.23881],[-77.89588,34.23867],[-77.89564,34.23856],[-77.89534,34.23842],[-77.89507,34.23832],[-77.89468,34.23823],[-77.89429,34.23814],[-77.89387,34.23809],[-77.89311,34.23807],[-77.89239,34.23815],[-77.8918,34.2383]]},"properties":{"layer":"line","FRAARCID":480011,"FRFRANODE":472538,"TOFRANODE":472556,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.4215,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.93584,34.25195],[-77.93516,34.25215],[-77.93487,34.25226],[-77.93453,34.25247],[-77.93424,34.25271],[-77.93354,34.25343],[-77.93286,34.25416]]},"properties":{"layer":"line","FRAARCID":480165,"FRFRANODE":472420,"TOFRANODE":472423,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":null,"KM":0.3769,"nodes_cut_off_if_removed":26,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.93911,34.25231],[-77.93882,34.25217],[-77.93845,34.25203],[-77.93805,34.25193],[-77.93765,34.25186],[-77.93723,34.25184],[-77.93669,34.25184],[-77.93619,34.25188],[-77.93584,34.25195]]},"properties":{"layer":"line","FRAARCID":480166,"FRFRANODE":472416,"TOFRANODE":472420,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.3124,"nodes_cut_off_if_removed":87,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.93584,34.25195],[-77.93575,34.25194],[-77.93527,34.25196],[-77.93509,34.25194],[-77.93492,34.25189],[-77.93472,34.25183],[-77.93453,34.25174],[-77.93436,34.25163],[-77.93421,34.25151],[-77.93403,34.25128],[-77.93382,34.25095],[-77.93349,34.25051],[-77.93331,34.25034],[-77.93308,34.25018],[-77.93288,34.25009],[-77.93266,34.25004],[-77.93237,34.24997]]},"properties":{"layer":"line","FRAARCID":480167,"FRFRANODE":472420,"TOFRANODE":472424,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"WILMINGTON BELT LINE","STRACNET":"S","KM":0.4162,"nodes_cut_off_if_removed":60,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.93286,34.25416],[-77.93094,34.25623],[-77.93038,34.25696],[-77.93027,34.25712],[-77.93016,34.25729],[-77.92919,34.25886],[-77.92822,34.26044],[-77.92789,34.26097]]},"properties":{"layer":"line","FRAARCID":480498,"FRFRANODE":472423,"TOFRANODE":472432,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":null,"KM":0.887,"nodes_cut_off_if_removed":25,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98109,34.31723],[-77.98149,34.3169],[-77.9817,34.3164],[-77.98163,34.31593],[-77.98158,34.31555],[-77.98135,34.31517]]},"properties":{"layer":"line","FRAARCID":480582,"FRFRANODE":472043,"TOFRANODE":472041,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.253,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98709,34.31148],[-77.98775,34.3127],[-77.98781,34.313],[-77.98775,34.31335],[-77.98764,34.31362],[-77.98736,34.31393],[-77.98707,34.31411],[-77.98109,34.31723]]},"properties":{"layer":"line","FRAARCID":480583,"FRFRANODE":471982,"TOFRANODE":472043,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.9794,"nodes_cut_off_if_removed":11,"qa_flags":["TRUNK_SINGLE_PATH"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98109,34.31723],[-77.98004,34.31775]]},"properties":{"layer":"line","FRAARCID":480584,"FRFRANODE":472043,"TOFRANODE":472066,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1127,"nodes_cut_off_if_removed":9,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98004,34.31775],[-77.9793,34.31784],[-77.9788,34.3177],[-77.97843,34.31744],[-77.97778,34.31646],[-77.97699,34.31548],[-77.97622,34.31447]]},"properties":{"layer":"line","FRAARCID":480585,"FRFRANODE":472066,"TOFRANODE":472123,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5487,"nodes_cut_off_if_removed":7,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98004,34.31775],[-77.97785,34.31893]]},"properties":{"layer":"line","FRAARCID":480586,"FRFRANODE":472066,"TOFRANODE":472097,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2399,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98139,34.31045],[-77.97801,34.31224],[-77.97667,34.31295],[-77.97647,34.31312],[-77.97628,34.31337],[-77.97616,34.31365],[-77.97612,34.3139],[-77.97622,34.31447]]},"properties":{"layer":"line","FRAARCID":480587,"FRFRANODE":472040,"TOFRANODE":472123,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.6994,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98001,34.31047],[-77.97779,34.31165],[-77.97695,34.31209]]},"properties":{"layer":"line","FRAARCID":480588,"FRFRANODE":472067,"TOFRANODE":472111,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3344,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98917,34.28765],[-77.98953,34.2875],[-77.9898,34.28725],[-77.98998,34.28695],[-77.99004,34.28656],[-77.99,34.28611],[-77.98982,34.28576],[-77.98954,34.28539],[-77.98922,34.28518],[-77.98874,34.285],[-77.98831,34.28492],[-77.98708,34.28497]]},"properties":{"layer":"line","FRAARCID":480589,"FRFRANODE":471970,"TOFRANODE":471983,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5362,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97905,34.27699],[-77.97891,34.27684],[-77.97808,34.27577],[-77.97775,34.27517],[-77.97758,34.27473],[-77.97745,34.27416],[-77.97743,34.27369],[-77.97796,34.26352],[-77.9781,34.26306],[-77.97837,34.26272],[-77.9787,34.26249],[-77.97915,34.26231],[-77.97983,34.26229]]},"properties":{"layer":"line","FRAARCID":480590,"FRFRANODE":472080,"TOFRANODE":472070,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":1.7789,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98245,34.28495],[-77.98184,34.28468],[-77.98158,34.28462],[-77.97479,34.28381],[-77.9696,34.28327],[-77.9689,34.28308],[-77.96839,34.28287],[-77.9679,34.28251],[-77.96741,34.28197]]},"properties":{"layer":"line","FRAARCID":480591,"FRFRANODE":472028,"TOFRANODE":472257,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":1.4582,"nodes_cut_off_if_removed":0,"qa_flags":["DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.96777,34.28251],[-77.96683,34.28128],[-77.96653,34.28106],[-77.96606,34.2809],[-77.96211,34.28051],[-77.96165,34.28039],[-77.96128,34.28016],[-77.96095,34.27986],[-77.96043,34.2789],[-77.96012,34.27818]]},"properties":{"layer":"line","FRAARCID":480592,"FRFRANODE":472252,"TOFRANODE":472290,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.9453,"nodes_cut_off_if_removed":5,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95291,34.27348],[-77.95301,34.27291],[-77.95308,34.27268],[-77.95323,34.27249],[-77.95346,34.27224]]},"properties":{"layer":"line","FRAARCID":480593,"FRFRANODE":472348,"TOFRANODE":472344,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1504,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95346,34.27224],[-77.95319,34.27237],[-77.9529,34.27246],[-77.95226,34.27248]]},"properties":{"layer":"line","FRAARCID":480594,"FRFRANODE":472344,"TOFRANODE":472358,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.116,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95477,34.26879],[-77.95478,34.26869],[-77.95504,34.26577],[-77.95524,34.26364],[-77.95565,34.26123],[-77.95564,34.26086],[-77.95556,34.26052],[-77.95537,34.26016],[-77.95513,34.25988],[-77.95479,34.2596],[-77.95426,34.25938],[-77.95372,34.25927]]},"properties":{"layer":"line","FRAARCID":480595,"FRFRANODE":472334,"TOFRANODE":472342,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":1.1544,"nodes_cut_off_if_removed":6,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94305,34.25607],[-77.94293,34.25562],[-77.94287,34.2552],[-77.94289,34.25486],[-77.94294,34.25449],[-77.943,34.25417],[-77.94307,34.25395],[-77.94314,34.25379],[-77.94327,34.25351],[-77.94345,34.25324],[-77.94363,34.253],[-77.94383,34.25277],[-77.94409,34.25254],[-77.94438,34.25231],[-77.94465,34.25213],[-77.94498,34.25195],[-77.94552,34.25167],[-77.94636,34.25127]]},"properties":{"layer":"line","FRAARCID":480596,"FRFRANODE":472411,"TOFRANODE":472401,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.6753,"nodes_cut_off_if_removed":0,"qa_flags":["PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.92535,34.24872],[-77.92476,34.24872],[-77.92426,34.24885],[-77.92381,34.24914],[-77.92359,34.24945],[-77.92345,34.24975],[-77.923,34.25148]]},"properties":{"layer":"line","FRAARCID":480597,"FRFRANODE":472442,"TOFRANODE":472451,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.4275,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95055,34.20756],[-77.95216,34.20526],[-77.95243,34.20449],[-77.95253,34.20395],[-77.95251,34.20344],[-77.95247,34.20307],[-77.95238,34.2027],[-77.95214,34.20211],[-77.95035,34.19897],[-77.949,34.19661],[-77.94855,34.19583],[-77.94842,34.19546],[-77.94832,34.19497],[-77.94831,34.19469]]},"properties":{"layer":"line","FRAARCID":480598,"FRFRANODE":472376,"TOFRANODE":472391,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":1.5537,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89616,34.23881],[-77.89584,34.23856],[-77.89563,34.23834],[-77.89547,34.23803],[-77.89543,34.23761],[-77.89551,34.23721],[-77.89564,34.23691],[-77.89586,34.23668],[-77.89623,34.23644]]},"properties":{"layer":"line","FRAARCID":480599,"FRFRANODE":472538,"TOFRANODE":472537,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"WILMINGTON BELT LINE","STRACNET":"S","KM":0.3113,"nodes_cut_off_if_removed":0,"qa_flags":["DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89234,34.23663],[-77.89211,34.23574],[-77.89202,34.23537],[-77.89189,34.23492],[-77.89171,34.23448],[-77.89103,34.23179]]},"properties":{"layer":"line","FRAARCID":480600,"FRFRANODE":472550,"TOFRANODE":472563,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5513,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94916,34.19015],[-77.94877,34.19088],[-77.94831,34.19176],[-77.94825,34.19191],[-77.94821,34.1921]]},"properties":{"layer":"line","FRAARCID":480601,"FRFRANODE":472387,"TOFRANODE":472392,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.2343,"nodes_cut_off_if_removed":19,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95121,34.18502],[-77.9512,34.18495],[-77.9511,34.18473],[-77.95092,34.18445],[-77.95066,34.18425],[-77.95044,34.18413],[-77.95017,34.18405],[-77.94955,34.18401],[-77.94821,34.18398],[-77.94793,34.18393]]},"properties":{"layer":"line","FRAARCID":480602,"FRFRANODE":472367,"TOFRANODE":472394,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3599,"nodes_cut_off_if_removed":0,"qa_flags":["PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95115,34.18635],[-77.95136,34.18595],[-77.95144,34.18571],[-77.95147,34.18548],[-77.95151,34.18406],[-77.95144,34.18367],[-77.95137,34.18324],[-77.95105,34.18169],[-77.95093,34.18131],[-77.95073,34.18067]]},"properties":{"layer":"line","FRAARCID":480603,"FRFRANODE":472368,"TOFRANODE":472375,"RROWNER1":"WTRY","NET":"I","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.6415,"nodes_cut_off_if_removed":9,"qa_flags":["BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94472,34.17561],[-77.94211,34.17512]]},"properties":{"layer":"line","FRAARCID":480604,"FRFRANODE":472406,"TOFRANODE":472414,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2469,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94472,34.17561],[-77.9442,34.17544],[-77.9439,34.17532],[-77.94363,34.17513],[-77.94345,34.17492],[-77.94334,34.17473],[-77.94329,34.17447]]},"properties":{"layer":"line","FRAARCID":480605,"FRFRANODE":472406,"TOFRANODE":472410,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1961,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95286,34.20419],[-77.95273,34.20318],[-77.95267,34.20254],[-77.95261,34.20218],[-77.95241,34.20162],[-77.95224,34.2012],[-77.95218,34.20099],[-77.952,34.19953]]},"properties":{"layer":"line","FRAARCID":480685,"FRFRANODE":472351,"TOFRANODE":472359,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":"S","KM":0.5242,"nodes_cut_off_if_removed":3,"qa_flags":["SUBDIV_MISSING"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89101,34.35747],[-77.88867,34.35796],[-77.8879,34.35809],[-77.887,34.35823],[-77.88604,34.35838],[-77.88537,34.35841],[-77.88454,34.35842],[-77.8835,34.35841],[-77.88246,34.35836],[-77.88128,34.35831],[-77.87988,34.35825],[-77.87849,34.35817],[-77.87716,34.35815],[-77.87616,34.35818],[-77.87536,34.35834],[-77.87473,34.3586],[-77.8742,34.35881],[-77.87376,34.35903],[-77.87323,34.35932],[-77.87267,34.35969],[-77.86896,34.36239],[-77.86609,34.36442],[-77.86524,34.36502],[-77.86468,34.36542],[-77.86211,34.36727]]},"properties":{"layer":"line","FRAARCID":480975,"FRFRANODE":472564,"TOFRANODE":472649,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":3.029,"nodes_cut_off_if_removed":19,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98708,34.28497],[-77.98536,34.285],[-77.98445,34.28521]]},"properties":{"layer":"line","FRAARCID":482756,"FRFRANODE":471983,"TOFRANODE":472003,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2448,"nodes_cut_off_if_removed":2,"qa_flags":["SUBDIV_MISSING"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94793,34.18393],[-77.94778,34.1839],[-77.94609,34.18389]]},"properties":{"layer":"line","FRAARCID":484025,"FRFRANODE":472394,"TOFRANODE":472402,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1695,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95121,34.18502],[-77.95121,34.18485],[-77.95117,34.18471],[-77.95111,34.18459],[-77.95104,34.1845],[-77.95094,34.18438],[-77.95087,34.18431],[-77.95076,34.18421],[-77.95068,34.18417],[-77.95052,34.18408],[-77.95038,34.18403],[-77.95021,34.18398],[-77.95007,34.18396],[-77.94992,34.18396],[-77.94793,34.18393]]},"properties":{"layer":"line","FRAARCID":484026,"FRFRANODE":472367,"TOFRANODE":472394,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3698,"nodes_cut_off_if_removed":2,"qa_flags":["PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95115,34.18635],[-77.95099,34.18664],[-77.95094,34.18673]]},"properties":{"layer":"line","FRAARCID":484027,"FRFRANODE":472368,"TOFRANODE":472374,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.0467,"nodes_cut_off_if_removed":13,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95094,34.18673],[-77.95001,34.18851]]},"properties":{"layer":"line","FRAARCID":484028,"FRFRANODE":472374,"TOFRANODE":472381,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.2151,"nodes_cut_off_if_removed":15,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95094,34.18673],[-77.95108,34.18655],[-77.95118,34.18645],[-77.95129,34.18636],[-77.95141,34.18627],[-77.95173,34.18607],[-77.95188,34.186],[-77.95207,34.18591],[-77.9523,34.18584],[-77.9525,34.1858],[-77.9528,34.18578]]},"properties":{"layer":"line","FRAARCID":484029,"FRFRANODE":472374,"TOFRANODE":472352,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2092,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95001,34.18851],[-77.95013,34.18837],[-77.95026,34.18827],[-77.95038,34.18819],[-77.95054,34.18812],[-77.95071,34.18807],[-77.95085,34.18802],[-77.95114,34.18797],[-77.95129,34.18795],[-77.95232,34.18797]]},"properties":{"layer":"line","FRAARCID":484537,"FRFRANODE":472381,"TOFRANODE":472356,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2325,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95001,34.18851],[-77.94916,34.19015]]},"properties":{"layer":"line","FRAARCID":484538,"FRFRANODE":472381,"TOFRANODE":472387,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.1985,"nodes_cut_off_if_removed":17,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95053,34.20787],[-77.95108,34.20756]]},"properties":{"layer":"line","FRAARCID":486546,"FRFRANODE":472377,"TOFRANODE":472370,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0609,"nodes_cut_off_if_removed":9,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95108,34.20756],[-77.95148,34.20725],[-77.95195,34.20693]]},"properties":{"layer":"line","FRAARCID":486547,"FRFRANODE":472370,"TOFRANODE":472360,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1067,"nodes_cut_off_if_removed":5,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95195,34.20693],[-77.95342,34.20612]]},"properties":{"layer":"line","FRAARCID":486548,"FRFRANODE":472360,"TOFRANODE":472345,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1625,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95108,34.20756],[-77.95158,34.20729]]},"properties":{"layer":"line","FRAARCID":486549,"FRFRANODE":472370,"TOFRANODE":472363,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0551,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95158,34.20729],[-77.95142,34.20741],[-77.95133,34.2075],[-77.95125,34.20761],[-77.95119,34.20772],[-77.95114,34.20785],[-77.9511,34.20803],[-77.95104,34.20963]]},"properties":{"layer":"line","FRAARCID":486550,"FRFRANODE":472363,"TOFRANODE":472372,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2739,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95158,34.20729],[-77.95419,34.20583],[-77.95467,34.20558],[-77.95565,34.20503],[-77.95587,34.20483],[-77.956,34.20465],[-77.95614,34.20437],[-77.95617,34.20416],[-77.95618,34.20393],[-77.95592,34.20172],[-77.95541,34.19766],[-77.95529,34.19662],[-77.95541,34.19496],[-77.95569,34.19156],[-77.95588,34.18938]]},"properties":{"layer":"line","FRAARCID":486551,"FRFRANODE":472363,"TOFRANODE":472330,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":2.2072,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95232,34.20667],[-77.95249,34.20654],[-77.95265,34.2064],[-77.95278,34.20624],[-77.95287,34.20609],[-77.95292,34.20592],[-77.953,34.20563],[-77.95303,34.2053],[-77.95302,34.20509],[-77.95285,34.20362],[-77.95263,34.20167]]},"properties":{"layer":"line","FRAARCID":486552,"FRFRANODE":472357,"TOFRANODE":472353,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5763,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95195,34.20693],[-77.95225,34.20672],[-77.95232,34.20667]]},"properties":{"layer":"line","FRAARCID":486553,"FRFRANODE":472360,"TOFRANODE":472357,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0439,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95232,34.20667],[-77.95263,34.2065],[-77.95279,34.20636],[-77.95295,34.20613],[-77.95317,34.20575],[-77.95326,34.20553],[-77.9533,34.20535],[-77.9533,34.2052],[-77.95326,34.20488],[-77.95307,34.20328],[-77.9529,34.20187]]},"properties":{"layer":"line","FRAARCID":486554,"FRFRANODE":472357,"TOFRANODE":472349,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5657,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95105,34.20745],[-77.95137,34.20719],[-77.95228,34.20631],[-77.95242,34.20616],[-77.95257,34.20598],[-77.95272,34.20566],[-77.95279,34.20523],[-77.95282,34.20464],[-77.95286,34.20419]]},"properties":{"layer":"line","FRAARCID":486555,"FRFRANODE":472371,"TOFRANODE":472351,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":"S","KM":0.4177,"nodes_cut_off_if_removed":0,"qa_flags":["SUBDIV_MISSING"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95053,34.20787],[-77.95105,34.20745]]},"properties":{"layer":"line","FRAARCID":486556,"FRFRANODE":472377,"TOFRANODE":472371,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":"S","KM":0.0662,"nodes_cut_off_if_removed":0,"qa_flags":["SUBDIV_MISSING"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95286,34.20419],[-77.95293,34.20479]]},"properties":{"layer":"line","FRAARCID":486557,"FRFRANODE":472351,"TOFRANODE":472347,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.067,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94916,34.19015],[-77.9492,34.18999],[-77.94926,34.18982],[-77.95104,34.18643]]},"properties":{"layer":"line","FRAARCID":487025,"FRFRANODE":472387,"TOFRANODE":472373,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.4478,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94831,34.19469],[-77.94827,34.19361],[-77.94821,34.1921]]},"properties":{"layer":"line","FRAARCID":487026,"FRFRANODE":472391,"TOFRANODE":472392,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.2868,"nodes_cut_off_if_removed":20,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94831,34.19469],[-77.94845,34.19541],[-77.94851,34.1956],[-77.94858,34.19577],[-77.94885,34.19623]]},"properties":{"layer":"line","FRAARCID":487027,"FRFRANODE":472391,"TOFRANODE":472389,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1799,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94885,34.19623],[-77.94919,34.19667]]},"properties":{"layer":"line","FRAARCID":487028,"FRFRANODE":472389,"TOFRANODE":472386,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0581,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94919,34.19667],[-77.94884,34.19606],[-77.94876,34.19586],[-77.94873,34.19574],[-77.94871,34.19562],[-77.94871,34.19543],[-77.9487,34.19522],[-77.9487,34.195],[-77.94875,34.19477],[-77.94903,34.19268],[-77.94909,34.19249],[-77.94917,34.19234],[-77.94932,34.19219],[-77.9495,34.19203],[-77.95014,34.19163],[-77.95034,34.19153],[-77.95054,34.19146],[-77.95081,34.19142],[-77.95108,34.19142],[-77.95169,34.19148]]},"properties":{"layer":"line","FRAARCID":487029,"FRFRANODE":472386,"TOFRANODE":472362,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.7618,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94919,34.19667],[-77.94933,34.19691]]},"properties":{"layer":"line","FRAARCID":487030,"FRFRANODE":472386,"TOFRANODE":472385,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0286,"nodes_cut_off_if_removed":0,"qa_flags":["SHORT_SEGMENT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94933,34.19691],[-77.94926,34.19668],[-77.94922,34.19653],[-77.94919,34.19639],[-77.94921,34.19619],[-77.94925,34.19604],[-77.94931,34.19584],[-77.94963,34.19361],[-77.94967,34.19344],[-77.94977,34.19326],[-77.9499,34.19309],[-77.95008,34.19292],[-77.95026,34.19282],[-77.9505,34.19271],[-77.95074,34.19265],[-77.95096,34.19262],[-77.95131,34.19265]]},"properties":{"layer":"line","FRAARCID":487031,"FRFRANODE":472385,"TOFRANODE":472364,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5798,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94885,34.19623],[-77.9511,34.2002],[-77.9518,34.20141],[-77.95214,34.20203],[-77.95241,34.20258],[-77.95248,34.20289],[-77.95253,34.20314],[-77.95257,34.20357],[-77.95257,34.20397],[-77.95253,34.20423],[-77.95245,34.20461],[-77.95231,34.20499],[-77.9522,34.20527],[-77.95196,34.20564],[-77.95125,34.20666],[-77.95076,34.20733],[-77.95055,34.20756]]},"properties":{"layer":"line","FRAARCID":487032,"FRFRANODE":472389,"TOFRANODE":472376,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":1.377,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95009,34.20823],[-77.95055,34.20756]]},"properties":{"layer":"line","FRAARCID":487033,"FRFRANODE":472380,"TOFRANODE":472376,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.086,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98245,34.28495],[-77.98213,34.28474],[-77.9819,34.2845],[-77.98176,34.28428],[-77.98133,34.28291]]},"properties":{"layer":"line","FRAARCID":487436,"FRFRANODE":472028,"TOFRANODE":472042,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.2565,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98096,34.28176],[-77.9809,34.28157],[-77.98021,34.27927],[-77.97978,34.27812],[-77.97956,34.27765],[-77.97929,34.27725],[-77.97905,34.27699]]},"properties":{"layer":"line","FRAARCID":487437,"FRFRANODE":472045,"TOFRANODE":472080,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.5619,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97905,34.27699],[-77.97929,34.27735],[-77.97952,34.27774],[-77.97968,34.27806],[-77.97983,34.27851],[-77.98101,34.28225],[-77.98133,34.28291]]},"properties":{"layer":"line","FRAARCID":487438,"FRFRANODE":472080,"TOFRANODE":472042,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.692,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98133,34.28291],[-77.98096,34.28176]]},"properties":{"layer":"line","FRAARCID":487439,"FRFRANODE":472042,"TOFRANODE":472045,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.1319,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98096,34.28176],[-77.98093,34.28147],[-77.98095,34.28126],[-77.98099,34.28105],[-77.98108,34.28086],[-77.98119,34.28069],[-77.98133,34.28054],[-77.98153,34.28037],[-77.98175,34.28027],[-77.98194,34.2802],[-77.98213,34.28015],[-77.98354,34.27999],[-77.98379,34.28001],[-77.98399,34.28004],[-77.98421,34.2801],[-77.98445,34.28019],[-77.98462,34.28029],[-77.98477,34.28042],[-77.98492,34.28058],[-77.98505,34.28076]]},"properties":{"layer":"line","FRAARCID":487440,"FRFRANODE":472045,"TOFRANODE":471999,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.5351,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97193,34.28876],[-77.96972,34.28543],[-77.96829,34.2833],[-77.96777,34.28251]]},"properties":{"layer":"line","FRAARCID":487441,"FRFRANODE":472204,"TOFRANODE":472252,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":0.7918,"nodes_cut_off_if_removed":18,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97243,34.2895],[-77.97227,34.28927],[-77.97193,34.28876]]},"properties":{"layer":"line","FRAARCID":487442,"FRFRANODE":472194,"TOFRANODE":472204,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":0.0946,"nodes_cut_off_if_removed":16,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97193,34.28876],[-77.97197,34.2889],[-77.972,34.28903],[-77.97203,34.28919],[-77.9721,34.28932]]},"properties":{"layer":"line","FRAARCID":487443,"FRFRANODE":472204,"TOFRANODE":472199,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0643,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97243,34.2895],[-77.97258,34.28965],[-77.97271,34.28976],[-77.97283,34.28989],[-77.97298,34.29005],[-77.97377,34.29122]]},"properties":{"layer":"line","FRAARCID":487444,"FRFRANODE":472194,"TOFRANODE":472167,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2283,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98643,34.31054],[-77.98582,34.3096],[-77.98569,34.30927],[-77.98412,34.30696],[-77.98029,34.30127],[-77.98027,34.30124]]},"properties":{"layer":"line","FRAARCID":487445,"FRFRANODE":471989,"TOFRANODE":472059,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":1.1785,"nodes_cut_off_if_removed":0,"qa_flags":["PARALLEL_EDGE","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98027,34.30124],[-77.98043,34.30172],[-77.98414,34.30727],[-77.98559,34.30943],[-77.98579,34.30967],[-77.9862,34.31028],[-77.98643,34.31054]]},"properties":{"layer":"line","FRAARCID":487446,"FRFRANODE":472059,"TOFRANODE":471989,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":1.1799,"nodes_cut_off_if_removed":13,"qa_flags":["TRUNK_SINGLE_PATH","PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98709,34.31148],[-77.98643,34.31054]]},"properties":{"layer":"line","FRAARCID":487447,"FRFRANODE":471982,"TOFRANODE":471989,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"CAROLINAS","SUBDIV":"WILMINGTON","BRANCH":"YADKIN SPUR","STRACNET":null,"KM":0.1207,"nodes_cut_off_if_removed":12,"qa_flags":["TRUNK_SINGLE_PATH","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97695,34.31209],[-77.9763,34.31243],[-77.97607,34.31263],[-77.97589,34.31288],[-77.97579,34.31309],[-77.97572,34.3134],[-77.97578,34.31375],[-77.97587,34.31401],[-77.97622,34.31447]]},"properties":{"layer":"line","FRAARCID":487448,"FRFRANODE":472111,"TOFRANODE":472123,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3237,"nodes_cut_off_if_removed":5,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97695,34.31209],[-77.97756,34.31187]]},"properties":{"layer":"line","FRAARCID":487449,"FRFRANODE":472111,"TOFRANODE":472103,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.061,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97756,34.31187],[-77.98008,34.31053]]},"properties":{"layer":"line","FRAARCID":487450,"FRFRANODE":472103,"TOFRANODE":472064,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2752,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.97756,34.31187],[-77.97792,34.31174],[-77.97895,34.3112],[-77.97947,34.31099],[-77.98079,34.31029]]},"properties":{"layer":"line","FRAARCID":487451,"FRFRANODE":472103,"TOFRANODE":472048,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3459,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.96012,34.27818],[-77.95788,34.27301]]},"properties":{"layer":"line","FRAARCID":487452,"FRFRANODE":472290,"TOFRANODE":472317,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.6098,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.96012,34.27818],[-77.95998,34.27798],[-77.95985,34.27783],[-77.95965,34.27765],[-77.95945,34.27756],[-77.95925,34.27746],[-77.95893,34.27738],[-77.95641,34.27733]]},"properties":{"layer":"line","FRAARCID":487453,"FRFRANODE":472290,"TOFRANODE":472327,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3787,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95788,34.27301],[-77.95745,34.27201]]},"properties":{"layer":"line","FRAARCID":487454,"FRFRANODE":472317,"TOFRANODE":472321,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1184,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95788,34.27301],[-77.95806,34.27371],[-77.9581,34.27397],[-77.95806,34.27423],[-77.95798,34.27444],[-77.95786,34.27464],[-77.95768,34.27481],[-77.95744,34.27501],[-77.9572,34.27512],[-77.95685,34.27523],[-77.95659,34.27525],[-77.95576,34.27524]]},"properties":{"layer":"line","FRAARCID":487455,"FRFRANODE":472317,"TOFRANODE":472331,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.4029,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98445,34.28521],[-77.98356,34.28525],[-77.98302,34.28518],[-77.98245,34.28495]]},"properties":{"layer":"line","FRAARCID":487456,"FRFRANODE":472003,"TOFRANODE":472028,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1905,"nodes_cut_off_if_removed":4,"qa_flags":["SUBDIV_MISSING"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.98445,34.28521],[-77.98872,34.28512]]},"properties":{"layer":"line","FRAARCID":487457,"FRFRANODE":472003,"TOFRANODE":471971,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3935,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86226,34.3705],[-77.86224,34.37073],[-77.86217,34.37095],[-77.8621,34.37111],[-77.86195,34.37128],[-77.86182,34.37145],[-77.86168,34.37159],[-77.86035,34.3727],[-77.85963,34.37337],[-77.85935,34.37355],[-77.85908,34.37366],[-77.85884,34.37377],[-77.85859,34.37381],[-77.85804,34.37382],[-77.85781,34.3738],[-77.85756,34.37373],[-77.85732,34.37362]]},"properties":{"layer":"line","FRAARCID":487458,"FRFRANODE":472647,"TOFRANODE":472663,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.6384,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86213,34.36983],[-77.86213,34.37013],[-77.86212,34.37033],[-77.86205,34.37056],[-77.86194,34.37077],[-77.8618,34.37101],[-77.86155,34.37134],[-77.85991,34.37278]]},"properties":{"layer":"line","FRAARCID":487459,"FRFRANODE":472648,"TOFRANODE":472657,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.4005,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86185,34.36866],[-77.86183,34.36898],[-77.86185,34.36937],[-77.86184,34.36957],[-77.86178,34.36978],[-77.86169,34.36995],[-77.86154,34.3701],[-77.8613,34.37031],[-77.85938,34.37203]]},"properties":{"layer":"line","FRAARCID":487460,"FRFRANODE":472651,"TOFRANODE":472659,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.459,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86211,34.36727],[-77.86118,34.36796],[-77.86088,34.36823],[-77.85936,34.36961],[-77.85906,34.36987]]},"properties":{"layer":"line","FRAARCID":487461,"FRFRANODE":472649,"TOFRANODE":472660,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.4031,"nodes_cut_off_if_removed":11,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85906,34.36987],[-77.85796,34.37086],[-77.85545,34.37313]]},"properties":{"layer":"line","FRAARCID":487462,"FRFRANODE":472660,"TOFRANODE":472668,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.4902,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85906,34.36987],[-77.85874,34.37008],[-77.85855,34.37019],[-77.85837,34.37025],[-77.85802,34.37037],[-77.85761,34.37054],[-77.85699,34.3709]]},"properties":{"layer":"line","FRAARCID":487463,"FRFRANODE":472660,"TOFRANODE":472664,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2233,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85545,34.37313],[-77.85564,34.37287],[-77.85573,34.37276],[-77.85587,34.37254],[-77.85599,34.37223],[-77.85604,34.37205],[-77.85611,34.37188],[-77.85625,34.37161]]},"properties":{"layer":"line","FRAARCID":487464,"FRFRANODE":472668,"TOFRANODE":472666,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1847,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85699,34.3709],[-77.85625,34.37161]]},"properties":{"layer":"line","FRAARCID":487465,"FRFRANODE":472664,"TOFRANODE":472666,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1041,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85625,34.37161],[-77.85404,34.37367],[-77.85377,34.37382],[-77.85349,34.37394],[-77.8532,34.37402],[-77.85293,34.37407],[-77.85253,34.37409],[-77.84742,34.37434],[-77.84708,34.37433],[-77.84678,34.37427],[-77.84649,34.37417],[-77.84625,34.37404],[-77.84603,34.3739],[-77.84578,34.37362]]},"properties":{"layer":"line","FRAARCID":487466,"FRFRANODE":472666,"TOFRANODE":472684,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":1.105,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.84312,34.37792],[-77.8431,34.37789],[-77.84287,34.37759],[-77.84274,34.37721],[-77.84268,34.3767],[-77.84269,34.37634],[-77.84281,34.37603],[-77.84297,34.37579],[-77.84322,34.37559],[-77.84357,34.37547],[-77.84678,34.37532]]},"properties":{"layer":"line","FRAARCID":487467,"FRFRANODE":472689,"TOFRANODE":472683,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.6136,"nodes_cut_off_if_removed":1,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85142,34.37733],[-77.85113,34.3776],[-77.85095,34.37774],[-77.8508,34.37783],[-77.85062,34.37791],[-77.85043,34.37797],[-77.85025,34.37802],[-77.84756,34.37816],[-77.84432,34.37831],[-77.84402,34.37828],[-77.84378,34.37823],[-77.8434,34.37809],[-77.84312,34.37792]]},"properties":{"layer":"line","FRAARCID":487468,"FRFRANODE":472670,"TOFRANODE":472689,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.801,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85545,34.37313],[-77.85364,34.37473],[-77.8532,34.37517],[-77.85268,34.3757],[-77.8519,34.37665],[-77.85142,34.37733]]},"properties":{"layer":"line","FRAARCID":487469,"FRFRANODE":472668,"TOFRANODE":472670,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.5981,"nodes_cut_off_if_removed":5,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.84344,34.3783],[-77.84312,34.37792]]},"properties":{"layer":"line","FRAARCID":487470,"FRFRANODE":472688,"TOFRANODE":472689,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.0514,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85095,34.37799],[-77.85061,34.37845],[-77.85046,34.37862],[-77.85029,34.37874],[-77.85011,34.37881],[-77.84989,34.37886],[-77.84966,34.37889],[-77.84489,34.37911],[-77.84461,34.3791],[-77.84439,34.37903],[-77.84419,34.37896],[-77.844,34.37884],[-77.84344,34.3783]]},"properties":{"layer":"line","FRAARCID":487471,"FRFRANODE":472673,"TOFRANODE":472688,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.772,"nodes_cut_off_if_removed":0,"qa_flags":["PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85142,34.37733],[-77.8512,34.37763],[-77.85095,34.37799]]},"properties":{"layer":"line","FRAARCID":487472,"FRFRANODE":472670,"TOFRANODE":472673,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.0848,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85699,34.3709],[-77.86042,34.36773],[-77.86062,34.3674],[-77.86071,34.36714],[-77.86075,34.36681],[-77.86072,34.36653],[-77.86065,34.36624],[-77.86065,34.36597],[-77.86054,34.36554]]},"properties":{"layer":"line","FRAARCID":487473,"FRFRANODE":472664,"TOFRANODE":472652,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.7223,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94636,34.25127],[-77.94603,34.25137],[-77.94564,34.25151],[-77.94538,34.25161],[-77.94505,34.25179],[-77.9445,34.2521],[-77.9443,34.25222],[-77.94413,34.25234],[-77.94398,34.25246],[-77.94371,34.25271],[-77.94351,34.25294],[-77.94334,34.25317],[-77.94317,34.25343],[-77.94302,34.25373],[-77.94292,34.254],[-77.94284,34.25431],[-77.94279,34.25452],[-77.94276,34.25481],[-77.94277,34.25504],[-77.94282,34.25537],[-77.9429,34.25568],[-77.94305,34.25607]]},"properties":{"layer":"line","FRAARCID":487474,"FRFRANODE":472401,"TOFRANODE":472411,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.6907,"nodes_cut_off_if_removed":2,"qa_flags":["PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.948,34.25043],[-77.94762,34.2506],[-77.94636,34.25127]]},"properties":{"layer":"line","FRAARCID":487475,"FRFRANODE":472393,"TOFRANODE":472401,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1777,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89135,34.23847],[-77.89172,34.23826]]},"properties":{"layer":"line","FRAARCID":487476,"FRFRANODE":472561,"TOFRANODE":472558,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0412,"nodes_cut_off_if_removed":5,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89172,34.23826],[-77.89188,34.23811],[-77.89202,34.23794],[-77.89212,34.23778],[-77.89218,34.23763],[-77.89222,34.23749],[-77.89223,34.23734]]},"properties":{"layer":"line","FRAARCID":487477,"FRFRANODE":472558,"TOFRANODE":472551,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1152,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89172,34.23826],[-77.89174,34.23825],[-77.89201,34.23806],[-77.89222,34.23782],[-77.89241,34.23745],[-77.89242,34.23692],[-77.89234,34.23663]]},"properties":{"layer":"line","FRAARCID":487478,"FRFRANODE":472558,"TOFRANODE":472550,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2035,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89234,34.23663],[-77.89225,34.23641],[-77.89216,34.23628],[-77.89204,34.23614],[-77.89191,34.23599],[-77.8917,34.23584],[-77.89147,34.23571],[-77.89119,34.23562],[-77.89094,34.23559],[-77.89071,34.23559],[-77.89039,34.23563],[-77.89004,34.23574]]},"properties":{"layer":"line","FRAARCID":487479,"FRFRANODE":472550,"TOFRANODE":472565,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2693,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95293,34.20479],[-77.95297,34.20517],[-77.95296,34.20541],[-77.95291,34.20561],[-77.95285,34.20582],[-77.95274,34.20602],[-77.95263,34.20619],[-77.95251,34.20633],[-77.95236,34.20649],[-77.95217,34.20666],[-77.95194,34.20683],[-77.9517,34.207]]},"properties":{"layer":"line","FRAARCID":487484,"FRFRANODE":472347,"TOFRANODE":472361,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2868,"nodes_cut_off_if_removed":0,"qa_flags":["PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.9517,34.207],[-77.95105,34.20745]]},"properties":{"layer":"line","FRAARCID":487485,"FRFRANODE":472361,"TOFRANODE":472371,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0779,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94973,34.17761],[-77.9496,34.17734],[-77.94945,34.17705],[-77.9492,34.17676],[-77.94899,34.1766],[-77.94874,34.17645],[-77.94836,34.17631],[-77.94472,34.17561]]},"properties":{"layer":"line","FRAARCID":487486,"FRFRANODE":472382,"TOFRANODE":472406,"RROWNER1":"WTRY","NET":"I","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.5443,"nodes_cut_off_if_removed":3,"qa_flags":["BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94973,34.17761],[-77.94964,34.17724]]},"properties":{"layer":"line","FRAARCID":487487,"FRFRANODE":472382,"TOFRANODE":472383,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0418,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94964,34.17724],[-77.9496,34.17701],[-77.94883,34.17462],[-77.94872,34.1744]]},"properties":{"layer":"line","FRAARCID":487488,"FRFRANODE":472383,"TOFRANODE":472390,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3268,"nodes_cut_off_if_removed":0,"qa_flags":["PARALLEL_EDGE","PARALLEL_UNDER_4M"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94964,34.17724],[-77.94872,34.1744]]},"properties":{"layer":"line","FRAARCID":487489,"FRFRANODE":472383,"TOFRANODE":472390,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.3263,"nodes_cut_off_if_removed":2,"qa_flags":["PARALLEL_EDGE","PARALLEL_UNDER_4M"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94872,34.1744],[-77.94862,34.17411],[-77.94857,34.1739],[-77.94854,34.17367],[-77.94851,34.17345],[-77.94846,34.17326],[-77.94838,34.17312],[-77.94823,34.17293],[-77.94807,34.17281],[-77.94792,34.17272],[-77.94771,34.17265]]},"properties":{"layer":"line","FRAARCID":487490,"FRFRANODE":472390,"TOFRANODE":472396,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2288,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95073,34.18067],[-77.94979,34.17771],[-77.94973,34.17761]]},"properties":{"layer":"line","FRAARCID":487491,"FRFRANODE":472375,"TOFRANODE":472382,"RROWNER1":"WTRY","NET":"I","TRACKS":1,"DIVISION":"COASTAL","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.3527,"nodes_cut_off_if_removed":7,"qa_flags":["BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95073,34.18067],[-77.95071,34.1805],[-77.95068,34.1803],[-77.95069,34.18015],[-77.95073,34.17999],[-77.95131,34.17871],[-77.95135,34.17856],[-77.95134,34.17843],[-77.95133,34.17827],[-77.95111,34.17731]]},"properties":{"layer":"line","FRAARCID":487492,"FRFRANODE":472375,"TOFRANODE":472369,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.386,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95115,34.18635],[-77.95123,34.18602],[-77.95122,34.18573],[-77.95123,34.18522],[-77.95121,34.18502]]},"properties":{"layer":"line","FRAARCID":487493,"FRFRANODE":472368,"TOFRANODE":472367,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1479,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94933,34.19691],[-77.95,34.198],[-77.95017,34.19824],[-77.95047,34.19856],[-77.95058,34.19872],[-77.95133,34.20002],[-77.95222,34.20158],[-77.9524,34.20192],[-77.95252,34.20227],[-77.95263,34.20271],[-77.95267,34.20309],[-77.9527,34.20327],[-77.95278,34.20396],[-77.95279,34.20414],[-77.95269,34.2053],[-77.95263,34.20556],[-77.95257,34.20574],[-77.95246,34.20595],[-77.95235,34.20613],[-77.95223,34.20628],[-77.95167,34.20684],[-77.95133,34.20715],[-77.95105,34.20745]]},"properties":{"layer":"line","FRAARCID":487494,"FRFRANODE":472385,"TOFRANODE":472371,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":1.2912,"nodes_cut_off_if_removed":0,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.9427,34.25544],[-77.94277,34.25566],[-77.94283,34.25585],[-77.9429,34.25612],[-77.94295,34.2563],[-77.94303,34.25645],[-77.94318,34.25668],[-77.94341,34.25695]]},"properties":{"layer":"line","FRAARCID":522901,"FRFRANODE":472412,"TOFRANODE":472409,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1817,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.92115,34.27185],[-77.92178,34.27084],[-77.92322,34.26853],[-77.92397,34.26728],[-77.92661,34.26304],[-77.92789,34.26097]]},"properties":{"layer":"line","FRAARCID":522902,"FRFRANODE":472457,"TOFRANODE":472432,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":null,"KM":1.3574,"nodes_cut_off_if_removed":24,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.92115,34.27185],[-77.92094,34.27209],[-77.92085,34.27218],[-77.92072,34.27228],[-77.92,34.2728],[-77.91988,34.27291],[-77.9198,34.27301],[-77.91951,34.27341]]},"properties":{"layer":"line","FRAARCID":522903,"FRFRANODE":472457,"TOFRANODE":472466,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2314,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89699,34.35567],[-77.89683,34.35598],[-77.89655,34.35622],[-77.89625,34.35638],[-77.89564,34.35651],[-77.89101,34.35747]]},"properties":{"layer":"line","FRAARCID":522904,"FRFRANODE":472531,"TOFRANODE":472564,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.6038,"nodes_cut_off_if_removed":21,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.89101,34.35747],[-77.89068,34.35747],[-77.89044,34.35747],[-77.89026,34.35743],[-77.89006,34.35738],[-77.88985,34.35728],[-77.88968,34.35718],[-77.88954,34.35708],[-77.88939,34.35697],[-77.88735,34.35474]]},"properties":{"layer":"line","FRAARCID":522905,"FRFRANODE":472564,"TOFRANODE":472582,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.4758,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.85095,34.37799],[-77.85055,34.37835],[-77.85023,34.37852],[-77.84986,34.37861],[-77.84786,34.37872],[-77.84466,34.37887],[-77.84431,34.37881],[-77.8439,34.37868],[-77.84344,34.3783]]},"properties":{"layer":"line","FRAARCID":522906,"FRFRANODE":472673,"TOFRANODE":472688,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"WILMINGTON","BRANCH":"#N\\A","STRACNET":null,"KM":0.7367,"nodes_cut_off_if_removed":0,"qa_flags":["BRANCH_PLACEHOLDER","PARALLEL_EDGE","DIVISION_SPLIT"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86211,34.36727],[-77.86199,34.36742],[-77.86188,34.36758],[-77.8618,34.36777],[-77.86175,34.368],[-77.86178,34.36828],[-77.86185,34.36866]]},"properties":{"layer":"line","FRAARCID":522907,"FRFRANODE":472649,"TOFRANODE":472651,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1619,"nodes_cut_off_if_removed":7,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86185,34.36866],[-77.86213,34.36983]]},"properties":{"layer":"line","FRAARCID":522908,"FRFRANODE":472651,"TOFRANODE":472648,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1324,"nodes_cut_off_if_removed":5,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86213,34.36983],[-77.86223,34.3702],[-77.86226,34.37046],[-77.86226,34.3705]]},"properties":{"layer":"line","FRAARCID":522909,"FRFRANODE":472648,"TOFRANODE":472647,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.0765,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.86226,34.3705],[-77.86258,34.37179]]},"properties":{"layer":"line","FRAARCID":522910,"FRFRANODE":472647,"TOFRANODE":472646,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1456,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.952,34.19953],[-77.95195,34.1991],[-77.95199,34.19892],[-77.95208,34.19866],[-77.95223,34.19841],[-77.95282,34.1978],[-77.95302,34.19752],[-77.95314,34.19718],[-77.95326,34.19664],[-77.95338,34.19547]]},"properties":{"layer":"line","FRAARCID":522914,"FRFRANODE":472359,"TOFRANODE":472346,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":"S","KM":0.4834,"nodes_cut_off_if_removed":1,"qa_flags":["SUBDIV_MISSING"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.952,34.19953],[-77.95202,34.19931],[-77.95203,34.19906],[-77.95206,34.19889],[-77.95211,34.1987],[-77.95224,34.19851],[-77.95236,34.19834],[-77.95251,34.19821],[-77.95271,34.19807],[-77.95293,34.19793],[-77.95315,34.19786],[-77.95335,34.19783],[-77.95359,34.19783],[-77.95383,34.19785],[-77.95407,34.19792],[-77.95426,34.198],[-77.95439,34.19812],[-77.95451,34.19826],[-77.95455,34.1984],[-77.95459,34.19855],[-77.95484,34.20034]]},"properties":{"layer":"line","FRAARCID":522915,"FRFRANODE":472359,"TOFRANODE":472333,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.6059,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95009,34.20823],[-77.95053,34.20787]]},"properties":{"layer":"line","FRAARCID":522916,"FRFRANODE":472380,"TOFRANODE":472377,"RROWNER1":"WTRY","NET":"M","TRACKS":1,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":"S","KM":0.0578,"nodes_cut_off_if_removed":0,"qa_flags":["SUBDIV_MISSING"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95293,34.20479],[-77.95287,34.20546],[-77.95281,34.20566],[-77.95276,34.2058],[-77.95267,34.20597],[-77.95257,34.20612],[-77.95241,34.2063],[-77.9517,34.207]]},"properties":{"layer":"line","FRAARCID":522917,"FRFRANODE":472347,"TOFRANODE":472361,"RROWNER1":"WTRY","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2801,"nodes_cut_off_if_removed":0,"qa_flags":["PARALLEL_EDGE"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95441,34.27077],[-77.95452,34.27044],[-77.95463,34.27008],[-77.95477,34.26879]]},"properties":{"layer":"line","FRAARCID":522919,"FRFRANODE":472338,"TOFRANODE":472334,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2222,"nodes_cut_off_if_removed":4,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95477,34.26879],[-77.95462,34.26926],[-77.95453,34.26952],[-77.95437,34.26977],[-77.95411,34.26994],[-77.95388,34.27005],[-77.95362,34.2701],[-77.95259,34.27014]]},"properties":{"layer":"line","FRAARCID":522920,"FRFRANODE":472334,"TOFRANODE":472354,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.2899,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94504,34.25806],[-77.9447,34.25789],[-77.94435,34.25766],[-77.94414,34.2575],[-77.9439,34.25728],[-77.94369,34.25709],[-77.94349,34.25683],[-77.94325,34.25646],[-77.94305,34.25607]]},"properties":{"layer":"line","FRAARCID":522921,"FRFRANODE":472405,"TOFRANODE":472411,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.2937,"nodes_cut_off_if_removed":94,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94504,34.25806],[-77.94524,34.25821],[-77.94547,34.25844],[-77.94557,34.25858],[-77.9457,34.25877],[-77.94576,34.25892],[-77.94579,34.25906],[-77.9458,34.25925],[-77.94578,34.25944],[-77.94565,34.26007]]},"properties":{"layer":"line","FRAARCID":522922,"FRFRANODE":472405,"TOFRANODE":472404,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.246,"nodes_cut_off_if_removed":1,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.94305,34.25607],[-77.94286,34.2557],[-77.9427,34.25544]]},"properties":{"layer":"line","FRAARCID":522923,"FRFRANODE":472411,"TOFRANODE":472412,"RROWNER1":"CSXT","NET":"I","TRACKS":1,"DIVISION":"FLORENCE","SUBDIV":"CASTLE HAYNE","BRANCH":"#N\\A","STRACNET":"S","KM":0.0767,"nodes_cut_off_if_removed":91,"qa_flags":["TRUNK_SINGLE_PATH","BRANCH_PLACEHOLDER"]}},{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-77.95346,34.27224],[-77.95378,34.27196],[-77.95393,34.27179],[-77.95403,34.27164],[-77.95413,34.27146],[-77.95441,34.27077]]},"properties":{"layer":"line","FRAARCID":522924,"FRFRANODE":472344,"TOFRANODE":472338,"RROWNER1":"CSXT","NET":"O","TRACKS":0,"DIVISION":null,"SUBDIV":null,"BRANCH":null,"STRACNET":null,"KM":0.1886,"nodes_cut_off_if_removed":3,"qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98917,34.28765]},"properties":{"layer":"node","FRANODEID":471970,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98872,34.28512]},"properties":{"layer":"node","FRANODEID":471971,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98778,34.26007]},"properties":{"layer":"node","FRANODEID":471978,"degree":1,"in_county":false,"coord_source":"line end point (node outside county query)","qa_flags":["EXTERNAL_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98709,34.31148]},"properties":{"layer":"node","FRANODEID":471982,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98708,34.28497]},"properties":{"layer":"node","FRANODEID":471983,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98643,34.31054]},"properties":{"layer":"node","FRANODEID":471989,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98505,34.28076]},"properties":{"layer":"node","FRANODEID":471999,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98445,34.28521]},"properties":{"layer":"node","FRANODEID":472003,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98245,34.28495]},"properties":{"layer":"node","FRANODEID":472028,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98139,34.31045]},"properties":{"layer":"node","FRANODEID":472040,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98135,34.31517]},"properties":{"layer":"node","FRANODEID":472041,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98133,34.28291]},"properties":{"layer":"node","FRANODEID":472042,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98109,34.31723]},"properties":{"layer":"node","FRANODEID":472043,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98096,34.28176]},"properties":{"layer":"node","FRANODEID":472045,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98079,34.31029]},"properties":{"layer":"node","FRANODEID":472048,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98027,34.30124]},"properties":{"layer":"node","FRANODEID":472059,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98008,34.31053]},"properties":{"layer":"node","FRANODEID":472064,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END","NEAR_MISS_10M","UNDERSHOOT_PAIR"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98004,34.31775]},"properties":{"layer":"node","FRANODEID":472066,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.98001,34.31047]},"properties":{"layer":"node","FRANODEID":472067,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END","NEAR_MISS_10M","UNDERSHOOT_PAIR"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97983,34.26229]},"properties":{"layer":"node","FRANODEID":472070,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97905,34.27699]},"properties":{"layer":"node","FRANODEID":472080,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97785,34.31893]},"properties":{"layer":"node","FRANODEID":472097,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97756,34.31187]},"properties":{"layer":"node","FRANODEID":472103,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97695,34.31209]},"properties":{"layer":"node","FRANODEID":472111,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97622,34.31447]},"properties":{"layer":"node","FRANODEID":472123,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97377,34.29122]},"properties":{"layer":"node","FRANODEID":472167,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97243,34.2895]},"properties":{"layer":"node","FRANODEID":472194,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.9721,34.28932]},"properties":{"layer":"node","FRANODEID":472199,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.97193,34.28876]},"properties":{"layer":"node","FRANODEID":472204,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.96777,34.28251]},"properties":{"layer":"node","FRANODEID":472252,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.96741,34.28197]},"properties":{"layer":"node","FRANODEID":472257,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.96032,34.26002]},"properties":{"layer":"node","FRANODEID":472288,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.96012,34.27818]},"properties":{"layer":"node","FRANODEID":472290,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95788,34.27301]},"properties":{"layer":"node","FRANODEID":472317,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95745,34.27201]},"properties":{"layer":"node","FRANODEID":472321,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95641,34.27733]},"properties":{"layer":"node","FRANODEID":472327,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95588,34.18938]},"properties":{"layer":"node","FRANODEID":472330,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95576,34.27524]},"properties":{"layer":"node","FRANODEID":472331,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95484,34.20034]},"properties":{"layer":"node","FRANODEID":472333,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95477,34.26879]},"properties":{"layer":"node","FRANODEID":472334,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95441,34.27077]},"properties":{"layer":"node","FRANODEID":472338,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":["PSEUDO_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95372,34.25927]},"properties":{"layer":"node","FRANODEID":472342,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95346,34.27224]},"properties":{"layer":"node","FRANODEID":472344,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95342,34.20612]},"properties":{"layer":"node","FRANODEID":472345,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95338,34.19547]},"properties":{"layer":"node","FRANODEID":472346,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95293,34.20479]},"properties":{"layer":"node","FRANODEID":472347,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95291,34.27348]},"properties":{"layer":"node","FRANODEID":472348,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.9529,34.20187]},"properties":{"layer":"node","FRANODEID":472349,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95286,34.20419]},"properties":{"layer":"node","FRANODEID":472351,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.9528,34.18578]},"properties":{"layer":"node","FRANODEID":472352,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95263,34.20167]},"properties":{"layer":"node","FRANODEID":472353,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95259,34.27014]},"properties":{"layer":"node","FRANODEID":472354,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95232,34.18797]},"properties":{"layer":"node","FRANODEID":472356,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95232,34.20667]},"properties":{"layer":"node","FRANODEID":472357,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95226,34.27248]},"properties":{"layer":"node","FRANODEID":472358,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.952,34.19953]},"properties":{"layer":"node","FRANODEID":472359,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95195,34.20693]},"properties":{"layer":"node","FRANODEID":472360,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.9517,34.207]},"properties":{"layer":"node","FRANODEID":472361,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95169,34.19148]},"properties":{"layer":"node","FRANODEID":472362,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95158,34.20729]},"properties":{"layer":"node","FRANODEID":472363,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95131,34.19265]},"properties":{"layer":"node","FRANODEID":472364,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95121,34.18502]},"properties":{"layer":"node","FRANODEID":472367,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95115,34.18635]},"properties":{"layer":"node","FRANODEID":472368,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95111,34.17731]},"properties":{"layer":"node","FRANODEID":472369,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95108,34.20756]},"properties":{"layer":"node","FRANODEID":472370,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95105,34.20745]},"properties":{"layer":"node","FRANODEID":472371,"degree":4,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95104,34.20963]},"properties":{"layer":"node","FRANODEID":472372,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95104,34.18643]},"properties":{"layer":"node","FRANODEID":472373,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END","NEAR_MISS_10M"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95094,34.18673]},"properties":{"layer":"node","FRANODEID":472374,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95073,34.18067]},"properties":{"layer":"node","FRANODEID":472375,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95055,34.20756]},"properties":{"layer":"node","FRANODEID":472376,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95053,34.20787]},"properties":{"layer":"node","FRANODEID":472377,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95009,34.20823]},"properties":{"layer":"node","FRANODEID":472380,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.95001,34.18851]},"properties":{"layer":"node","FRANODEID":472381,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94973,34.17761]},"properties":{"layer":"node","FRANODEID":472382,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94964,34.17724]},"properties":{"layer":"node","FRANODEID":472383,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94963,34.22139]},"properties":{"layer":"node","FRANODEID":472384,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94933,34.19691]},"properties":{"layer":"node","FRANODEID":472385,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94919,34.19667]},"properties":{"layer":"node","FRANODEID":472386,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94916,34.19015]},"properties":{"layer":"node","FRANODEID":472387,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94885,34.19623]},"properties":{"layer":"node","FRANODEID":472389,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94872,34.1744]},"properties":{"layer":"node","FRANODEID":472390,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94831,34.19469]},"properties":{"layer":"node","FRANODEID":472391,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94821,34.1921]},"properties":{"layer":"node","FRANODEID":472392,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":["PSEUDO_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.948,34.25043]},"properties":{"layer":"node","FRANODEID":472393,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94793,34.18393]},"properties":{"layer":"node","FRANODEID":472394,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94771,34.17265]},"properties":{"layer":"node","FRANODEID":472396,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94636,34.25127]},"properties":{"layer":"node","FRANODEID":472401,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94609,34.18389]},"properties":{"layer":"node","FRANODEID":472402,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94568,34.21901]},"properties":{"layer":"node","FRANODEID":472403,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":["OWNER_INTERCHANGE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94565,34.26007]},"properties":{"layer":"node","FRANODEID":472404,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94504,34.25806]},"properties":{"layer":"node","FRANODEID":472405,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94472,34.17561]},"properties":{"layer":"node","FRANODEID":472406,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94341,34.25695]},"properties":{"layer":"node","FRANODEID":472409,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94329,34.17447]},"properties":{"layer":"node","FRANODEID":472410,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94305,34.25607]},"properties":{"layer":"node","FRANODEID":472411,"degree":4,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.9427,34.25544]},"properties":{"layer":"node","FRANODEID":472412,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94211,34.17512]},"properties":{"layer":"node","FRANODEID":472414,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.94041,34.25318]},"properties":{"layer":"node","FRANODEID":472415,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":["PSEUDO_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.93911,34.25231]},"properties":{"layer":"node","FRANODEID":472416,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":["PSEUDO_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.93584,34.25195]},"properties":{"layer":"node","FRANODEID":472420,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.93286,34.25416]},"properties":{"layer":"node","FRANODEID":472423,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":["PSEUDO_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.93237,34.24997]},"properties":{"layer":"node","FRANODEID":472424,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":["PSEUDO_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.92789,34.26097]},"properties":{"layer":"node","FRANODEID":472432,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":["PSEUDO_NODE"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.92535,34.24872]},"properties":{"layer":"node","FRANODEID":472442,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.923,34.25148]},"properties":{"layer":"node","FRANODEID":472451,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.92115,34.27185]},"properties":{"layer":"node","FRANODEID":472457,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.91951,34.27341]},"properties":{"layer":"node","FRANODEID":472466,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89699,34.35567]},"properties":{"layer":"node","FRANODEID":472531,"degree":2,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89623,34.23644]},"properties":{"layer":"node","FRANODEID":472537,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89616,34.23881]},"properties":{"layer":"node","FRANODEID":472538,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89234,34.23663]},"properties":{"layer":"node","FRANODEID":472550,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89223,34.23734]},"properties":{"layer":"node","FRANODEID":472551,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.8918,34.2383]},"properties":{"layer":"node","FRANODEID":472556,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89172,34.23826]},"properties":{"layer":"node","FRANODEID":472558,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89135,34.23847]},"properties":{"layer":"node","FRANODEID":472561,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89103,34.23179]},"properties":{"layer":"node","FRANODEID":472563,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89101,34.35747]},"properties":{"layer":"node","FRANODEID":472564,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.89004,34.23574]},"properties":{"layer":"node","FRANODEID":472565,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.88945,34.2392]},"properties":{"layer":"node","FRANODEID":472569,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.88735,34.35474]},"properties":{"layer":"node","FRANODEID":472582,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.86258,34.37179]},"properties":{"layer":"node","FRANODEID":472646,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.86226,34.3705]},"properties":{"layer":"node","FRANODEID":472647,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.86213,34.36983]},"properties":{"layer":"node","FRANODEID":472648,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.86211,34.36727]},"properties":{"layer":"node","FRANODEID":472649,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.86185,34.36866]},"properties":{"layer":"node","FRANODEID":472651,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.86054,34.36554]},"properties":{"layer":"node","FRANODEID":472652,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85991,34.37278]},"properties":{"layer":"node","FRANODEID":472657,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85938,34.37203]},"properties":{"layer":"node","FRANODEID":472659,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85906,34.36987]},"properties":{"layer":"node","FRANODEID":472660,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85732,34.37362]},"properties":{"layer":"node","FRANODEID":472663,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85699,34.3709]},"properties":{"layer":"node","FRANODEID":472664,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85625,34.37161]},"properties":{"layer":"node","FRANODEID":472666,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85545,34.37313]},"properties":{"layer":"node","FRANODEID":472668,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85142,34.37733]},"properties":{"layer":"node","FRANODEID":472670,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.85095,34.37799]},"properties":{"layer":"node","FRANODEID":472673,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.84678,34.37532]},"properties":{"layer":"node","FRANODEID":472683,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.84578,34.37362]},"properties":{"layer":"node","FRANODEID":472684,"degree":1,"in_county":true,"coord_source":"NARN node layer","qa_flags":["DEAD_END"]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.84344,34.3783]},"properties":{"layer":"node","FRANODEID":472688,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.84312,34.37792]},"properties":{"layer":"node","FRANODEID":472689,"degree":3,"in_county":true,"coord_source":"NARN node layer","qa_flags":[]}}]}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+  (function () {
+    "use strict";
+    var root = document.getElementById("nr-rail-qa");
+    var DATA = JSON.parse(document.getElementById("nr-data").textContent);
+    var css = getComputedStyle(root);
+    function tok(n) {
+      return css.getPropertyValue(n).trim();
+    }
+    var C = {
+      csx: tok("--csx"),
+      wtry: tok("--wtry"),
+      muted: tok("--muted"),
+      ink: tok("--ink"),
+      cut: tok("--cut"),
+      flag: tok("--flag"),
+    };
+
+    var lines = DATA.features.filter(function (f) {
+      return f.properties.layer === "line";
+    });
+    var nodes = DATA.features.filter(function (f) {
+      return f.properties.layer === "node";
+    });
+    function has(f, flag) {
+      return f.properties.qa_flags.indexOf(flag) !== -1;
+    }
+    function km(fs) {
+      return fs.reduce(function (s, f) {
+        return s + (f.properties.KM || 0);
+      }, 0);
+    }
+
+    // Readable names for the QA flags, used in popups.
+    var FLAG_TEXT = {
+      SOLE_EXTERNAL_LINK:
+        "Only segment connecting the county network to the national network",
+      TRUNK_SINGLE_PATH:
+        "Graph bridge: removal cuts 10+ nodes off the county-line node",
+      BRANCH_PLACEHOLDER: "BRANCH holds the spreadsheet error string #N\\A",
+      SUBDIV_MISSING: "NET M or I with no SUBDIV or DIVISION",
+      PARALLEL_EDGE: "Shares both end nodes with another segment (siding)",
+      PARALLEL_UNDER_4M: "Siding pair never more than 3.4 m apart",
+      SHORT_SEGMENT: "Shorter than 30 m",
+      DIVISION_SPLIT: "CSXT Wilmington Sub split between two divisions",
+      DEAD_END: "Degree 1, not continued in any other county",
+      NEAR_MISS_10M: "Dead end within 10 m of a segment it does not join",
+      UNDERSHOOT_PAIR: "Two dead ends 9.3 m apart",
+      PSEUDO_NODE: "Degree 2, identical attributes on both sides",
+      OWNER_INTERCHANGE: "Only node where WTRY meets CSXT",
+      EXTERNAL_NODE:
+        "Node outside New Hanover County (position from line end point)",
+    };
+
+    // ---------- Map ----------
+    var map = L.map("nr-map", { zoomSnap: 0.25, scrollWheelZoom: false });
+    var mapEl = document.getElementById("nr-map");
+    var bases = {
+      positron: L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+        {
+          maxZoom: 19,
+          subdomains: "abcd",
+          attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+        },
+      ),
+      topo: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 19, attribution: "Tiles &copy; Esri and contributors" },
+      ),
+      imagery: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 19,
+          attribution:
+            "Imagery &copy; Esri, Maxar, Earthstar Geographics and the GIS user community",
+        },
+      ),
+    };
+    var tileOk = false,
+      tileErr = 0;
+    Object.keys(bases).forEach(function (k) {
+      bases[k].on("tileload", function () {
+        tileOk = true;
+        document.getElementById("nr-notile").hidden = true;
+      });
+      bases[k].on("tileerror", function () {
+        tileErr++;
+        if (!tileOk && tileErr > 3)
+          document.getElementById("nr-notile").hidden = false;
+      });
+    });
+    var currentBase = bases.positron.addTo(map);
+    mapEl.setAttribute("data-base", "positron");
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+  map.attributionControl.addAttribution(
+      "Rail: FRA / USDOT BTS NTAD NARN (public domain)",
+    );
+    L.control.scale({ metric: true, imperial: true, maxWidth: 140 }).addTo(map);
+
+    // Panes keep the drawing order fixed: casing under track, nodes over track.
+    map.createPane("casing").style.zIndex = 410;
+    map.createPane("track").style.zIndex = 420;
+    map.createPane("hl").style.zIndex = 415;
+    map.createPane("pts").style.zIndex = 450;
+
+    function lineStyle(f) {
+      var p = f.properties,
+        main = p.NET === "M" || p.NET === "I";
+      return {
+        pane: "track",
+        color: main ? (p.RROWNER1 === "WTRY" ? C.wtry : C.csx) : C.muted,
+        weight: main ? 3.4 : 1.5,
+        opacity: main ? 0.95 : 0.8,
+        lineCap: "butt",
+      };
+    }
+    function fmt(v) {
+      return v === null || v === undefined
+        ? "<span style='opacity:.6'>null</span>"
+        : String(v).replace(/</g, "&lt;");
+    }
+    function flagList(f) {
+      var fl = f.properties.qa_flags;
+      if (!fl.length) return "<p class='qa'>No QA flags.</p>";
+      return (
+        "<p class='qa'>" +
+        fl
+          .map(function (x) {
+            return FLAG_TEXT[x] || x;
+          })
+          .join("<br>") +
+        "</p>"
+      );
+    }
+    function linePopup(f) {
+      var p = f.properties;
+      return (
+        "<div class='nr-pop'><h5>Segment " +
+        p.FRAARCID +
+        "</h5><dl>" +
+        "<dt>Owner</dt><dd>" +
+        fmt(p.RROWNER1) +
+        "</dd><dt>NET / tracks</dt><dd>" +
+        fmt(p.NET) +
+        " / " +
+        fmt(p.TRACKS) +
+        "</dd>" +
+        "<dt>Subdivision</dt><dd>" +
+        fmt(p.SUBDIV) +
+        "</dd><dt>Division</dt><dd>" +
+        fmt(p.DIVISION) +
+        "</dd>" +
+        "<dt>Branch</dt><dd>" +
+        fmt(p.BRANCH) +
+        "</dd><dt>STRACNET</dt><dd>" +
+        fmt(p.STRACNET) +
+        "</dd>" +
+        "<dt>Length</dt><dd>" +
+        p.KM.toFixed(3) +
+        " km</dd><dt>Nodes</dt><dd>" +
+        p.FRFRANODE +
+        " &rarr; " +
+        p.TOFRANODE +
+        "</dd>" +
+        (p.nodes_cut_off_if_removed
+          ? "<dt>Cut-off if lost</dt><dd>" +
+            p.nodes_cut_off_if_removed +
+            " nodes</dd>"
+          : "") +
+        "</dl>" +
+        flagList(f) +
+        "</div>"
+      );
+    }
+    function nodePopup(f) {
+      var p = f.properties,
+        c = f.geometry.coordinates;
+      return (
+        "<div class='nr-pop'><h5>Node " +
+        p.FRANODEID +
+        "</h5><dl><dt>Degree</dt><dd>" +
+        p.degree +
+        "</dd>" +
+        "<dt>Position</dt><dd>" +
+        c[1].toFixed(5) +
+        " N, " +
+        Math.abs(c[0]).toFixed(5) +
+        " W</dd>" +
+        "<dt>In county</dt><dd>" +
+        (p.in_county ? "yes" : "no") +
+        "</dd></dl>" +
+        flagList(f) +
+        "</div>"
+      );
+    }
+
+    // Track layer
+    var trackLayer = L.geoJSON(
+      { type: "FeatureCollection", features: lines },
+      {
+        style: lineStyle,
+        onEachFeature: function (f, l) {
+          l.bindPopup(linePopup(f), { maxWidth: 300 });
+        },
+      },
+    ).addTo(map);
+
+    // Single-path trunk casing, drawn under the track
+    var trunkLayer = L.geoJSON(
+      {
+        type: "FeatureCollection",
+        features: lines.filter(function (f) {
+          return has(f, "TRUNK_SINGLE_PATH");
+        }),
+      },
+      {
+        style: function (f) {
+          var ext = has(f, "SOLE_EXTERNAL_LINK");
+          return {
+            pane: "casing",
+            color: C.cut,
+            weight: ext ? 13 : 9,
+            opacity: ext ? 0.8 : 0.42,
+            lineCap: "round",
+          };
+        },
+        interactive: false,
+      },
+    ).addTo(map);
+
+    // Nodes: dead ends, interchange, external node
+    var nodeLayer = L.layerGroup().addTo(map);
+    nodes.forEach(function (f) {
+      var c = f.geometry.coordinates,
+        ll = [c[1], c[0]],
+        m;
+      if (has(f, "OWNER_INTERCHANGE")) {
+        m = L.marker(ll, {
+          pane: "pts",
+          icon: L.divIcon({
+            className: "",
+            html: "<div class='nr-xchg-ico'></div>",
+            iconSize: [13, 13],
+            iconAnchor: [7, 7],
+          }),
+          keyboard: true,
+          title: "Interchange node " + f.properties.FRANODEID,
+        });
+        m.bindTooltip("CSXT / WTRY interchange", {
+          permanent: true,
+          direction: "right",
+          offset: [8, 0],
+          className: "nr-lbl",
+        });
+      } else if (has(f, "EXTERNAL_NODE")) {
+        m = L.marker(ll, {
+          pane: "pts",
+          icon: L.divIcon({
+            className: "",
+            html: "<div class='nr-ext-ico'></div>",
+            iconSize: [13, 13],
+            iconAnchor: [7, 7],
+          }),
+          keyboard: true,
+          title: "External node " + f.properties.FRANODEID,
+        });
+        m.bindTooltip("To Navassa, node 471978", {
+          permanent: true,
+          direction: "left",
+          offset: [-8, 0],
+          className: "nr-lbl",
+        });
+      } else if (has(f, "DEAD_END")) {
+        m = L.circleMarker(ll, {
+          pane: "pts",
+          radius: 3.2,
+          color: C.ink,
+          weight: 1.3,
+          fillColor: "#fff",
+          fillOpacity: 1,
+        });
+      } else return;
+      m.bindPopup(nodePopup(f), { maxWidth: 280 });
+      nodeLayer.addLayer(m);
+    });
+
+    // Review flags: rings on nodes and on the close siding pair
+    var flagLayer = L.layerGroup().addTo(map);
+    nodes
+      .filter(function (f) {
+        return has(f, "NEAR_MISS_10M");
+      })
+      .forEach(function (f) {
+        var c = f.geometry.coordinates;
+        flagLayer.addLayer(
+          L.circleMarker([c[1], c[0]], {
+            pane: "pts",
+            radius: 9,
+            color: C.flag,
+            weight: 3,
+            fill: false,
+          }).bindPopup(nodePopup(f)),
+        );
+      });
+    lines
+      .filter(function (f) {
+        return has(f, "PARALLEL_UNDER_4M") || has(f, "SUBDIV_MISSING");
+      })
+      .forEach(function (f) {
+        flagLayer.addLayer(
+          L.geoJSON(f, {
+            style: { pane: "hl", color: C.flag, weight: 8, opacity: 0.55 },
+            onEachFeature: function (ff, l) {
+              l.bindPopup(linePopup(ff));
+            },
+          }),
+        );
+      });
+
+    // Graticule every 0.05 degrees around the data, with edge labels
+    var b = trackLayer.getBounds();
+    var gratLayer = L.layerGroup().addTo(map);
+    (function () {
+      var s = 0.05,
+        x0 = Math.floor(b.getWest() / s) * s - s,
+        x1 = Math.ceil(b.getEast() / s) * s + s,
+        y0 = Math.floor(b.getSouth() / s) * s - s,
+        y1 = Math.ceil(b.getNorth() / s) * s + s;
+      var st = {
+        color: C.muted,
+        weight: 0.6,
+        opacity: 0.45,
+        dashArray: "2 4",
+        interactive: false,
+      };
+      for (var x = x0; x <= x1 + 1e-9; x += s) {
+        gratLayer.addLayer(
+          L.polyline(
+            [
+              [y0, x],
+              [y1, x],
+            ],
+            st,
+          ),
+        );
+        gratLayer.addLayer(
+          L.marker([b.getSouth() - 0.004, x], {
+            icon: L.divIcon({ className: "", html: "", iconSize: [0, 0] }),
+            interactive: false,
+            keyboard: false,
+          }).bindTooltip(Math.abs(x).toFixed(2) + "°W", {
+            permanent: true,
+            direction: "top",
+            className: "nr-grat",
+          }),
+        );
+      }
+      for (var y = y0; y <= y1 + 1e-9; y += s) {
+        gratLayer.addLayer(
+          L.polyline(
+            [
+              [y, x0],
+              [y, x1],
+            ],
+            st,
+          ),
+        );
+        gratLayer.addLayer(
+          L.marker([y, b.getEast() + 0.02], {
+            icon: L.divIcon({ className: "", html: "", iconSize: [0, 0] }),
+            interactive: false,
+            keyboard: false,
+          }).bindTooltip(y.toFixed(2) + "°N", {
+            permanent: true,
+            direction: "left",
+            className: "nr-grat",
+          }),
+        );
+      }
+    })();
+    map.fitBounds(b, { padding: [24, 24] });
+
+    // Rule highlight layer
+    var hlLayer = L.layerGroup().addTo(map);
+
+    // ---------- Layer toggles ----------
+    root.querySelectorAll("input[name='nr-base']").forEach(function (r) {
+      r.addEventListener("change", function () {
+        if (currentBase) map.removeLayer(currentBase);
+        currentBase = bases[r.value] || null;
+        if (currentBase) currentBase.addTo(map);
+        mapEl.setAttribute("data-base", r.value);
+      });
+    });
+    function toggle(id, layer) {
+      document.getElementById(id).addEventListener("change", function (e) {
+        if (e.target.checked) layer.addTo(map);
+        else map.removeLayer(layer);
+      });
+    }
+    toggle("nr-t-track", trackLayer);
+    toggle("nr-t-trunk", trunkLayer);
+    toggle("nr-t-nodes", nodeLayer);
+    toggle("nr-t-flags", flagLayer);
+    toggle("nr-t-grat", gratLayer);
+
+    // ---------- Rule register (counts computed from DATA) ----------
+    function L_(flag) {
+      return lines.filter(function (f) {
+        return has(f, flag);
+      });
+    }
+    function N_(flag) {
+      return nodes.filter(function (f) {
+        return has(f, flag);
+      });
+    }
+    var RULES = [
+      {
+        id: "R01",
+        check:
+          "Line end points coincide with their FRFRANODE / TOFRANODE node (tolerance 1 m)",
+        sev: "pass",
+        sel: function () {
+          return [];
+        },
+        count: "0 of 305",
+        fix: "None.",
+      },
+      {
+        id: "R02",
+        check: "Orphan node: node in the node layer with no segment",
+        sev: "pass",
+        sel: function () {
+          return [];
+        },
+        fix: "None.",
+      },
+      {
+        id: "R03",
+        check: "Connected components in the county graph",
+        sev: "pass",
+        sel: function () {
+          return [];
+        },
+        count: "1",
+        fix: "None.",
+      },
+      {
+        id: "R04",
+        check: "Segments linking the county network to nodes outside it",
+        sev: "info",
+        sel: function () {
+          return L_("SOLE_EXTERNAL_LINK");
+        },
+        count: "1",
+        fix: "Not a data error. Record as a network single point of failure.",
+      },
+      {
+        id: "R05",
+        check:
+          "Graph bridge whose loss cuts 10 or more nodes off the county-line node",
+        sev: "info",
+        sel: function () {
+          return L_("TRUNK_SINGLE_PATH");
+        },
+        fix: "Not a data error. Carry into resilience and routing notes.",
+      },
+      {
+        id: "R06",
+        check: "Owner change nodes (CSXT to WTRY)",
+        sev: "info",
+        sel: function () {
+          return N_("OWNER_INTERCHANGE");
+        },
+        fix: "None. Confirms a single interchange in the data.",
+      },
+      {
+        id: "R07",
+        check: "Dead end not continued in any county of the national layer",
+        sev: "info",
+        sel: function () {
+          return N_("DEAD_END");
+        },
+        fix: "None. 50 of 52 are on NET O track (spurs, yard leads).",
+      },
+      {
+        id: "R08",
+        check: "Dead end within 10 m of a segment it does not join",
+        sev: "review",
+        sel: function () {
+          return N_("NEAR_MISS_10M");
+        },
+        fix: "Check imagery. Join 472064 to 472067 if the gap is a digitizing undershoot.",
+      },
+      {
+        id: "R09",
+        check: "Siding pair (same two nodes) never more than 4 m apart",
+        sev: "review",
+        sel: function () {
+          return L_("PARALLEL_UNDER_4M");
+        },
+        fix: "Compare 487488 / 487489 with imagery; retire one if it duplicates the other.",
+      },
+      {
+        id: "R10",
+        check: "NET M or I segment with null SUBDIV and DIVISION",
+        sev: "review",
+        sel: function () {
+          return L_("SUBDIV_MISSING");
+        },
+        fix: "Request values from FRA / owner; 5 are WTRY STRACNET terminal track.",
+      },
+      {
+        id: "R11",
+        check:
+          "One subdivision recorded under two divisions (CSXT WILMINGTON: FLORENCE and CAROLINAS)",
+        sev: "review",
+        sel: function () {
+          return L_("DIVISION_SPLIT");
+        },
+        fix: "Confirm the division boundary with CSXT timetable data before using DIVISION for joins.",
+      },
+      {
+        id: "R12",
+        check: "BRANCH holds the spreadsheet error string #N\\A",
+        sev: "cosmetic",
+        sel: function () {
+          return L_("BRANCH_PLACEHOLDER");
+        },
+        fix: "Recode to null.",
+      },
+      {
+        id: "R13",
+        check: "Pseudo-node: degree 2 with identical attributes on both sides",
+        sev: "cosmetic",
+        sel: function () {
+          return N_("PSEUDO_NODE");
+        },
+        fix: "Leave unless a merged-edge network is needed; node IDs may carry meaning.",
+      },
+      {
+        id: "R14",
+        check: "Segment shorter than 30 m",
+        sev: "info",
+        sel: function () {
+          return L_("SHORT_SEGMENT");
+        },
+        fix: "None. 487030 is 29.6 m and correctly noded.",
+      },
+      {
+        id: "R15",
+        check:
+          "Overlap > 1 m, crossing without a node, self-intersection or self-loop",
+        sev: "pass",
+        sel: function () {
+          return [];
+        },
+        fix: "None.",
+      },
+      {
+        id: "R16",
+        check: "KM vs geodesic geometry length (3%) and MILES vs KM",
+        sev: "pass",
+        sel: function () {
+          return [];
+        },
+        fix: "None.",
+      },
+    ];
+    var tbody = root.querySelector("#nr-rules tbody");
+    var activeBtn = null;
+    RULES.forEach(function (r) {
+      var fs = r.sel(),
+        ls = fs.filter(function (f) {
+          return f.properties.layer === "line";
+        });
+      var tr = document.createElement("tr");
+      var count =
+        r.count !== undefined && !fs.length ? r.count : String(fs.length);
+      tr.innerHTML =
+        "<td class='code'>" +
+        r.id +
+        "</td><td>" +
+        r.check.replace(/</g, "&lt;") +
+        "</td><td><span class='sev " +
+        r.sev +
+        "'>" +
+        {
+          pass: "Pass",
+          info: "Info",
+          review: "Needs review",
+          cosmetic: "Cosmetic",
+          blocks: "Blocks",
+        }[r.sev] +
+        "</span></td>" +
+        "<td class='n'>" +
+        count +
+        "</td><td class='n'>" +
+        (ls.length ? km(ls).toFixed(2) : "") +
+        "</td><td class='fix'>" +
+        r.fix +
+        "</td><td></td>";
+      if (fs.length) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nr-btn alt sm";
+        btn.textContent = "Show";
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", function () {
+          highlight(r, fs, btn);
+        });
+        tr.lastChild.appendChild(btn);
+      }
+      tbody.appendChild(tr);
+    });
+    function highlight(r, fs, btn) {
+      hlLayer.clearLayers();
+      if (activeBtn) activeBtn.setAttribute("aria-pressed", "false");
+      if (activeBtn === btn) {
+        activeBtn = null;
+        document.getElementById("nr-maptag").textContent = "All segments";
+        return;
+      }
+      activeBtn = btn;
+      btn.setAttribute("aria-pressed", "true");
+      var g = L.geoJSON(
+        { type: "FeatureCollection", features: fs },
+        {
+          style: { pane: "hl", color: C.flag, weight: 10, opacity: 0.75 },
+          pointToLayer: function (f, ll) {
+            return L.circleMarker(ll, {
+              pane: "pts",
+              radius: 11,
+              color: C.flag,
+              weight: 4,
+              fill: false,
+            });
+          },
+          onEachFeature: function (f, l) {
+            l.bindPopup(
+              f.properties.layer === "line" ? linePopup(f) : nodePopup(f),
+            );
+          },
+        },
+      );
+      hlLayer.addLayer(g);
+      document.getElementById("nr-maptag").textContent =
+        r.id + ": " + fs.length + " feature" + (fs.length === 1 ? "" : "s");
+      var bb = g.getBounds();
+      if (bb.isValid())
+        map.fitBounds(bb.pad(fs.length === 1 ? 2 : 0.3), { maxZoom: 16 });
+      document
+        .getElementById("nr-map")
+        .scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // ---------- Straight-line chart of the path from the county line to the interchange ----------
+    (function () {
+      var PATH = [
+        479941, 478465, 479692, 479689, 522921, 522923, 479688, 479687, 480166,
+        480167, 474751, 479282, 480599, 474757,
+      ];
+      var byId = {};
+      lines.forEach(function (f) {
+        byId[f.properties.FRAARCID] = f;
+      });
+      var segs = PATH.map(function (id) {
+        return byId[id];
+      }).filter(Boolean);
+      var total = km(segs),
+        W = 340,
+        x0 = 8,
+        x1 = W - 8,
+        sc = (x1 - x0) / total,
+        y = 30;
+      var svg =
+        "<svg viewBox='0 0 " +
+        W +
+        " 74' role='img' aria-label='Straight-line chart, " +
+        total.toFixed(2) +
+        " km from node 471978 to interchange node 472403'>";
+      var x = x0;
+      segs.forEach(function (f) {
+        var w = f.properties.KM * sc,
+          cut = has(f, "TRUNK_SINGLE_PATH");
+        svg +=
+          "<rect x='" +
+          x.toFixed(1) +
+          "' y='" +
+          (y - 4) +
+          "' width='" +
+          Math.max(w - 0.8, 0.8).toFixed(1) +
+          "' height='8' fill='" +
+          (cut ? C.cut : C.muted) +
+          "'><title>" +
+          f.properties.FRAARCID +
+          ", " +
+          f.properties.KM.toFixed(2) +
+          " km" +
+          (cut ? ", single path" : ", on a loop") +
+          "</title></rect>";
+        x += w;
+      });
+      for (var k = 0; k <= Math.floor(total); k += 2) {
+        var xx = x0 + k * sc;
+        svg +=
+          "<line x1='" +
+          xx.toFixed(1) +
+          "' x2='" +
+          xx.toFixed(1) +
+          "' y1='" +
+          (y + 6) +
+          "' y2='" +
+          (y + 11) +
+          "' stroke='" +
+          C.ink +
+          "' stroke-width='1'/>";
+        svg +=
+          "<text class='m' x='" +
+          xx.toFixed(1) +
+          "' y='" +
+          (y + 22) +
+          "' text-anchor='middle'>" +
+          k +
+          "</text>";
+      }
+      svg +=
+        "<text x='" + x0 + "' y='" + (y - 12) + "'>471978 county line</text>";
+      svg +=
+        "<text x='" +
+        x1 +
+        "' y='" +
+        (y - 12) +
+        "' text-anchor='end'>472403 interchange</text>";
+      svg +=
+        "<text class='m' x='" +
+        x1 +
+        "' y='" +
+        (y + 38) +
+        "' text-anchor='end'>" +
+        total.toFixed(2) +
+        " km, " +
+        segs.length +
+        " segments</text></svg>";
+      document.getElementById("nr-strip").innerHTML = svg;
+    })();
+
+    // ---------- Stats from data ----------
+    var trunk = L_("TRUNK_SINGLE_PATH");
+    document.getElementById("st-seg").textContent = lines.length;
+    document.getElementById("st-km").textContent = km(lines).toFixed(1);
+    document.getElementById("st-node").textContent = nodes.length;
+    document.getElementById("st-trunk").textContent =
+      km(trunk).toFixed(1) + " km";
+    document.getElementById("st-trunkn").textContent = trunk.length;
+
+    // ---------- GeoJSON download / copy ----------
+    var text = JSON.stringify(DATA);
+    var pretty = JSON.stringify(DATA, null, 1);
+    document.getElementById("nr-pre").textContent =
+      pretty.length > 400000 ? text : pretty;
+    var status = document.getElementById("nr-status");
+    document.getElementById("nr-dl").addEventListener("click", function () {
+      try {
+        var blob = new Blob([text], { type: "application/geo+json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "2026-11-05-narn-new-hanover-qa.geojson";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href);
+        }, 4000);
+        status.textContent =
+          "Download started: 2026-11-05-narn-new-hanover-qa.geojson. If nothing saved, this host blocks downloads; use Copy GeoJSON.";
+      } catch (e) {
+        status.textContent =
+          "Download is blocked here. Use Copy GeoJSON or open the text below.";
+      }
+    });
+    document.getElementById("nr-copy").addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () {
+            status.textContent =
+              "Copied " +
+              text.length.toLocaleString() +
+              " characters of GeoJSON.";
+          },
+          function () {
+            fallbackSelect();
+          },
+        );
+      } else fallbackSelect();
+    });
+    function fallbackSelect() {
+      var d = root.querySelector("details");
+      d.open = true;
+      var r = document.createRange();
+      r.selectNodeContents(document.getElementById("nr-pre"));
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      status.textContent =
+        "Clipboard is blocked here. The GeoJSON below is selected; copy it with your keyboard.";
+    }
+  })();
+</script>
+
+</body></html>
