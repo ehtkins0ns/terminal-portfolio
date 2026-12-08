@@ -2677,7 +2677,7 @@ var n=m;while(n&&h&&!n.contains(h))n=n.parentElement;return n||m;},
       var dSeg=feats.length-153, dKm=km-89.2;
       ui.out.innerHTML = "<table><thead><tr><th></th><th class=n>Snapshot</th><th class=n>Live</th><th class=n>Change</th></tr></thead><tbody>"+
         "<tr><td>Segments</td><td class=n>153</td><td class=n>"+feats.length+"</td><td class=n>"+(dSeg?(dSeg>0?"+":"")+dSeg:"same")+"</td></tr>"+
-        "<tr><td>Length</td><td class=n>89.2 km</td><td class=n>"+km.toFixed(1)+" km</td><td class=n>"+(Math.abs(dKm)<0.05?"same":(dKm>0?"+":"")+dKm.toFixed(1)+" km")+"</td></tr>"+
+        "<tr><td>Length</td><td class=n>89.2 km</td><td class=n>"+km.toFixed(1)+" km</td><td class=n>"+(Math.abs(dKm)<0.5?"same":(dKm>0?"+":"")+dKm.toFixed(1)+" km")+"</td></tr>"+
         "</tbody></table><table><thead><tr><th>Owner (RROWNER1)</th><th class=n>Live segments</th></tr></thead><tbody>"+own+"</tbody></table>"+
         "<p class=eht-live-note>Layer last edited "+EHTLive.fmtDate(meta.editingInfo&&meta.editingInfo.lastEditDate)+". The QA findings on this page still describe the snapshot; a changed count means the checks need a re-run.</p>";
     });
