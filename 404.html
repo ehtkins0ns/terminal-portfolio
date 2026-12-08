@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ehtkinsons</title>
+<meta name="description" content="Eric Atkinson: GIS analyst and geospatial developer in Roanoke, VA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens: paper (light) and ruri (dark), same names as content/palette.json ===== */
+:root {
+  --bg: #ffffff; --panel: #ddd8cf; --border: #c9c3b8; --text: #1d1b1b;
+  --muted: #5f636a; --link: #60728d; --accent: #a8405f; --ok: #2f7a2f;
+  --bar: #1d1b1b; --bar-text: #f2f2f2; --bar-hover: #00ff00;
+  --bar-h: 3rem;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1f21; --panel: #282a2e; --border: #373b41; --text: #c5c8c6;
+    --muted: #969896; --link: #81a2be; --accent: #d67b96; --ok: #91b476;
+    --bar: #111213; --bar-text: #c5c8c6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1f21; --panel: #282a2e; --border: #373b41; --text: #c5c8c6;
+  --muted: #969896; --link: #81a2be; --accent: #d67b96; --ok: #91b476;
+  --bar: #111213; --bar-text: #c5c8c6; color-scheme: dark;
+}
+html { scroll-padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); height: 100%; }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0; min-height: 100%;
+  background: var(--bg); color: var(--text);
+  font: 16px/1.6 "Roboto Mono", Consolas, "Andale Mono", Monaco, "Courier New", monospace;
+}
+@media (min-width: 1367px) { body { font-size: 18px; } }
+a { color: var(--link); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 100% 1px; background-position: 0 96%; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
+hr { border: 0; border-top: 1px solid var(--panel); margin: 2em 0; }
+code, kbd { background: var(--text); color: var(--bg); padding: 1px 4px; font-size: .9em; }
+pre { background: var(--panel); padding: 1ch; overflow-x: auto; }
+img { max-width: 100%; }
+
+/* ===== top bar (from the 2023 site, unstuck from the content this time) ===== */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bar); display: flex; flex-wrap: wrap; align-items: stretch;
+}
+.topbar a, .topbar button {
+  color: var(--bar-text); background: none; border: 0; font: inherit; cursor: pointer;
+  padding: 0 1.1ch; line-height: var(--bar-h); white-space: nowrap;
+}
+.topbar a:hover, .topbar button:hover, .topbar a[aria-current="page"] { background: var(--bar-hover); color: #000; }
+.topbar .spacer { flex: 1; }
+.page { max-width: 80ch; margin: 0 auto; padding: calc(var(--bar-h) + 2rem) 2ch 3rem; }
+@media (max-width: 640px) { :root { --bar-h: 2.6rem; } .topbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .topbar::-webkit-scrollbar { display: none; } .topbar .spacer { display: none; } .topbar a, .topbar button { padding: 0 .9ch; flex: none; } .page { padding-top: calc(var(--bar-h) + 1.5rem); } }
+
+/* ===== prompt header: the site's signature ===== */
+.prompt { margin: 0 0 2rem; font-weight: 700; word-break: break-all; }
+.prompt .user { background: var(--text); color: var(--bg); padding: .35ch 1ch; }
+.prompt .path { color: var(--accent); }
+.cursor { display: inline-block; width: .6ch; height: 1.1em; vertical-align: text-bottom; background: var(--accent); margin-left: .3ch; animation: blink 1.1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+h1, h2, h3 { font-size: 1em; margin: 2.2em 0 .6em; }
+h1 { font-size: 1.15em; margin-top: 0; }
+h2::before { content: "## "; color: var(--muted); }
+h3::before { content: "### "; color: var(--muted); }
+.muted { color: var(--muted); }
+p { margin: 0 0 1.2em; }
+
+/* ===== home: live readout ===== */
+.readout { border-left: 3px solid var(--accent); padding: .2em 0 .2em 2ch; margin: 1.5em 0 2em; }
+.readout div { white-space: pre-wrap; }
+.readout .k { color: var(--muted); display: inline-block; min-width: 10ch; }
+
+/* ===== lists: posts, projects ===== */
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries li { padding: .9em 0; border-top: 1px solid var(--panel); }
+.entries li:last-child { border-bottom: 1px solid var(--panel); }
+.entries .meta { color: var(--muted); font-size: .9em; }
+.status { font-size: .85em; padding: 0 .6ch; border: 1px solid currentColor; margin-left: 1ch; }
+.status.live { color: var(--ok); }
+.status.archived { color: var(--muted); }
+.status.built { color: var(--ok); }
+.status.prototype { color: var(--link); }
+.status.repo { color: var(--muted); }
+.status.building { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { text-align: left; padding: .4em 1ch; border-bottom: 1px solid var(--panel); vertical-align: top; }
+.tablewrap { overflow-x: auto; }
+article.post p { white-space: normal; }
+.backlinks { margin-top: 3em; }
+
+/* ===== footer badges: 88x31 energy, no images ===== */
+footer.badges { max-width: 80ch; margin: 0 auto; padding: 0 2ch 3rem; display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { width: 88px; height: 31px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9px; line-height: 1.1; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 2px; }
+.badge.inv { background: var(--text); color: var(--bg); }
+
+/* ===== startpage (rebuilt from gokoururi/homepage, WTFPL) ===== */
+.start { min-height: 100vh; min-height: 100dvh; display: grid; place-items: start center; padding: calc(var(--bar-h) + 8vh) 2ch 3rem; }
+.start main { border: 1px solid var(--border); background: var(--panel); padding: 2rem 2.5rem; text-align: center; max-width: 100%; }
+.start h1 { font-size: 1.6em; letter-spacing: .08em; font-weight: 400; margin: 0; }
+.start h1 b { color: var(--accent); font-weight: 400; }
+.start .sub { color: var(--muted); letter-spacing: .08em; margin: .3em 0 1.5em; }
+.searches { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 1.5em; }
+.searches input {
+  width: 7.5ch; height: 2em; padding: 0 .6ch; font: inherit; font-size: .85em; text-align: center;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border); opacity: .7; cursor: pointer;
+  transition: width .5s, opacity .5s;
+}
+.searches input:hover { opacity: 1; border-color: var(--text); }
+.searches input:focus { width: 18ch; opacity: 1; cursor: text; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .searches input { transition: none; } }
+.columns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; text-align: center; }
+.column { padding: 0 2ch; border-right: 1px solid var(--border); min-width: 16ch; margin-bottom: 1em; }
+.column:last-child { border-right: 0; }
+.column h2 { margin: 0 0 .4em; font-size: 1.2em; color: var(--muted); }
+.column h2::before { content: none; }
+.column:hover h2 { color: var(--accent); }
+.column ul { list-style: none; padding: 0; margin: 0; }
+.column li { margin: .2em 0; }
+.column a { background-image: none; font-weight: 700; }
+
+/* ===== terminal ===== */
+.term { min-height: 100vh; min-height: 100dvh; padding: calc(var(--bar-h) + 1rem) 2ch 2rem; font-size: 15px; line-height: 1.5; }
+.term .line { white-space: pre-wrap; word-break: break-word; }
+.term .ps1 .u { color: var(--accent); }
+.term .ps1 .h { color: var(--ok); }
+.term .err { color: var(--accent); }
+.term .dim { color: var(--muted); }
+.term .hl { color: var(--ok); }
+.term .hint { display: inline-block; margin-right: 2ch; color: var(--link); }
+.term form { display: flex; flex-wrap: wrap; align-items: baseline; }
+.term input {
+  flex: 1; min-width: 12ch; border: 0; outline: 0; padding: 0 0 0 1ch; margin: 0;
+  font: inherit; color: var(--text); background: transparent; caret-color: var(--accent);
+}
+.term .out { margin: .2em 0 .9em; }
+.term .grid { display: grid; grid-template-columns: max-content 1fr; column-gap: 2ch; }
+.term .grid > :nth-child(odd) { color: var(--ok); }
+.sr-only { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="site">
+  <a href="#/">[ home ]</a>
+  <a href="#/projects">[ projects ]</a>
+  <a href="#/blog">[ blog ]</a>
+  <a href="#/misc">[ misc ]</a>
+  <a href="#/start">[ start ]</a>
+  <a href="#/terminal">[ terminal ]</a>
+  <span class="spacer"></span>
+  <button type="button" id="themeBtn" aria-label="toggle light or dark theme">[ theme ]</button>
+</nav>
+<div id="app"></div>
+<script>
+/* geo.js — dependency-free coordinate tools for the ehtkinsons.net terminal.
+   WGS84 throughout. UTM via Krüger series (accurate to well under 1 mm
+   across a zone, and still sub-meter for the wide Norway/Svalbard zones). */
+const GEO = (() => {
+  const a = 6378137.0;
+  const f = 1 / 298.257223563;
+  const k0 = 0.9996;
+  const n = f / (2 - f);
+  const A = (a / (1 + n)) * (1 + (n * n) / 4 + (n ** 4) / 64);
+  const alpha = [
+    n / 2 - (2 / 3) * n * n + (5 / 16) * n ** 3,
+    (13 / 48) * n * n - (3 / 5) * n ** 3,
+    (61 / 240) * n ** 3,
+  ];
+  const beta = [
+    n / 2 - (2 / 3) * n * n + (37 / 96) * n ** 3,
+    (1 / 48) * n * n + (1 / 15) * n ** 3,
+    (17 / 480) * n ** 3,
+  ];
+  const delta = [
+    2 * n - (2 / 3) * n * n - 2 * n ** 3,
+    (7 / 3) * n * n - (8 / 5) * n ** 3,
+    (56 / 15) * n ** 3,
+  ];
+  const rad = d => (d * Math.PI) / 180;
+  const deg = r => (r * 180) / Math.PI;
+
+  function isLatLon(lat, lon) {
+    return (
+      Number.isFinite(lat) && Number.isFinite(lon) &&
+      lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180
+    );
+  }
+
+  // Standard zone plus the Norway and Svalbard exceptions.
+  function utmZone(lat, lon) {
+    let L = lon >= 180 ? lon - 360 : lon;
+    let zone = Math.floor((L + 180) / 6) + 1;
+    if (zone > 60) zone = 60;
+    if (lat >= 56 && lat < 64 && L >= 3 && L < 12) zone = 32;
+    if (lat >= 72 && lat < 84) {
+      if (L >= 0 && L < 9) zone = 31;
+      else if (L >= 9 && L < 21) zone = 33;
+      else if (L >= 21 && L < 33) zone = 35;
+      else if (L >= 33 && L < 42) zone = 37;
+    }
+    return zone;
+  }
+
+  function toUTM(lat, lon, forceZone) {
+    if (!isLatLon(lat, lon)) throw new Error("lat must be -90..90, lon -180..180");
+    if (lat < -80 || lat > 84) throw new Error("UTM covers 80°S to 84°N (use UPS beyond)");
+    const zone = forceZone || utmZone(lat, lon);
+    const lon0 = rad((zone - 1) * 6 - 180 + 3);
+    const phi = rad(lat);
+    const lam = rad(lon) - lon0;
+    const e = Math.sqrt(f * (2 - f));
+    const t = Math.sinh(Math.atanh(Math.sin(phi)) - e * Math.atanh(e * Math.sin(phi)));
+    const xi = Math.atan2(t, Math.cos(lam));
+    const eta = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
+    let E = eta, N = xi;
+    for (let j = 1; j <= 3; j++) {
+      E += alpha[j - 1] * Math.cos(2 * j * xi) * Math.sinh(2 * j * eta);
+      N += alpha[j - 1] * Math.sin(2 * j * xi) * Math.cosh(2 * j * eta);
+    }
+    const easting = 500000 + k0 * A * E;
+    let northing = k0 * A * N;
+    if (lat < 0) northing += 10000000;
+    return { zone, hemi: lat < 0 ? "S" : "N", easting, northing };
+  }
+
+  function fromUTM(zone, hemi, easting, northing) {
+    const xi = (northing - (hemi === "S" ? 10000000 : 0)) / (k0 * A);
+    const eta = (easting - 500000) / (k0 * A);
+    let xp = xi, ep = eta;
+    for (let j = 1; j <= 3; j++) {
+      xp -= beta[j - 1] * Math.sin(2 * j * xi) * Math.cosh(2 * j * eta);
+      ep -= beta[j - 1] * Math.cos(2 * j * xi) * Math.sinh(2 * j * eta);
+    }
+    const chi = Math.asin(Math.sin(xp) / Math.cosh(ep));
+    let phi = chi;
+    for (let j = 1; j <= 3; j++) phi += delta[j - 1] * Math.sin(2 * j * chi);
+    const lon0 = (zone - 1) * 6 - 180 + 3;
+    const lam = Math.atan2(Math.sinh(ep), Math.cos(xp));
+    return { lat: deg(phi), lon: lon0 + deg(lam) };
+  }
+
+  /* ---------- MGRS ---------- */
+  const BANDS = "CDEFGHJKLMNPQRSTUVWX";
+  const COLS = ["ABCDEFGH", "JKLMNPQR", "STUVWXYZ"];
+  const ROWS = "ABCDEFGHJKLMNPQRSTUV";
+
+  function bandLetter(lat) {
+    if (lat >= 72) return "X";
+    return BANDS[Math.floor((lat + 80) / 8)];
+  }
+
+  // precision = digits per axis (0..5). Truncates, per MGRS convention.
+  function toMGRS(lat, lon, precision = 5) {
+    const u = toUTM(lat, lon);
+    const band = bandLetter(lat);
+    const setIdx = (u.zone - 1) % 3;
+    const col = COLS[setIdx][Math.floor(u.easting / 100000) - 1];
+    let rowIdx = Math.floor(u.northing / 100000) % 20;
+    if (u.zone % 2 === 0) rowIdx = (rowIdx + 5) % 20;
+    const row = ROWS[rowIdx];
+    const div = 10 ** (5 - precision);
+    const e = Math.floor((u.easting % 100000) / div);
+    const nn = Math.floor((u.northing % 100000) / div);
+    const pad = v => String(v).padStart(precision, "0");
+    const digits = precision ? `${pad(e)} ${pad(nn)}` : "";
+    return {
+      text: `${u.zone}${band} ${col}${row}${digits ? " " + digits : ""}`,
+      compact: `${u.zone}${band}${col}${row}${digits.replace(" ", "")}`,
+    };
+  }
+
+  function fromMGRS(str) {
+    const s = String(str).toUpperCase().replace(/\s+/g, "");
+    const m = s.match(/^(\d{1,2})([C-HJ-NP-X])([A-HJ-NP-Z])([A-HJ-NP-V])(\d*)$/);
+    if (!m) throw new Error("not an MGRS string (e.g. 17S NB 92345 26789)");
+    const zone = parseInt(m[1], 10);
+    if (zone < 1 || zone > 60) throw new Error("zone must be 1..60");
+    const band = m[2], colL = m[3], rowL = m[4], digits = m[5];
+    if (digits.length % 2) throw new Error("easting/northing digits must be the same length");
+    const prec = digits.length / 2;
+    if (prec > 5) throw new Error("max 5 digits per axis (1 m)");
+    const colIdx = COLS[(zone - 1) % 3].indexOf(colL);
+    if (colIdx < 0) throw new Error(`column ${colL} is not used in zone ${zone}`);
+    let rowIdx = ROWS.indexOf(rowL);
+    if (zone % 2 === 0) rowIdx = (rowIdx - 5 + 20) % 20;
+    const mult = 10 ** (5 - prec);
+    const e = prec ? parseInt(digits.slice(0, prec), 10) * mult : 0;
+    const nn = prec ? parseInt(digits.slice(prec), 10) * mult : 0;
+    const easting = (colIdx + 1) * 100000 + e;
+    // Resolve the 2,000 km row ambiguity with the band's southern edge.
+    const bandIdx = BANDS.indexOf(band);
+    const bandSouth = -80 + bandIdx * 8;
+    const hemi = bandSouth < 0 ? "S" : "N";
+    const lon0 = (zone - 1) * 6 - 180 + 3;
+    const minN = toUTM(bandSouth, lon0, zone).northing;
+    let northing = Math.floor(minN / 2000000) * 2000000 + ((rowIdx * 100000 + nn) % 2000000);
+    if (northing < minN - 200000) northing += 2000000;
+    // Report the center of the cell so low precisions don't bias southwest.
+    const half = prec < 5 ? mult / 2 : 0.5;
+    const ll = fromUTM(zone, hemi, easting + half, northing + half);
+    return { ...ll, precisionMeters: mult, zone, band };
+  }
+
+  /* ---------- geohash ---------- */
+  const B32 = "0123456789bcdefghjkmnpqrstuvwxyz";
+  function geohash(lat, lon, len = 9) {
+    let latR = [-90, 90], lonR = [-180, 180], hash = "", bit = 0, ch = 0, even = true;
+    while (hash.length < len) {
+      const r = even ? lonR : latR, v = even ? lon : lat;
+      const mid = (r[0] + r[1]) / 2;
+      if (v >= mid) { ch = (ch << 1) | 1; r[0] = mid; } else { ch <<= 1; r[1] = mid; }
+      even = !even;
+      if (++bit === 5) { hash += B32[ch]; bit = 0; ch = 0; }
+    }
+    return hash;
+  }
+
+  /* ---------- formatting + great circle ---------- */
+  function dms(v, pos, neg) {
+    const h = v < 0 ? neg : pos;
+    const x = Math.abs(v);
+    let d = Math.floor(x), mm = Math.floor((x - d) * 60);
+    let s = (x - d - mm / 60) * 3600;
+    if (s >= 59.995) { s = 0; mm += 1; }
+    if (mm >= 60) { mm = 0; d += 1; }
+    return `${d}°${String(mm).padStart(2, "0")}'${s.toFixed(2).padStart(5, "0")}"${h}`;
+  }
+  const R = 6371.0088; // IUGG mean radius, km
+  function distanceKm(lat1, lon1, lat2, lon2) {
+    const p1 = rad(lat1), p2 = rad(lat2), dp = rad(lat2 - lat1), dl = rad(lon2 - lon1);
+    const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function bearing(lat1, lon1, lat2, lon2) {
+    const p1 = rad(lat1), p2 = rad(lat2), dl = rad(lon2 - lon1);
+    const y = Math.sin(dl) * Math.cos(p2);
+    const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return (deg(Math.atan2(y, x)) + 360) % 360;
+  }
+  function compass(b) {
+    return ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(b / 22.5) % 16];
+  }
+  function antipode(lat, lon) {
+    return { lat: -lat, lon: lon > 0 ? lon - 180 : lon + 180 };
+  }
+
+  // Accepts "37.27 -79.94", "37.27,-79.94", or MGRS.
+  function parsePoint(args) {
+    const joined = args.join(" ").trim();
+    const nums = joined.replace(/,/g, " ").split(/\s+/).map(Number);
+    if (nums.length === 2 && nums.every(Number.isFinite)) {
+      if (!isLatLon(nums[0], nums[1])) throw new Error("lat must be -90..90, lon -180..180");
+      return { lat: nums[0], lon: nums[1] };
+    }
+    const p = fromMGRS(joined);
+    return { lat: p.lat, lon: p.lon };
+  }
+
+  return { toUTM, fromUTM, toMGRS, fromMGRS, geohash, dms, distanceKm, bearing, compass, antipode, parsePoint, isLatLon };
+})();
+if (typeof module !== "undefined") module.exports = GEO;
+
+</script>
+<script>
+/* ===== content (mirrors content/site.json + projects.json in the repo) ===== */
+const SITE = {
+  name: "Eric Atkinson",
+  handle: "ehtkinsons",
+  domain: "ehtkinsons.net",
+  tagline: "GIS analyst & geospatial developer",
+  home: { lat: 37.271, lon: -79.9414, label: "Roanoke, VA" },
+  email: "ehtkinsons@gmail.com",
+  socials: [
+    { title: "GitHub", url: "https://github.com/ehtkins0ns" },
+    { title: "LinkedIn", url: "https://linkedin.com/in/ehtkinsons" },
+  ],
+  about: [
+    "I'm Eric Atkinson, a GIS analyst and geospatial developer in Roanoke, VA. I started college aiming at Computer Science and switched to Geography at UNC Charlotte once I saw where GIS sits: right on top of data science, FOSS, IoT, and systems administration.",
+    "I'm passionate about finding patterns, experimentation, analysis, and using new ideas to recontextualize old problems for the betterment of all. Whether it be ranking skate parks in town using open data, using social media sentiment analysis to predict audience desires, or building tools that visualize the effects of redlining on a city's most vulnerable populations, I enjoy discovering the stories raw data tells.",
+    "Most recently I built the web mapping module for the U.S. Coast Guard's WAMS modernization at GeoCGI, and before that ran Utility Network QA/QC at Theorem Geo.",
+  ],
+  education: [{ title: "B.S. Geography", desc: "UNC Charlotte" }],
+  experience: [
+    { org: "GeoCGI", role: "GIS Developer (prev. GIS Analyst)", where: "Alexandria, VA", when: "May 2023 - Jul 2024",
+      points: ["Built the web mapping module (Mod 4, Angular) of the USCG WAMS modernization", "Supported the USMC UAIR program"] },
+    { org: "Theorem Geo", role: "GIS Analyst", points: ["Utility Network QA/QC for federal and international utility modernization"] },
+    { org: "Duke Energy", role: "GIS Intern", points: ["Managed and analyzed legacy Piedmont Natural Gas datasets after QA/QC"] },
+  ],
+  skills: {
+    "GIS": ["GIS analysis", "ArcPy", "Utility Network"],
+    "Web mapping": ["Angular", "React", "Leaflet", "MapLibre GL"],
+    "Data": ["Python", "Pandas", "R"],
+    "Automation": ["batch scripting", "GeoAI tooling"],
+  },
+};
+
+const PROJECTS = [
+  { id: 1, title: "Terminal + geo toolkit", status: "live", href: "#/terminal",
+    desc: "This site's terminal. Client-side coordinate tools: DMS, UTM, MGRS, geohash, great-circle distance and bearing, antipodes. No API keys, no server." },
+  { id: 2, title: "The Turtles", status: "live", href: "#/terminal",
+    desc: "Sea turtle hatching simulator. Written in Python with SimPy in 2023, now ported to run in this site's terminal: type turtles." },
+  { id: 3, title: "Geopolitical event map", status: "building", href: null,
+    desc: "LiveUAMap-style world map of geopolitical events scraped from the web, placed with sentiment analysis, each with plain-language context on how it got there." },
+  { id: 4, title: "Tidewatch", status: "building", href: null,
+    desc: "Live marine and air tracker on a self-hosted relay, open data first. Nordic/Baltic proof of concept, built to become a layer of the event map." },
+  { id: 5, title: "Walkability map", status: "building", href: null,
+    desc: "Scores pedestrian access in Charlotte, NC across seven layers (roads, sidewalks, bike lanes, walkways, passenger rail, commuter rail, streetcar) from Mapillary imagery, open data and census data." },
+  { id: 6, title: "UC Political Atlas", status: "built", href: null,
+    desc: "2D/3D map and wiki of Gundam's Universal Century, built with MapLibre GL JS and three.js, plus a colony economy model." },
+  { id: 7, title: "Rapture city map", status: "building", href: null,
+    desc: "Building-level Leaflet map of BioShock's Rapture covering BioShock 1, 2 and Burial at Sea, with drill-down level guides." },
+  { id: 8, title: "Warriors in Perihelion", status: "prototype", href: null,
+    desc: "Mecha and colony sim grounded in real military doctrine. Browser prototype scaffolded to port into Godot 4 with Jolt physics." },
+  { id: 9, title: "bbox finder", status: "repo", href: null, note: "ships with the repo build at /tools/bbox/",
+    desc: "Self-hosted fork of aaronr/bboxfinder.com. Draw or paste a box, get bounds in any EPSG code, formatted for GDAL." },
+  { id: 10, title: "Equity Map", status: "archived", href: null,
+    desc: "Web app visualizing the equity of urban amenities in Charlotte, NC from open data. Users could edit and run analyses on the provided data or import their own." },
+  { id: 11, title: "Placemaking Tool", status: "archived", href: null,
+    desc: "ArcGIS Online web app + StoryMap scoring where to build an equitable neighborhood from user-weighted inputs. Final project for a senior geography course." },
+  { id: 12, title: "Zimbabwe & Decolonization", status: "archived", href: null,
+    desc: "StoryMap series on the impact of empire and socioeconomic stratification on Zimbabwe." },
+  { id: 13, title: "Eastland Mall StoryMap", status: "archived", href: null,
+    desc: "StoryMap series on Eastland Mall's surroundings and the stagnation that followed its 2010 closing." },
+];
+
+const POSTS = [
+  {
+    slug: "on-urbanity", title: "a ramble on urbanity", date: "2023-03-15",
+    summary: "Riding Charlotte's Blue Line end to end, and who walkability is actually for.",
+    html: `
+<h2>reflection</h2>
+<p>It's gotten quite a bit colder in Charlotte over the past week, I've been trying to enjoy the weather as it gets progressively and unseasonably hot. As I'm writing this, I'm drinking a melted affogato. It's quite an interesting dessert, the whole thing makes me enjoy ice cream for the first time in who knows how long. I'll keep this post brief.</p>
+<h2>on_urbanity</h2>
+<p>It would be exaggerative to call my interest in housing an <i>obsession</i>, however my feelings on housing, micromobility, and citybuilding have intensified slowly but surely as I've transitioned away from my hometown of Greenville, NC (which by many individuals both local and external would be considered unwalkable), to the city of Charlotte, which attempts to create walkable neighborhoods through a variety of projects and municipal efforts. While not unique to Charlotte, I've been persistently fascinated (and disappointed) with the inequities in amenity access in spite of this. I'm interested in transit infrastructure, urban planning, and walkability, and have been for years. What started as a passive interest in high school in walking paths and post-reconstruction urbanism (I'm actually very cool) in the southern towns which I'd spent my childhood biking and walking through turned increasingly towards the kind of idle, intense frustration towards my surroundings which is all too common with newly emancipated and parent-free college students.</p>
+<p>I remember riding the light rail with a group of friends - if I remember correctly there were about 5 of us - to see the extent of the system. The CATS Blue Line (the Light Rail) bisects the entirety of Charlotte, and gives one a glance of the entirety of the city when riding from the top (University Station) to the bottom (I-485). From the manicured starting station at UNC Charlotte, the Blue Line proceeds to straddle and rise above an unsightly urban wasteland of CATS Park &amp; Ride lots, auto shops, fields of asphalt, 4 lane intersections and strip malls placed in front of 4 over 1 apartment developments with empty storefronts on their lower levels. Mere minutes later you find yourself in an idyllic walkable city block, open-air neighborhood bars, clinics, pharmacies and sushi-fusion cafes squish themselves between new townhouses featuring murals of Baby Yoda and Thanos. Foot traffic increases substantially here, and gives one a glance at what could be for the entirety of the city.</p>
+<p class="muted">The small visualizer that went with this post lives on ArcGIS Online: <a href="https://www.arcgis.com/apps/instant/lookup/index.html?appid=c6d59c48e450406faaa5027f2ba3a90a&amp;locale=en-us" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+<p>When riding municipal buses this difference becomes even more apparent. Riding buses is the only way to reach areas within the urban core. Single blocks away from The Ritz Carlton, rooftop restaurants, and international corporate HQs is the Charlotte Transportation Center right on top of a Light Rail station. This station overlooks the bustling city center, connected to an outdoor shopping &amp; recreation space known as the EpiCentre as well as many center-city amenities. The CTC (recently closed due to public concerns for safety) feels forgotten in comparison, a place born of necessity for those outside of the narrow swaths of land that are accessible by train to still be ready to start their work day before the person who rides the Light Rail out of a principle of walkability has rolled out of their Ikea NORDLI. Police hover over the CTC, and the nonstop rumbling of bus engines and shouting conversations echo inside the open-air cylinder, broken (or compounded on) by the hiss and rumble of a train.</p>
+<p>The train feels like a necessity that can only exist in the city as a novelty. A joyride in the vein of an airport shuttle. A cost-ineffective way to ferry those from their actual means of transportation into a separate world which they plunge into and leave when they get tired of the spectacle or clock out of their costumed gigs/office work for the day. Those who work the grounds, clean the toilets, operate the rides or cook the food might be able to ride if they can afford a place close to a stop and can get off at a decent enough hour so that riding doesn't tempt fate, but for many the only option is to go through the backdoor.</p>
+<p>Traversing Charlotte as a pedestrian, biker, and skater in the first few years of living here was such a vastly different experience than that of a driver, and furthermore my traversal of roads in Charlotte as a driver from the urban periphery was such a vastly different experience than that of a homeowner or renter within areas within the urban core which attract transplants to the city. The new push for mindful placement of urban amenities &amp; walkable zones in Charlotte is one which reflects a status of marketability and because of this a manufactured urbanity/urban chic. My usage of the word "<i>wasteland</i>" in relation to the University area is not a personal coinage, but is in fact used verbatim by multiple people who reside within the Charlotte that is advertised on social media and on real estate webmaps. The post-textile New South playground of converted warehouse condos and mason-jar dessert shops doesn't mix with the realities of American urbanism, with all its trashed fast food boxes and wide-roaded shabbiness.</p>
+<p>Or maybe I'm just not a city guy, idk. To conclude my complaining, it is an inherent and inconvenient truth within the US that walkability and amenities come at a premium, and will not be rectified until the baseline of walkability is an expectation regardless of income, not a luxury.</p>`,
+  },
+  {
+    slug: "reading-list", title: "reading list", date: "2023-02-16",
+    summary: "Running log of what I'm reading for work.",
+    html: `
+<div class="tablewrap"><table>
+<thead><tr><th>title</th><th>year &amp; release</th><th>author</th><th>genre</th><th>notes</th></tr></thead>
+<tbody><tr><td>ESRI Guide to Web GIS</td><td>2001, 2nd</td><td>Various</td><td>Textbook</td><td>Good information, ultimately in need of a refresh.</td></tr></tbody>
+</table></div>`,
+  },
+  {
+    slug: "new-look", title: "new look, new server", date: "2023-02-13",
+    summary: "Hello world, take two.",
+    html: `
+<p>Hello and welcome back to ehtkinsons.net! Glad to see you here!</p>
+<p>This blog will be a place for me to give my thoughts on the tech industry, open source projects, and let viewers know what I'm working on!</p>`,
+  },
+];
+
+const BUILT = [
+  { title: "Terminal + geo toolkit", status: "live", href: "#/terminal",
+    desc: "This site's terminal. DMS, UTM, MGRS, geohash, great-circle distance and bearing, antipodes, all client-side. MGRS checked against GEOTRANS on 4,019 test points." },
+  { title: "The Turtles", status: "live", href: "#/terminal",
+    desc: "Sea turtle hatching simulator, ported from my 2023 Python/SimPy version. Run it in the terminal: turtles." },
+  { title: "bbox finder", status: "repo", href: null,
+    desc: "Self-hosted fork of aaronr/bboxfinder.com. Draw or paste a box, get bounds in any EPSG code, formatted for GDAL. Ships with the repo build at /tools/bbox/." },
+  { title: "UC Political Atlas", status: "built", href: null,
+    desc: "2D/3D map and wiki of Gundam's Universal Century, built with MapLibre GL JS and three.js. UC 0079, 0087 and 0093 in depth, plus a colony economy model." },
+  { title: "Nine Lives Duel", status: "built", href: null,
+    desc: "Browser fighting game starring my cats Walter and Coraline, plus Buzz. Version 1.0 is playable." },
+  { title: "Reality RPG Companion Engine", status: "built", href: null,
+    desc: "Gamified life-tracker CLI. v0.3.0, 16 regression tests." },
+  { title: "Press/Turn", status: "prototype", href: null,
+    desc: "Browser prototype of SMT IV-style press-turn combat, with deeper negotiation and bosses that talk mid-fight." },
+  { title: "Warriors in Perihelion", status: "prototype", href: null,
+    desc: "Mecha and colony sim. Browser prototype, scaffolded to port into Godot 4." },
+];
+
+const RESOURCES = [
+  { title: "Charlotte Open Data Portal", url: "https://data.charlottenc.gov/" },
+  { title: "Charlotte feature layers", url: "https://data.charlottenc.gov/search?collection=Dataset&type=feature%20layer" },
+  { title: "Charlotte tabular data", url: "https://data.charlottenc.gov/search?collection=Dataset&type=table%2Ccsv%20collection" },
+  { title: "epsg.io", url: "https://epsg.io/" },
+  { title: "Overpass Turbo", url: "https://overpass-turbo.eu/" },
+];
+const RADIO = [
+  { title: "playlist one", url: "https://open.spotify.com/playlist/69QDCmTvRcmlvksMP2Za4R" },
+  { title: "playlist two", url: "https://open.spotify.com/playlist/2tqiiHXRbfI4pUiesQMuXj" },
+  { title: "playlist three", url: "https://open.spotify.com/playlist/1bitFh4kOvOeSWm7ctRNE7" },
+];
+
+/* ===== helpers ===== */
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${m}/${d}/${String(y).slice(2)}`; };
+const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const prompt = path => `<p class="prompt"><span class="user">user@${SITE.handle}:~$</span> <span class="path">${esc(path)}</span><span class="cursor" aria-hidden="true"></span></p>`;
+const badges = `<footer class="badges" aria-label="badges">
+  <span class="badge inv">best viewed with any browser</span>
+  <span class="badge">now compatible with windows xp!</span>
+  <span class="badge inv">no trackers no api keys</span>
+  <span class="badge">hand-rolled html</span>
+</footer>`;
+
+/* ===== theme ===== */
+function storedTheme() { try { return localStorage.getItem("eht-theme"); } catch (e) { return null; } }
+function systemDark() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+function currentTheme() { return document.documentElement.dataset.theme || (systemDark() ? "dark" : "light"); }
+function applyTheme(t) {
+  if (t) document.documentElement.dataset.theme = t;
+  try { if (t) localStorage.setItem("eht-theme", t); } catch (e) { /* storage blocked: theme still applies this session */ }
+}
+applyTheme(storedTheme());
+document.getElementById("themeBtn").addEventListener("click", () => applyTheme(currentTheme() === "dark" ? "light" : "dark"));
+
+/* ===== pages ===== */
+function pageHome() {
+  const h = SITE.home, u = GEO.toUTM(h.lat, h.lon);
+  const recent = POSTS.slice(0, 3).map(p => `<li><a href="#/blog/${p.slug}">${esc(p.title)}</a> <span class="meta">${fmtDate(p.date)}</span></li>`).join("");
+  return `<main class="page">${prompt("whoami")}
+<h1>${esc(SITE.name)}: ${esc(SITE.tagline)}</h1>
+<div class="readout" aria-label="home coordinates">
+  <div><span class="k">based in</span>${esc(h.label)}</div>
+  <div><span class="k">dms</span>${GEO.dms(h.lat, "N", "S")} ${GEO.dms(h.lon, "E", "W")}</div>
+  <div><span class="k">utm</span>${u.zone}${u.hemi} ${Math.floor(u.easting)}E ${Math.floor(u.northing)}N</div>
+  <div><span class="k">mgrs</span>${GEO.toMGRS(h.lat, h.lon, 5).text}</div>
+  <div><span class="k">geohash</span>${GEO.geohash(h.lat, h.lon, 9)}</div>
+</div>
+<h2>about</h2>
+${SITE.about.map(p => `<p>${esc(p)}</p>`).join("")}
+<p>Try the <a href="#/terminal">terminal</a>: <code>geo 51.5 -0.12</code> or <code>mgrs 17S NB 93856 25461</code>.</p>
+<h2>recent_posts</h2>
+<ul class="entries">${recent}</ul>
+<h2>contact</h2>
+<p><a href="mailto:${SITE.email}">${SITE.email}</a> &nbsp; ${SITE.socials.map(s => ext(s.url, s.title.toLowerCase() + ".")).join(" &nbsp; ")}</p>
+</main>${badges}`;
+}
+
+function pageProjects() {
+  const items = PROJECTS.map(p => {
+    const title = p.href ? `<a href="${p.href}">${esc(p.title)}</a>` : esc(p.title);
+    const note = p.note ? `<div class="meta">${esc(p.note)}</div>` : (!p.href ? `<div class="meta">no public link</div>` : "");
+    return `<li><strong>[ ${title} ]</strong><span class="status ${p.status}">${p.status}</span><p style="margin:.4em 0 0">${esc(p.desc)}</p>${note}</li>`;
+  }).join("");
+  return `<main class="page">${prompt("ls projects/")}
+<h1>projects</h1>
+<p class="muted">What I'm building now, then what's done. Archived ones stay listed so the record is honest.</p>
+<ul class="entries">${items}</ul></main>${badges}`;
+}
+
+function pageBlog() {
+  const items = POSTS.map(p => `<li><a href="#/blog/${p.slug}">[ ${esc(p.title)} ]</a> <span class="meta">${fmtDate(p.date)}</span><div class="meta">${esc(p.summary)}</div></li>`).join("");
+  return `<main class="page">${prompt("ls blog/")}
+<h1>blog</h1>
+<ul class="entries">${items}</ul></main>${badges}`;
+}
+
+function pagePost(slug) {
+  const p = POSTS.find(x => x.slug === slug);
+  if (!p) return pageMissing(`blog/${slug}`);
+  return `<main class="page">${prompt(`cat blog/${p.slug}.md`)}
+<article class="post"><h1>${esc(p.title)}</h1><p class="muted">${fmtDate(p.date)}</p>${p.html}</article>
+<p class="backlinks"><a href="#/blog">[ back to blog ]</a> &nbsp; <a href="#/">[ back to main ]</a></p></main>${badges}`;
+}
+
+function pageMisc() {
+  return `<main class="page">${prompt("ls misc/")}
+<h1>misc</h1>
+<h2>contacts</h2>
+<p><a href="mailto:${SITE.email}">${SITE.email}</a><br>${SITE.socials.map(s => ext(s.url, s.title.toLowerCase() + ".")).join("<br>")}</p>
+<h2>built</h2>
+<p class="muted">Products and tools I've made. Live ones run on this site; the rest have no public link yet.</p>
+<ul class="entries">${BUILT.map(b => `<li><strong>[ ${b.href ? `<a href="${b.href}">${esc(b.title)}</a>` : esc(b.title)} ]</strong><span class="status ${b.status}">${b.status}</span><p style="margin:.4em 0 0">${esc(b.desc)}</p></li>`).join("")}</ul>
+<h2>resources</h2>
+<p>${RESOURCES.map(r => ext(r.url, r.title)).join("<br>")}</p>
+<h2>radio</h2>
+<p>${RADIO.map(r => ext(r.url, r.title)).join("<br>")}</p>
+</main>${badges}`;
+}
+
+function pageStart() {
+  const engines = [
+    { label: "google", action: "https://www.google.com/search", name: "q" },
+    { label: "ddg", action: "https://duckduckgo.com/", name: "q" },
+    { label: "yt", action: "https://www.youtube.com/results", name: "search_query" },
+    { label: "wiki", action: "https://en.wikipedia.org/w/index.php", name: "search" },
+    { label: "osm", action: "https://www.openstreetmap.org/search", name: "query" },
+    { label: "gh", action: "https://github.com/search", name: "q" },
+  ];
+  const cols = {
+    gis: [["epsg.io", "https://epsg.io/"], ["overpass turbo", "https://overpass-turbo.eu/"], ["NC OneMap", "https://www.nconemap.gov/"], ["CLT open data", "https://data.charlottenc.gov/"]],
+    dev: [["MDN", "https://developer.mozilla.org/"], ["GitHub", "https://github.com/ehtkins0ns"], ["Godot docs", "https://docs.godotengine.org/"]],
+    here: [["terminal", "#/terminal"], ["blog", "#/blog"], ["projects", "#/projects"]],
+  };
+  const forms = engines.map(e => `<form action="${e.action}" method="get" target="_blank" rel="noopener"><input name="${e.name}" placeholder="${e.label}" aria-label="search ${e.label}"></form>`).join("");
+  const columns = Object.entries(cols).map(([k, links]) => `<div class="column"><h2>${k}</h2><ul>${links.map(([t, u]) => `<li>${u.startsWith("#") ? `<a href="${u}">${t}</a>` : ext(u, t)}</li>`).join("")}</ul></div>`).join("");
+  const hour = new Date().getHours();
+  const greet = hour < 5 ? "still up" : hour < 12 ? "good morning" : hour < 18 ? "good afternoon" : "good evening";
+  return `<div class="start"><main>
+<h1>welcome to the internet, <b>${SITE.handle}</b></h1>
+<p class="sub">${greet}. press / to search.</p>
+<section class="searches">${forms}</section>
+<nav class="columns" aria-label="startpage links">${columns}</nav>
+</main></div>`;
+}
+
+function pageMissing(path) {
+  return `<main class="page">${prompt(`cd ${path}`)}
+<h1>no such file or directory</h1>
+<p>Nothing lives at <code>${esc(path)}</code>. Go <a href="#/">home</a> or open the <a href="#/terminal">terminal</a> and type <code>ls</code>.</p></main>`;
+}
+
+/* ===== terminal ===== */
+/* ===== The Turtles: port of TheTurtles/main.py (SimPy, 2023) =====
+   Kept from the original: 3 clutches x 100 eggs, incubation ~ Normal(60, 10) days,
+   nest temperature ~ Uniform(28, 32) C, 70% hatch success.
+   Fixed: the original yielded each egg's timeout in sequence, so incubation
+   periods stacked (egg 100 "hatched" ~6,000 days in). Here a clutch's eggs
+   incubate in parallel.
+   Added (assumptions, flagged in output): clutches laid 14 days apart, and
+   hatchling sex from nest temperature, pivotal 29 C (warmer nests skew female). */
+const TURTLES = (() => {
+  const P = { clutches: 3, eggs: 100, incMean: 60, incSd: 10, tLo: 28, tHi: 32, success: 0.7, renest: 14, pivot: 29 };
+  function rng(seed) { // mulberry32: same seed, same beach
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function normal(r, m, sd) { let u = 0; while (u === 0) u = r(); return m + sd * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+  function run(seed) {
+    const r = rng(seed);
+    const clutches = [];
+    for (let c = 0; c < P.clutches; c++) {
+      const laid = c * P.renest;
+      const temp = P.tLo + (P.tHi - P.tLo) * r(); // one nest, one temperature
+      const pFemale = 1 / (1 + Math.exp(-(temp - P.pivot) / 0.5));
+      const eggs = [];
+      for (let e = 0; e < P.eggs; e++) {
+        const day = laid + Math.max(1, normal(r, P.incMean, P.incSd));
+        const hatched = r() < P.success;
+        eggs.push({ day, hatched, female: hatched && r() < pFemale });
+      }
+      clutches.push({ laid, temp, eggs });
+    }
+    return clutches;
+  }
+  function report(seed) {
+    const cl = run(seed);
+    const all = cl.flatMap(c => c.eggs);
+    const ok = all.filter(e => e.hatched);
+    const fem = ok.filter(e => e.female).length;
+    const rows = cl.map((c, i) => {
+      const h = c.eggs.filter(e => e.hatched);
+      const days = h.map(e => e.day).sort((a, b) => a - b);
+      const span = days.length ? `days ${Math.round(days[0])}-${Math.round(days[days.length - 1])}` : "none";
+      const f = h.filter(e => e.female).length;
+      return [`clutch ${i + 1}`, `laid day ${c.laid}, nest ${c.temp.toFixed(1)} C, ${h.length}/${c.eggs.length} hatched, ${span}, ${h.length ? Math.round(100 * f / h.length) : 0}% female`];
+    });
+    // emergences per week, as a bar chart
+    const weeks = {};
+    ok.forEach(e => { const w = Math.floor(e.day / 7); weeks[w] = (weeks[w] || 0) + 1; });
+    const wk = Object.keys(weeks).map(Number).sort((a, b) => a - b);
+    const max = Math.max(...wk.map(w => weeks[w]));
+    const bars = wk.map(w => `wk ${String(w).padStart(2, " ")} ${"#".repeat(Math.max(1, Math.round(28 * weeks[w] / max)))} ${weeks[w]}`).join("\n");
+    return { rows, bars, total: all.length, hatched: ok.length, female: fem };
+  }
+  return { report, P };
+})();
+
+const TERM = { history: [], pointer: -1, el: null, input: null };
+const COMMANDS = {
+  help: "list commands",
+  about: "about me",
+  whoami: "current user",
+  ls: "list pages",
+  cd: "go to a page: cd blog",
+  projects: "my projects: projects go 1",
+  blog: "posts: blog read 1",
+  experience: "work history",
+  education: "education",
+  skills: "tools I use",
+  socials: "where to find me: socials go 1",
+  email: "send me an email",
+  geo: "convert a point: geo 37.27 -79.94 | geo A to B",
+  mgrs: "lat/lon <-> MGRS: mgrs 37.27 -79.94",
+  turtles: "run the turtle hatching sim: turtles [seed]",
+  themes: "themes set light|dark",
+  history: "command history",
+  echo: "print text",
+  date: "current date and time",
+  clear: "clear the screen",
+};
+const PAGES = { "~": "#/", home: "#/", projects: "#/projects", blog: "#/blog", misc: "#/misc", start: "#/start" };
+
+function line(html, cls = "line") { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; }
+function ps1() { return `<span class="ps1"><span class="u">visitor</span>@<span class="h">${SITE.domain}</span>:~$</span>`; }
+function kv(rows) { return `<div class="grid">${rows.map(([k, v]) => `<span>${esc(k)}</span><span>${v}</span>`).join("")}</div>`; }
+const f6 = v => v.toFixed(6);
+
+function geoReport(p) {
+  const u = GEO.toUTM(p.lat, p.lon);
+  const h = SITE.home;
+  const d = GEO.distanceKm(h.lat, h.lon, p.lat, p.lon);
+  const b = GEO.bearing(h.lat, h.lon, p.lat, p.lon);
+  const anti = GEO.antipode(p.lat, p.lon);
+  return kv([
+    ["decimal", `${f6(p.lat)}, ${f6(p.lon)}`],
+    ["dms", `${GEO.dms(p.lat, "N", "S")} ${GEO.dms(p.lon, "E", "W")}`],
+    ["utm", `${u.zone}${u.hemi} ${Math.floor(u.easting)}E ${Math.floor(u.northing)}N`],
+    ["mgrs", GEO.toMGRS(p.lat, p.lon, 5).text],
+    ["geohash", GEO.geohash(p.lat, p.lon, 9)],
+    ["from " + h.label, `${d.toFixed(1)} km (${(d * 0.621371).toFixed(1)} mi), bearing ${b.toFixed(1)}° ${GEO.compass(b)}`],
+    ["antipode", `${f6(anti.lat)}, ${f6(anti.lon)}`],
+  ]);
+}
+
+function run(raw) {
+  const input = raw.trim();
+  const [cmd, ...args] = input.split(/\s+/);
+  if (!input) return "";
+  switch (cmd) {
+    case "help":
+      return kv(Object.entries(COMMANDS).map(([k, v]) => [k, esc(v)])) +
+        `<div class="dim" style="margin-top:.6em">tab completes · up/down walks history · ctrl+l clears</div>`;
+    case "about": return SITE.about.map(p => `<p style="margin:.3em 0">${esc(p)}</p>`).join("");
+    case "whoami": return "visitor";
+    case "pwd": return `/home/${SITE.handle}`;
+    case "date": return esc(new Date().toString());
+    case "ls": return Object.keys(PAGES).filter(k => k !== "~").map(k => `<span class="hl">${k}/</span>`).join("  ") + "  <span class=\"hl\">terminal/</span>";
+    case "cd": {
+      const target = (args[0] || "~").replace(/\/$/, "");
+      if (target === "terminal" || target === ".") return "already here";
+      if (!PAGES[target]) return `<span class="err">cd: no such directory: ${esc(target)}</span>`;
+      setTimeout(() => { location.hash = PAGES[target]; }, 150);
+      return `<span class="dim">opening ${esc(target)}...</span>`;
+    }
+    case "projects": {
+      if (args[0] === "go") {
+        const p = PROJECTS.find(x => x.id === Number(args[1]));
+        if (!p) return `<span class="err">usage: projects go &lt;1-${PROJECTS.length}&gt;</span>`;
+        if (!p.href) return `<span class="dim">${esc(p.title)} has no public link${p.note ? ` (${esc(p.note)})` : ""}.</span>`;
+        setTimeout(() => { location.hash = p.href; }, 150);
+        return `<span class="dim">opening ${esc(p.title)}...</span>`;
+      }
+      return PROJECTS.map(p => `<div><span class="hl">${p.id}. ${esc(p.title)}</span> <span class="dim">[${p.status}]</span><br>${esc(p.desc)}</div>`).join("<br>") +
+        `<div class="dim" style="margin-top:.6em">usage: projects go &lt;id&gt;</div>`;
+    }
+    case "blog": {
+      if (args[0] === "read") {
+        const p = POSTS[Number(args[1]) - 1];
+        if (!p) return `<span class="err">usage: blog read &lt;1-${POSTS.length}&gt;</span>`;
+        setTimeout(() => { location.hash = `#/blog/${p.slug}`; }, 150);
+        return `<span class="dim">opening ${esc(p.title)}...</span>`;
+      }
+      return POSTS.map((p, i) => `<div><span class="hl">${i + 1}. ${esc(p.title)}</span> <span class="dim">${fmtDate(p.date)}</span> ${esc(p.summary)}</div>`).join("") +
+        `<div class="dim" style="margin-top:.6em">usage: blog read &lt;n&gt;</div>`;
+    }
+    case "experience":
+      return SITE.experience.map(e => `<div style="margin-bottom:.6em"><span class="hl">${esc(e.org)}</span> | ${esc(e.role)}${e.when ? ` <span class="dim">${esc(e.when)}${e.where ? ", " + esc(e.where) : ""}</span>` : ""}${e.points.map(x => `<br>&nbsp;- ${esc(x)}`).join("")}</div>`).join("");
+    case "education": return SITE.education.map(e => `<span class="hl">${esc(e.title)}</span> | ${esc(e.desc)}`).join("<br>");
+    case "skills": return kv(Object.entries(SITE.skills).map(([k, v]) => [k, esc(v.join(", "))]));
+    case "socials": {
+      if (args[0] === "go") {
+        const s = SITE.socials[Number(args[1]) - 1];
+        if (!s) return `<span class="err">usage: socials go &lt;1-${SITE.socials.length}&gt;</span>`;
+        window.open(s.url, "_blank", "noopener");
+        return `<span class="dim">opened ${esc(s.url)}</span>`;
+      }
+      return SITE.socials.map((s, i) => `<span class="hl">${i + 1}. ${esc(s.title)}</span> ${ext(s.url, s.url)}`).join("<br>") +
+        `<div class="dim" style="margin-top:.6em">usage: socials go &lt;n&gt;</div>`;
+    }
+    case "email": return `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
+    case "geo": {
+      if (!args.length) return `<span class="dim">usage: geo &lt;lat lon | MGRS&gt;  or  geo &lt;A&gt; to &lt;B&gt;</span>`;
+      try {
+        const toIdx = args.findIndex(a => a.toLowerCase() === "to");
+        if (toIdx > -1) {
+          const A = GEO.parsePoint(args.slice(0, toIdx)), B = GEO.parsePoint(args.slice(toIdx + 1));
+          const d = GEO.distanceKm(A.lat, A.lon, B.lat, B.lon), b = GEO.bearing(A.lat, A.lon, B.lat, B.lon);
+          return kv([["from", `${f6(A.lat)}, ${f6(A.lon)}`], ["to", `${f6(B.lat)}, ${f6(B.lon)}`],
+            ["distance", `${d.toFixed(2)} km (${(d * 0.621371).toFixed(2)} mi)`], ["bearing", `${b.toFixed(1)}° ${GEO.compass(b)} (initial)`]]);
+        }
+        return geoReport(GEO.parsePoint(args));
+      } catch (e) { return `<span class="err">geo: ${esc(e.message)}</span>`; }
+    }
+    case "mgrs": {
+      if (!args.length) return `<span class="dim">usage: mgrs &lt;lat&gt; &lt;lon&gt;  or  mgrs &lt;MGRS string&gt;</span>`;
+      try {
+        const nums = args.join(" ").replace(/,/g, " ").split(/\s+/).map(Number);
+        if (nums.length === 2 && nums.every(Number.isFinite)) {
+          if (!GEO.isLatLon(nums[0], nums[1])) throw new Error("lat must be -90..90, lon -180..180");
+          return kv([5, 4, 3, 2, 1].map(pr => [`${10 ** (5 - pr)} m`, GEO.toMGRS(nums[0], nums[1], pr).text]));
+        }
+        const p = GEO.fromMGRS(args.join(""));
+        return kv([["lat, lon", `${f6(p.lat)}, ${f6(p.lon)}`], ["dms", `${GEO.dms(p.lat, "N", "S")} ${GEO.dms(p.lon, "E", "W")}`],
+          ["cell", `${p.precisionMeters} m (point is the cell center)`]]);
+      } catch (e) { return `<span class="err">mgrs: ${esc(e.message)}</span>`; }
+    }
+    case "turtles": {
+      if (args[0] === "help" || args[0] === "about") {
+        const P = TURTLES.P;
+        return kv([["clutches", `${P.clutches} x ${P.eggs} eggs, laid ${P.renest} days apart*`], ["incubation", `Normal(${P.incMean}, ${P.incSd}) days`],
+          ["nest temp", `Uniform(${P.tLo}, ${P.tHi}) C`], ["hatch rate", `${P.success * 100}%`], ["sex", `from nest temp, pivotal ${P.pivot} C, warmer skews female*`]]) +
+          `<div class="dim" style="margin-top:.6em">* added in the port; everything else is from the 2023 Python version. usage: turtles [seed]</div>`;
+      }
+      if (args.length > 1 || (args[0] && !/^\d{1,9}$/.test(args[0]))) return `<span class="err">usage: turtles [seed]  (seed is a whole number; turtles help for the model)</span>`;
+      const seed = args[0] ? Number(args[0]) : Math.floor(Math.random() * 1e9);
+      const r = TURTLES.report(seed);
+      return kv([["seed", String(seed)], ["hatched", `${r.hatched}/${r.total} (${Math.round(100 * r.hatched / r.total)}%)`],
+        ["female", `${r.hatched ? Math.round(100 * r.female / r.hatched) : 0}% of hatchlings`], ...r.rows.map(([k, v]) => [k, esc(v)])]) +
+        `<pre style="background:none;padding:0;margin:.6em 0 0">${esc(r.bars)}</pre>` +
+        `<div class="dim">emergences per week since the first clutch. rerun the same beach: turtles ${seed}</div>`;
+    }
+    case "themes": {
+      if (args[0] === "set" && (args[1] === "light" || args[1] === "dark")) { applyTheme(args[1]); return `theme: ${args[1]}`; }
+      return `<span class="dim">current: ${currentTheme()}. usage: themes set light|dark</span>`;
+    }
+    case "history": return TERM.history.slice().reverse().map(esc).join("<br>");
+    case "echo": return esc(args.join(" ").replace(/^["'`]|["'`]$/g, ""));
+    case "clear": return null;
+    case "sudo": return `<span class="err">visitor is not in the sudoers file. This incident will be reported.</span>`;
+    default: return `<span class="err">command not found: ${esc(cmd)}</span> <span class="dim">(try help)</span>`;
+  }
+}
+
+function pageTerminal() {
+  return `<div class="term" id="term" aria-live="polite">
+<h1 class="sr-only">terminal</h1>
+<div id="scroll"></div>
+<form id="termForm" autocomplete="off"><label for="termIn">${ps1()}</label><input id="termIn" spellcheck="false" autocapitalize="off" aria-label="terminal input"></form>
+<div id="hints"></div>
+</div>`;
+}
+
+function mountTerminal() {
+  const scroll = document.getElementById("scroll");
+  const input = document.getElementById("termIn");
+  const hints = document.getElementById("hints");
+  TERM.input = input;
+  const banner = `<pre style="background:none;padding:0;margin:0 0 .5em;color:var(--ok)">${esc(
+`     _   _   _   _
+ ___| |_| |_| |_(_)_ _  ___ ___ _ _  ___
+/ -_) ' \\  _| / / | ' \\(_-</ _ \\ ' \\(_-<
+\\___|_||_\\__|_\\_\\_|_||_/__/\\___/_||_/__/`)}</pre>`;
+  const print = (cmdText, html) => {
+    scroll.appendChild(line(`${ps1()} ${esc(cmdText)}`));
+    if (html) scroll.appendChild(line(html, "out"));
+  };
+  scroll.appendChild(line(banner + `<div>${esc(SITE.name)}: ${esc(SITE.tagline)}. Type <span class="hl">help</span> to start, or try <span class="hl">geo 51.5007 -0.1246</span> or <span class="hl">turtles</span>.</div><br>`));
+  input.focus();
+  document.getElementById("termForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = input.value;
+    hints.innerHTML = "";
+    if (v.trim()) TERM.history.push(v.trim());
+    TERM.pointer = -1;
+    const out = run(v);
+    if (out === null) scroll.innerHTML = ""; else print(v, out);
+    input.value = "";
+    input.scrollIntoView({ block: "nearest" });
+  });
+  input.addEventListener("keydown", e => {
+    if (e.key === "Tab" || (e.ctrlKey && e.key.toLowerCase() === "i")) {
+      e.preventDefault();
+      const v = input.value;
+      if (!v) return;
+      let pool = Object.keys(COMMANDS), prefix = "", last = v;
+      const parts = v.split(" ");
+      if (parts.length > 1) {
+        const base = parts[0];
+        prefix = parts.slice(0, -1).join(" ") + " ";
+        last = parts[parts.length - 1];
+        pool = base === "cd" ? [...Object.keys(PAGES).filter(k => k !== "~"), "~"]
+          : base === "themes" ? (parts.length === 2 ? ["set"] : ["light", "dark"])
+          : ["projects", "socials"].includes(base) && parts.length === 2 ? ["go"]
+          : base === "blog" && parts.length === 2 ? ["read"] : [];
+      }
+      const m = pool.filter(c => c.startsWith(last));
+      if (m.length === 1) { input.value = prefix + m[0] + " "; hints.innerHTML = ""; }
+      else if (m.length > 1) hints.innerHTML = m.map(x => `<span class="hint">${esc(x)}</span>`).join("");
+    } else if (e.ctrlKey && e.key.toLowerCase() === "l") {
+      e.preventDefault(); scroll.innerHTML = "";
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (TERM.pointer + 1 < TERM.history.length) { TERM.pointer++; input.value = TERM.history[TERM.history.length - 1 - TERM.pointer]; }
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (TERM.pointer > 0) { TERM.pointer--; input.value = TERM.history[TERM.history.length - 1 - TERM.pointer]; }
+      else { TERM.pointer = -1; input.value = ""; }
+    }
+  });
+  document.getElementById("term").addEventListener("click", e => { if (!window.getSelection().toString() && e.target.tagName !== "A") input.focus(); });
+}
+
+/* ===== router ===== */
+function route() {
+  const path = (location.hash || "#/").replace(/^#\/?/, "").replace(/\/$/, "");
+  const [section, sub] = path.split("/");
+  const titles = { "": "home", projects: "projects", blog: "blog", misc: "misc", start: "start", terminal: "terminal" };
+  let html;
+  if (section === "") html = pageHome();
+  else if (section === "projects") html = pageProjects();
+  else if (section === "blog") html = sub ? pagePost(sub) : pageBlog();
+  else if (section === "misc") html = pageMisc();
+  else if (section === "start") html = pageStart();
+  else if (section === "terminal") html = pageTerminal();
+  else html = pageMissing(path);
+  $app.innerHTML = html;
+  document.title = `${titles[section] ?? "404"} - ${SITE.handle}`;
+  document.querySelectorAll(".topbar a").forEach(a => {
+    const target = a.getAttribute("href").replace(/^#\/?/, "");
+    if (target === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (section === "terminal") mountTerminal();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+    const first = document.querySelector(".searches input");
+    if (first) { e.preventDefault(); first.focus(); }
+  }
+});
+route();
+
+</script>
+</body>
+</html>
