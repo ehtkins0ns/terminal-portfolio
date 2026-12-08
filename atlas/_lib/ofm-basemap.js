@@ -91,13 +91,24 @@
         state.gl = null;
       }
     }
+    function safeRemove(l) {
+      if (!map.hasLayer(l)) return;
+      try {
+        map.removeLayer(l);
+      } catch (e) {
+        /* layer was mid-add; Leaflet drops it from _layers before throwing */
+      }
+    }
+    function park(l) {
+      if (state.parked.indexOf(l) < 0) state.parked.push(l);
+      safeRemove(l);
+    }
     function parkRasters() {
+      var hit = [];
       map.eachLayer(function (l) {
-        if (isBasemap(l)) {
-          state.parked.push(l);
-          map.removeLayer(l);
-        }
+        if (isBasemap(l)) hit.push(l);
       });
+      hit.forEach(park);
     }
     function restoreRasters() {
       state.parked.forEach(function (l) {
@@ -111,9 +122,8 @@
     map.on("layeradd", function (e) {
       if (!isBasemap(e.layer) || !state.on) return;
       if (startup) {
-        state.parked.push(e.layer);
         setTimeout(function () {
-          map.removeLayer(e.layer);
+          park(e.layer);
         }, 0);
       } else {
         state.on = false;
