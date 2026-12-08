@@ -610,6 +610,7 @@
 <script src="../_lib/maplibre-gl.js"></script>
 <script src="../_lib/leaflet-maplibre-gl.js"></script>
 <script src="../_lib/ofm-basemap.js" data-style="positron"></script>
+<script src="../_lib/live-data.js"></script>
 <script>
   /* Sea level trend map. Plain JS, no build step. Everything is looked up inside #geo-sealevel. */
   (function () {
@@ -1112,5 +1113,28 @@ body .geo-piece a { color: var(--eht-link); } body .geo-piece a:hover { color: v
 .eht-prompt .p { color:var(--eht-accent); }
 @media (max-width:640px){ .eht-bar{ flex-wrap:nowrap; overflow-x:auto; } .eht-bar a{ padding:0 .9ch; } }
 </style>
+<script>
+
+EHTLive.panel({
+  after: function(){var h=[].find.call(document.querySelectorAll('h3'),function(e){return /Trend by gauge/i.test(e.textContent)});return h&&h.parentElement;},
+  note: "The rates above are NOAA's published trends as of the snapshot. NOAA re-fits them about once a year. This pulls the current published trend for the same ten gauges from the CO-OPS API.",
+  run: function(ui){
+    var snap = [{id:"8635750",name:"Lewisetta",ind:2.34,mm:5.94},{id:"8638610",name:"Sewells Point",ind:1.9,mm:4.83},{id:"8632200",name:"Kiptopeke",ind:1.58,mm:4.01},{id:"8656483",name:"Beaufort",ind:1.43,mm:3.63},{id:"8658120",name:"Wilmington",ind:1.1,mm:2.79},{id:"8661070",name:"Springmaid Pier",ind:1.32,mm:3.35},{id:"8665530",name:"Charleston",ind:1.38,mm:3.51},{id:"8670870",name:"Fort Pulaski",ind:1.44,mm:3.66},{id:"8720218",name:"Mayport",ind:1.15,mm:2.92},{id:"8720030",name:"Fernandina Beach",ind:0.91,mm:2.31}];
+    return EHTLive.getJSON("https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/sealvltrends.json?affil=US").then(function(j){
+      var byId = {}; (j.SeaLvlTrends||[]).forEach(function(r){ byId[r.stationId]=r; });
+      var rows = snap.map(function(s){
+        var r = byId[s.id];
+        if(!r) return "<tr><td>"+EHTLive.esc(s.name)+"</td><td class=n>"+s.mm.toFixed(2)+"</td><td class=n colspan=3>not in the current list</td></tr>";
+        var mm = r.trend*2.54, d = (r.trend - s.ind)*2.54;   // compare in the units NOAA publishes, so rounding is not a "change"   // inches/decade to mm/yr
+        return "<tr><td>"+EHTLive.esc(s.name)+"</td><td class=n>"+s.mm.toFixed(2)+"</td><td class=\"n"+(Math.abs(d)>=0.005?" up":"")+"\">"+mm.toFixed(2)+
+          "</td><td class=n>&plusmn;"+(r.trendError*2.54).toFixed(2)+"</td><td class=n>"+(Math.abs(d)<0.005?"same":(d>0?"+":"")+d.toFixed(2))+"</td><td>"+EHTLive.esc(r.endDate)+"</td></tr>";
+      }).join("");
+      ui.out.innerHTML = "<table><thead><tr><th>Gauge</th><th class=n>Snapshot mm/yr</th><th class=n>Live mm/yr</th><th class=n>95% CI</th><th class=n>Change</th><th>Record ends</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+        "<p class=eht-live-note>NOAA reports inches per decade; converted at 1 in/decade = 2.54 mm/yr. The 2050 figures on the page still use the snapshot rates.</p>";
+    });
+  }
+});
+
+</script>
 </body>
 </html>

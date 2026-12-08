@@ -1,4 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pentiment's Tassing - Upper Bavaria</title>
+<style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
 <!--
   title:      Pentiment's Tassing - Upper Bavaria
   date:       2026-12-07
@@ -13,9 +21,8 @@
   file:       2026-12-07-game-location-pentiment-tassing.html
   author:     Eric Atkinson, ehtkinsons.net
 -->
-<title>Pentiment's Tassing - Upper Bavaria</title>
+
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="claude:viewport-fit-sides" content="cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link
   href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Alegreya+Sans:wght@400;500;700&display=swap"
@@ -1105,9 +1112,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <h1>Pentiment's Tassing - Upper Bavaria</h1>
         <p class="deck">
           Where could Tassing and Kiersau Abbey sit on a real map of 1518? Eight
-          clues from the game, scored against five real places. No single place
-          carries them all; the closest fit splits the abbey and the town
-          between Ettal and Partenkirchen, 7.7 km apart.
+          clues from the game, scored against five real places. The best fit puts the abbey at Ettal and the town at Partenkirchen, 7.7 km apart. Nothing matches all eight.
         </p>
       </div>
       <div class="figs" id="figs"></div>
@@ -1178,14 +1183,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <section class="band" style="padding-top: 8px">
     <div class="wrap">
-      <h2>Candidates, with what supports and what cuts against each</h2>
+      <h2>The five candidates</h2>
       <div id="cands"></div>
     </div>
   </section>
 
   <section class="band" style="padding-top: 8px">
     <div class="wrap">
-      <h2>Where the game breaks the map</h2>
+      <h2>What doesn't line up</h2>
       <div class="breaks" id="breaks"></div>
     </div>
   </section>
@@ -1223,7 +1228,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <ul id="srcs"></ul>
         </div>
         <div>
-          <h3>Reference and limits</h3>
+          <h3>Limits</h3>
           <ul>
             <li>
               Data CRS: WGS 84 (EPSG:4326), longitude-latitude order. Display:
@@ -2143,11 +2148,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
       [
         Math.round(B.km_to_nearest_raetian_mithraeum) + " km",
         "Mithras lived in the lowlands.",
-        `The three Raetian Mithras sanctuaries on the mithraeum.eu register (Regensburg, Kunzing, Konigsbrunn) sit on the Danube and the Lech near forts and the provincial capital. The closest is ${Math.round(B.km_to_nearest_raetian_mithraeum)} km from Partenkirchen. A Mithraeum under an Alpine market town is a borrowed feature.`,
+        `The three Raetian Mithras sanctuaries on the mithraeum.eu register (Regensburg, Kunzing, Konigsbrunn) sit on the Danube and the Lech near forts and the provincial capital. The closest is ${Math.round(B.km_to_nearest_raetian_mithraeum)} km from Partenkirchen. The Mithraeum under Tassing looks borrowed from them.`,
       ],
       [
         A.km_to_salzburg + " km",
-        "Salzburg is a news clue, not a location clue.",
+        "Salzburg only says how far news traveled.",
         `Ettal is ${A.km_to_salzburg} km from Salzburg, where Archbishop Matthaus Lang was besieged in Hohensalzburg in 1525. The game only says news of that rising reached Tassing, which holds at this distance, so the clue does not pull the site east toward the salt.`,
       ],
     ]
@@ -2257,5 +2262,5 @@ svg.leaflet-image-layer.leaflet-interactive path {
     };
   }
 </script>
-
-</body></html>
+</body>
+</html>

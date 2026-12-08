@@ -1831,6 +1831,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script src="../_lib/maplibre-gl.js"></script>
 <script src="../_lib/leaflet-maplibre-gl.js"></script>
 <script src="../_lib/ofm-basemap.js" data-style="positron"></script>
+<script src="../_lib/live-data.js"></script>
 <script>
   (function () {
     "use strict";
@@ -2653,5 +2654,37 @@ body .nr-piece a { color: var(--eht-link); } body .nr-piece a:hover { color: var
 .eht-prompt .p { color:var(--eht-accent); }
 @media (max-width:640px){ .eht-bar{ flex-wrap:nowrap; overflow-x:auto; } .eht-bar a{ padding:0 .9ch; } }
 </style>
+<script>
+
+(function(){
+var BASE="https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0", layer=null;
+EHTLive.panel({
+  after: function(){var m=document.getElementById('nr-map'),h=[].find.call(document.querySelectorAll('h3'),function(e){return /Data product/i.test(e.textContent)});
+var n=m;while(n&&h&&!n.contains(h))n=n.parentElement;return n||m;},
+  note: "The QA on this page ran on the 153 NARN segments in New Hanover County (STCNTYFIPS 37129) as of the snapshot. This pulls the same county from the live FRA layer and overlays it in dashed orange.",
+  run: function(ui){
+    var map = ui.map("nr-map");
+    var q = BASE+"/query?where="+encodeURIComponent("STCNTYFIPS='37129'")+"&outFields=*&returnGeometry=true&outSR=4326&geometryPrecision=6&f=geojson";
+    return Promise.all([EHTLive.getJSON(q), EHTLive.getJSON(BASE+"?f=json")]).then(function(r){
+      var fc=r[0], meta=r[1], feats=fc.features||[], km=0, owners={};
+      feats.forEach(function(f){ km+=EHTLive.lineKm(f.geometry); var o=(f.properties||{}).RROWNER1||"none"; owners[o]=(owners[o]||0)+1; });
+      if(map){
+        if(layer) map.removeLayer(layer);
+        layer = L.geoJSON(fc,{style:{color:"#ff7a00",weight:3,dashArray:"6 5",opacity:.9},onEachFeature:function(f,l){var p=f.properties||{};
+          l.bindPopup("<b>Live NARN</b><br>FRAARCID "+EHTLive.esc(p.FRAARCID)+"<br>Owner "+EHTLive.esc(p.RROWNER1)+(p.SUBDIV?"<br>"+EHTLive.esc(p.SUBDIV):"")+"<br>Nodes "+EHTLive.esc(p.FRFRANODE)+" to "+EHTLive.esc(p.TOFRANODE));}}).addTo(map);
+      }
+      var own=Object.keys(owners).sort().map(function(k){return "<tr><td>"+EHTLive.esc(k)+"</td><td class=n>"+owners[k]+"</td></tr>";}).join("");
+      var dSeg=feats.length-153, dKm=km-89.2;
+      ui.out.innerHTML = "<table><thead><tr><th></th><th class=n>Snapshot</th><th class=n>Live</th><th class=n>Change</th></tr></thead><tbody>"+
+        "<tr><td>Segments</td><td class=n>153</td><td class=n>"+feats.length+"</td><td class=n>"+(dSeg?(dSeg>0?"+":"")+dSeg:"same")+"</td></tr>"+
+        "<tr><td>Length</td><td class=n>89.2 km</td><td class=n>"+km.toFixed(1)+" km</td><td class=n>"+(Math.abs(dKm)<0.05?"same":(dKm>0?"+":"")+dKm.toFixed(1)+" km")+"</td></tr>"+
+        "</tbody></table><table><thead><tr><th>Owner (RROWNER1)</th><th class=n>Live segments</th></tr></thead><tbody>"+own+"</tbody></table>"+
+        "<p class=eht-live-note>Layer last edited "+EHTLive.fmtDate(meta.editingInfo&&meta.editingInfo.lastEditDate)+". The QA findings on this page still describe the snapshot; a changed count means the checks need a re-run.</p>";
+    });
+  }
+});
+})();
+
+</script>
 </body>
 </html>

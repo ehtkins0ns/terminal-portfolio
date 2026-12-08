@@ -2066,6 +2066,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script src="../_lib/maplibre-gl.js"></script>
 <script src="../_lib/leaflet-maplibre-gl.js"></script>
 <script src="../_lib/ofm-basemap.js" data-style="positron"></script>
+<script src="../_lib/live-data.js"></script>
 <script>
   /* Transmission QA page script. Reads the GeoJSON block above, draws the map, builds the rule table, the register and the chart. */
   (function () {
@@ -2958,5 +2959,36 @@ body .geo-piece a { color: var(--eht-link); } body .geo-piece a:hover { color: v
 .eht-prompt .p { color:var(--eht-accent); }
 @media (max-width:640px){ .eht-bar{ flex-wrap:nowrap; overflow-x:auto; } .eht-bar a{ padding:0 .9ch; } }
 </style>
+<script>
+
+(function(){
+var BASE="https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0", layer=null;
+EHTLive.panel({
+  after: function(){var m=document.getElementById('gp-map'),h=[].find.call(document.querySelectorAll('h3'),function(e){return /Data product/i.test(e.textContent)});
+var n=m;while(n&&h&&!n.contains(h))n=n.parentElement;return n||m;},
+  note: "The QA on this page ran on a 58-segment snapshot of the HIFLD transmission layer. This queries the live layer for the same bounding box (77.2-76.4 W, 34.5-35.1 N) and draws what comes back as dashed lines over the map. The box and the study clip are not identical, so compare lines, not just totals.",
+  run: function(ui){
+    var map = ui.map("gp-map");
+    var q = BASE+"/query?geometry=-77.2,34.5,-76.4,35.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects"+
+      "&outFields=VOLTAGE,VOLT_CLASS,OWNER,SUB_1,SUB_2,INFERRED&returnGeometry=true&outSR=4326&geometryPrecision=5&f=geojson";
+    return Promise.all([EHTLive.getJSON(q), EHTLive.getJSON(BASE+"?f=json")]).then(function(r){
+      var fc=r[0], meta=r[1], feats=fc.features||[], km=0, classes={};
+      feats.forEach(function(f){ km+=EHTLive.lineKm(f.geometry); var c=(f.properties||{}).VOLT_CLASS||"unknown"; classes[c]=(classes[c]||0)+1; });
+      if(map){
+        if(layer) map.removeLayer(layer);
+        layer = L.geoJSON(fc,{style:{color:"#ff7a00",weight:3,dashArray:"6 5",opacity:.9},onEachFeature:function(f,l){var p=f.properties||{};
+          l.bindPopup("<b>Live HIFLD</b><br>"+EHTLive.esc(p.VOLTAGE)+" kV ("+EHTLive.esc(p.VOLT_CLASS)+")<br>"+EHTLive.esc(p.OWNER)+"<br>"+EHTLive.esc(p.SUB_1)+" to "+EHTLive.esc(p.SUB_2));}}).addTo(map);
+      }
+      var cls=Object.keys(classes).sort().map(function(k){return "<tr><td>"+EHTLive.esc(k)+"</td><td class=n>"+classes[k]+"</td></tr>";}).join("");
+      ui.out.innerHTML = "<table><tbody><tr><td>Segments, snapshot</td><td class=n>58</td></tr><tr><td>Segments, live box</td><td class=n>"+feats.length+"</td></tr>"+
+        "<tr><td>Length, live box</td><td class=n>"+km.toFixed(1)+" km</td></tr><tr><td>Layer last edited</td><td class=n>"+EHTLive.fmtDate(meta.editingInfo&&meta.editingInfo.lastEditDate)+"</td></tr></tbody></table>"+
+        "<table><thead><tr><th>Voltage class</th><th class=n>Live segments</th></tr></thead><tbody>"+cls+"</tbody></table>"+
+        "<p class=eht-live-note>Orange dashes on the map are the live lines. The findings on this page still describes the snapshot.</p>";
+    });
+  }
+});
+})();
+
+</script>
 </body>
 </html>
